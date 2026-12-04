@@ -7,7 +7,7 @@ import PageBanner from "@/components/banner/PageBanner";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Service Details - Creative Portfolio Agency Nextjs Template",
+    title: "Service Details - Astrovia Agency",
 };
 
 const page = () => {

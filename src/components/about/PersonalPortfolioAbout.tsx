@@ -16,7 +16,7 @@ const PersonalPortfolioAbout = () => {
                     </div>
                     <div className="col-xxl-7 col-xl-9">
                         <div className="pp-about-content">
-                            <h2 className="pp-about-title mb-35 tp_fade_anim" data-delay=".3">I’m Cunnet <span></span> a self though & self learned<br />
+                            <h2 className="pp-about-title mb-35 tp_fade_anim" data-delay=".3">I’m Astrovia <span></span> a self-taught & self-learned<br />
                                 designer based in USA. I started as a financial<br />
                                 planner & social media marketer, but now I do mix<br />
                                 of everything from <Link href="#">Product</Link> Design <Link href="#">Photography</Link> <br />

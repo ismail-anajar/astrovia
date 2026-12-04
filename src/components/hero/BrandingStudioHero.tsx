@@ -11,12 +11,12 @@ const BrandingStudioHero = () => {
                                 <span className="text-center d-md-flex justify-content-center">Agency <span className="text-sm tp-ff-inter d-none d-md-inline-block">Global Brand<br /> Innovator</span> And</span>
                                 <span className="cs-hero-video d-md-flex align-items-center ml-140">
                                     <video className="d-none d-md-inline-block" loop muted autoPlay playsInline>
-                                        <source src="https://html.aqlova.com/videos/cunnet/video-3.mp4" type="video/mp4" />
+                                        <source src="https://html.aqlova.com/videos/astrovia/video-3.mp4" type="video/mp4" />
                                     </video>
                                     <span className="text-sm text-sm-video tp-ff-inter d-none d-md-inline-block">Play <br /> Video</span>
                                     Studio
                                     <video className="d-md-none" loop muted autoPlay playsInline>
-                                        <source src="https://html.aqlova.com/videos/cunnet/video-3.mp4" type="video/mp4" />
+                                        <source src="https://html.aqlova.com/videos/astrovia/video-3.mp4" type="video/mp4" />
                                     </video>
                                 </span>
                             </h2>

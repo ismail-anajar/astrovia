@@ -3,7 +3,7 @@ import TeamArea from "@/components/team/TeamArea";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Team - Creative Portfolio Agency Nextjs Template",
+    title: "Team - Astrovia Agency",
 };
 
 const page = () => {

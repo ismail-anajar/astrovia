@@ -7,7 +7,7 @@ import portfolioData from "@/data/portfolio-data";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Portfolio Details - Creative Portfolio Agency Nextjs Template",
+    title: "Portfolio Details - Astrovia Agency",
 };
 
 const page = () => {

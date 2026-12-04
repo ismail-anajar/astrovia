@@ -2,7 +2,7 @@ import ContactMeArea from "@/components/contact/ContactMeArea";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Contact Me - Creative Portfolio Agency Nextjs Template",
+    title: "Contact - Astrovia Agency",
 };
 
 const page = () => {

@@ -8,7 +8,7 @@ const AboutUsArea = () => {
                         <div className="about-us-title-wrap">
                             <h2 className="about-us-title tp-ff-sequel-medium tp-text-perspective">Delivering creative visuals that<br />
                                 stand out. make your vision a reality
-                                with cunnet.</h2>
+                                with Astrovia Agency.</h2>
                         </div>
                     </div>
                 </div>

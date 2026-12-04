@@ -52,7 +52,7 @@ const MotionGraphicHero = () => {
                         <div className="col-lg-6">
                             <div className="mg-hero-dec ml-70 mb-35">
                                 <p className="text-white">
-                                    Cunnet is a creative motion
+                                    Astrovia Agency is a creative motion
                                     <br />
                                     design studio based in New York
                                     <br />

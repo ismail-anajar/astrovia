@@ -34,7 +34,7 @@ const MotionGraphicAbout = () => {
                     <div className="col-lg-12">
                         <div className="mg-about-title-wrap jump-anim text-center">
                             <h2 className="mg-about-bigtitle tp-ff-sequel-bold-head text-uppercase">
-                                About Cunnet
+                                About Astrovia Agency
                             </h2>
                             <div className="tp-about-border mt-45 pt-50" />
                         </div>
@@ -53,7 +53,7 @@ const MotionGraphicAbout = () => {
                     <div className="col-lg-7">
                         <div className="mg-about-content ml-125 mb-40">
                             <h2 className="mg-about-title tp-ff-inter mb-35 tp_fade_anim" data-delay=".4">
-                                Cunnet is a creative motion
+                                Astrovia Agency is a creative motion
                                 <br />
                                 design studio based in new york
                                 <br />

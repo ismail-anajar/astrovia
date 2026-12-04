@@ -3,7 +3,7 @@ import { FaqItemDt } from "@/types/custom-dt";
 export const digitalStudioFaq: FaqItemDt[] = [
     {
         id: "collapseOne",
-        question: "What is Cunnet?",
+        question: "What is Astrovia Agency?",
         answer:
             "Track Your Income and Expenses: With our app, you can easily track your income\nand expenses, so you always know where your money is going.",
         isOpen: true,
@@ -16,7 +16,7 @@ export const digitalStudioFaq: FaqItemDt[] = [
     },
     {
         id: "collapseThree",
-        question: "What makes Cunnet different from other agencies?",
+        question: "What makes Astrovia Agency different from other agencies?",
         answer:
             "Track Your Income and Expenses: With our app, you can easily track your income\nand expenses, so you always know where your money is going.",
     },

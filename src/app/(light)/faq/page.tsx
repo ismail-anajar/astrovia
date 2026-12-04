@@ -3,7 +3,7 @@ import FaqArea from "@/components/faq/FaqArea";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Faq - Creative Portfolio Agency Nextjs Template",
+    title: "FAQ - Astrovia Agency",
 };
 
 const page = () => {

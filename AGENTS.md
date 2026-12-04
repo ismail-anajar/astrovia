@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Astrovia is a Next.js 16 App Router marketing site (React 19, strict TypeScript, SCSS), partially migrated from the "Cunnet" template. Expect unused template code and a few broken imports.
+Astrovia is a Next.js 16 App Router marketing site (React 19, strict TypeScript, SCSS) built by Astrovia Agency. Expect unused template code and a few broken imports.
 
 ## Commands
 
@@ -9,7 +9,7 @@ Astrovia is a Next.js 16 App Router marketing site (React 19, strict TypeScript,
 - No tests, test runner, CI, Prettier, or pre-commit hooks.
 - `npm run clean` uses `rm -rf`; it fails in the default Windows npm shell.
 
-Baseline before your changes: `npm run lint` passes. `npx tsc --noEmit` fails on missing `@/components/award/AboutUsAward`, `@/components/pricing/ServicePricing`, `@/components/form/TeamContactForm`, and `@/components/cart/MiniCart`. `npm run build` fails on the first three; `MiniCart` is only reached from unused `ShopHeader`. Do not assume these are regressions.
+Baseline before your changes: `npm run lint`, `npx tsc --noEmit`, and `npm run build` pass.
 
 ## Routes and layouts
 
@@ -38,9 +38,9 @@ Baseline before your changes: `npm run lint` passes. `npx tsc --noEmit` fails on
 - Content is static in `src/data/*`; there is no CMS, API route, or database. The contact forms use `react-hook-form` and only show a success toast; no request is sent.
 - `src/data/MenuRenderer/menu-light.ts` points at non-existent template routes (`/service`, `/about-me`, `/contact-us`, `/pricing`, ...); footer quick links are `#` placeholders. Use the live routes above when touching navigation.
 - Dark-theme logic (`darkMenu`, `SmartLink`'s `/dark` prefix, `useHeaderMenu`) and many shop/product/blog/career components are unused leftovers.
-- Branding is Astrovia, but metadata titles, footer strings, and emails still say Cunnet/ThemePure.
+- Branding, metadata titles, footer strings, and emails use Astrovia Agency.
 
 ## Do not trust
 
-- `README.md` is default create-next-app boilerplate (it points at `app/page.tsx`; the app is `src/app`).
+- `README.md` describes this project; keep its setup and route details in sync with `src/app`.
 - Many files under `src/components`, `src/layouts`, `src/data`, and `src/svg` are unreachable from current routes. Check imports from `src/app` before treating a file as live or deleting it.

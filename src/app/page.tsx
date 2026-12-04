@@ -5,7 +5,7 @@ import CreativeAgencyHero from "@/components/hero/CreativeAgencyHero";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Creative Agency - Creative Portfolio Agency Nextjs Template",
+  title: "Astrovia Agency - Creative Studio",
 };
 
 const page = () => {

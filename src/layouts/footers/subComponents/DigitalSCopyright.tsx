@@ -9,7 +9,7 @@ const DigitalSCopyright = () => {
                     <div className="row align-items-center">
                         <div className="col-lg-6">
                             <div className="tp-footer-copyright-wrap mb-20">
-                                <span className="tp-footer-copyright ca-footer-copyright">©<span className="update-year">{getCurrentYear()}</span> Cunnet Design Studio.</span>
+                                <span className="tp-footer-copyright ca-footer-copyright">©<span className="update-year">{getCurrentYear()}</span> Astrovia Agency.</span>
                             </div>
                         </div>
                         <div className="col-lg-6">

@@ -28,7 +28,7 @@ const BrandingStudioAbout = () => {
                     <div className="col-xxl-10 col-xl-12">
                         <div className="tp-about-title-wrap mb-30">
                             <h2 className="tp-section-title tp-text-perspective">
-                                At cunnet, we don&apos;t just build websites <br />
+                                At Astrovia Agency, we don&apos;t just build websites <br />
                                 or campaigns—we craft purpose-driven digital journeys.
                                 <span className="tp-about-btn-transform d-inline-block ml-20">
                                     <SmartLink href="/about-us" className="tp-btn tp-ff-inter">

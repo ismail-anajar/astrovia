@@ -10,7 +10,7 @@ const introData = {
         { label: "Role", value: "Envato Market" },
         { label: "Service", value: "UX, UI Design, Development" },
         { label: "Duration", value: "8 March 2025" },
-        { label: "Designer", value: "ThemePure" },
+        { label: "Designer", value: "Astrovia Agency" },
     ],
 };
 

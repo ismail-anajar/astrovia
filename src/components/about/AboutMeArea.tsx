@@ -16,7 +16,7 @@ const AboutMeArea = () => {
                     </div>
                     <div className="col-xxl-6 col-xl-8 col-lg-10">
                         <div className="pp-about-content">
-                            <h2 className="pp-about-title mb-30 tp_fade_anim" data-delay=".4">I&apos;m cunnet a self though & self learned
+                            <h2 className="pp-about-title mb-30 tp_fade_anim" data-delay=".4">I&apos;m Astrovia — a self-taught & self-learned
                                 designer based in USA. I started as a financial
                                 planner & social media marketer, but now I do
                                 mix of everything from product design

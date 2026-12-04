@@ -26,7 +26,7 @@ const DigitalStudioHero = () => {
                             <div className="ca-hero-video p-relative">
                                 <video loop muted autoPlay playsInline>
                                     <source
-                                        src="https://html.aqlova.com/videos/cunnet/ca-video-2.mp4"
+                                        src="https://html.aqlova.com/videos/astrovia/ca-video-2.mp4"
                                         type="video/mp4"
                                     />
                                 </video>

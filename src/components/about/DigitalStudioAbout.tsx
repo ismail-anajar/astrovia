@@ -8,7 +8,7 @@ const DigitalStudioAbout = () => {
                 <div className="row justify-content-center">
                     <div className="col-xxl-10">
                         <div className="ca-about-title-wrap text-center">
-                            <h2 className="ca-section-title ca-about-title reveal-text mb-50">At Cunnet, we don&apos;t just design websites or<br />
+                            <h2 className="ca-section-title ca-about-title reveal-text mb-50">At Astrovia Agency, we don&apos;t just design websites or<br />
                                 create campaigns—we craft purpose-driven digital
                                 journeys that inspire, connect, and transform.<br />
                                 Our focus is on blending creativity with<br />

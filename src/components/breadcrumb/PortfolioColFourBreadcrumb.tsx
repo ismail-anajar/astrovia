@@ -23,7 +23,7 @@ const PortfolioColFourBreadcrumb = () => {
                             <div className="tp-breadcrumb-main p-relative mb-30">
                                 <h2 className="tp-breadcrumb-title tp-ff-sequel-bold-head mb-20 tp_fade_anim" data-delay=".4">Our <span>Creative</span><br /> Team Members</h2>
                                 <div className="tp_fade_anim" data-delay=".5">
-                                    <p className="tp-breadcrumb-dec ml-240">Cunnet is a beacon of best innovation the <br /> dynamic parent a company of wealcoder many<br /> other subsidiaries.</p>
+                                    <p className="tp-breadcrumb-dec ml-240">Astrovia Agency is a beacon of best innovation, a<br /> dynamic creative studio with many<br /> specialist teams.</p>
                                 </div>
                                 <span className="tp-breadcrumb-shape d-none d-md-block tp_fade_anim" data-delay=".6">
                                     <RectangleIcon />

@@ -7,7 +7,7 @@ export const teamData: TeamMember[] = [
     role: "Co-Ordinator",
     image: "/assets/img/team/membar.jpg",
     phone: "+(302) 555-0107",
-    email: "cunnet@studio.com",
+    email: "hello@astrovia.agency",
     description:
       "As a creative coordinator, Halvam focuses on managing cross-functional teams and delivering high-quality outcomes for global clients.",
     details: [
@@ -88,22 +88,22 @@ export const teamData: TeamMember[] = [
   {
     id: 4,
     name: "Guy Hawkins",
-    role: "CEO Themepure",
+    role: "CEO Astrovia Agency",
     image: "/assets/img/team/membar-4.jpg",
     phone: "+(646) 555-0111",
-    email: "guy@themepure.com",
+    email: "guy@astrovia.agency",
     description:
       "Guy leads the company vision, strategy, and global partnerships with a focus on innovation.",
     details: [
       { label: "Location", value: "United Kingdom" },
       { label: "Position", value: "Chief Executive Officer" },
-      { label: "Email", value: "guy@themepure.com" },
+      { label: "Email", value: "guy@astrovia.agency" },
       { label: "Age", value: "42" },
       { label: "Qualification", value: "MBA" },
       { label: "Gender", value: "Male" },
     ],
     experience: [
-      "CEO at ThemePure (2019-Present)",
+      "CEO at Astrovia Agency (2019-Present)",
       "Product Director at UIHub (2014-2019)",
       "Business Administration (2009-2013)",
     ],
@@ -197,22 +197,22 @@ export const teamData: TeamMember[] = [
   {
     id: 8,
     name: "Guy Hawkins",
-    role: "CEO Themepure",
+    role: "CEO Astrovia Agency",
     image: "/assets/img/team/membar-8.jpg",
     phone: "+(646) 555-0133",
-    email: "guy2@themepure.com",
+    email: "guy2@astrovia.agency",
     description:
       "Drives innovation, partnerships, and long-term business expansion strategies.",
     details: [
       { label: "Location", value: "Singapore" },
       { label: "Position", value: "CEO & Founder" },
-      { label: "Email", value: "guy2@themepure.com" },
+      { label: "Email", value: "guy2@astrovia.agency" },
       { label: "Age", value: "45" },
       { label: "Qualification", value: "Executive MBA" },
       { label: "Gender", value: "Male" },
     ],
     experience: [
-      "Founder & CEO at ThemePure (2018-Present)",
+      "Founder & CEO at Astrovia Agency (2018-Present)",
       "Business Consultant (2012-2018)",
     ],
     skills: [

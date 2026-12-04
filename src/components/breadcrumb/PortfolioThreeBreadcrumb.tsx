@@ -14,7 +14,7 @@ const PortfolioThreeBreadcrumb = () => {
                                 <h2 className="tp-breadcrumb-title tp-ff-sequel-bold-head text-uppercase fs-152 mb-20 tp-char-animation">Portfolio</h2>
                                 <div className="tp-breadcrumb-dec-wrap d-flex ml-100 tp_fade_anim" data-delay=".5">
                                     <span className="tp-breadcrumb-date text-uppercase mr-75">( 1990-2026 )</span>
-                                    <p className="tp-breadcrumb-dec">Cunnet is a beacon of best innovation the <br /> dynamic parent a company of wealcoder many<br /> other subsidiaries.</p>
+                                    <p className="tp-breadcrumb-dec">Astrovia Agency is a beacon of best innovation, a<br /> dynamic creative studio with many<br /> specialist teams.</p>
                                 </div>
                             </div>
                         </div>

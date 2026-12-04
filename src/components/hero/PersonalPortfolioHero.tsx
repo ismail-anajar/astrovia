@@ -37,7 +37,7 @@ const PersonalPortfolioHero = () => {
                         <div className="pp-hero-video mb-30">
                             <video loop muted autoPlay playsInline>
                                 <source
-                                    src="https://html.aqlova.com/videos/cunnet/video-2.mp4"
+                                    src="https://html.aqlova.com/videos/astrovia/video-2.mp4"
                                     type="video/mp4"
                                 />
                             </video>

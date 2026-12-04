@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "404 Page - Digital Agency & Creative Portfolio",
+    title: "404 Page - Astrovia Agency",
 };
 
 const page = () => {

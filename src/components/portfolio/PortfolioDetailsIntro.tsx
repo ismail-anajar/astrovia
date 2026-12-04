@@ -38,7 +38,7 @@ const PortfolioDetailsIntro = ({ id }: IdProps) => {
                             <div className="col-lg-3 col-md-6 col-sm-6">
                                 <div className="tp-pd-2-bottom-item mb-20">
                                     <span>Designer</span>
-                                    <h6>ThemePure</h6>
+                                    <h6>Astrovia Agency</h6>
                                 </div>
                             </div>
                         </div>

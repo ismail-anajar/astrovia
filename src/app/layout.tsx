@@ -32,8 +32,8 @@ const jost = Jost({
 });
 
 export const metadata: Metadata = {
-  title: "Cunnet - Creative Portfolio Agency Nextjs Template",
-  description: "A modern creative portfolio and agency Next.js template.",
+  title: "Astrovia Agency - Creative Portfolio Agency",
+  description: "Astrovia Agency builds bold brands, websites, and digital experiences.",
 };
 
 export default function RootLayout({

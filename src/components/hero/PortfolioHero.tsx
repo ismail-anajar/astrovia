@@ -4,7 +4,7 @@ const PortfolioHero = () => {
         <div className="tp-portfolio-hero-area tp-portfolio-hero-ptb p-relative fix z-index-1">
             <div className="tp-portfolio-hero-video">
                 <video loop muted autoPlay playsInline>
-                    <source src="https://html.aqlova.com/videos/cunnet/video.mp4" type="video/mp4"/>
+                    <source src="https://html.aqlova.com/videos/astrovia/video.mp4" type="video/mp4"/>
                 </video>
             </div>
             <div className="container">

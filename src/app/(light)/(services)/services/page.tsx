@@ -5,7 +5,7 @@ import ServiceArea from "@/components/service/ServiceArea";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Service - Creative Portfolio Agency Nextjs Template",
+  title: "Services - Astrovia Agency",
 };
 
 const page = () => {

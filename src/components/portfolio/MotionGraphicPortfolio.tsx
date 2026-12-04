@@ -20,7 +20,7 @@ const MotionGraphicPortfolio = () => {
 
                             <div className="tp_fade_anim" data-delay=".3">
                                 <p className="mg-portfolio-dec mb-50">
-                                    Welcome to Cunnet — where design innovation converges with
+                                    Welcome to Astrovia Agency — where design innovation converges with
                                     <br />
                                     cutting-edge technology to bring your brand&apos;s essence to life
                                     online.

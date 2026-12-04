@@ -42,9 +42,9 @@ const ServiceDetailsFaqArea = () => {
                     <div className="col-xxl-7 col-xl-9">
                         <div className="tp-faq tp-service-details-faq-one tp-service-details-faq mb-30">
                             <h2 className="tp-section-title reveal-text fs-72 mb-30">
-                                At cunnet, we don’t just
+                                At Astrovia Agency, we don’t just
                                 <br />
-                                build website or campaigns
+                                build websites or campaigns
                                 <br />
                                 we craft purpose.
                             </h2>

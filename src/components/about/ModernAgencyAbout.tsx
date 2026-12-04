@@ -9,8 +9,8 @@ const ModernAgencyAbout = () => {
                 <div className="row justify-content-center">
                     <div className="col-xl-9">
                         <div className="mp-about-content text-center">
-                            <h3 className="mp-about-logo text-white tp-ff-sequel-semi-bold mb-30">Cunnet</h3>
-                            <h4 className="mp-about-title tp-ff-sequel-semi-bold text-white mb-40">Welcome to  Cunnet — where <Image width={66} height={39} className="mp-about-thumb" src="/assets/img/about/mp/thumb.jpg" alt="thumb" /> design innovation converges with cutting-edge<br />
+                            <h3 className="mp-about-logo text-white tp-ff-sequel-semi-bold mb-30">Astrovia Agency</h3>
+                            <h4 className="mp-about-title tp-ff-sequel-semi-bold text-white mb-40">Welcome to  Astrovia Agency — where <Image width={66} height={39} className="mp-about-thumb" src="/assets/img/about/mp/thumb.jpg" alt="thumb" /> design innovation converges with cutting-edge<br />
                                 technology to bring your brand&apos;s essence to life online. We are driven by a passion driven<br />
                                 for creativity, weaving together <Image width={66} height={39} className="mp-about-thumb" src="/assets/img/about/mp/thumb-2.jpg" alt="thumb" /> stunning visuals, seamless user experiences,<br />
                                 and strategic digital thinking. Every project is a <Image width={66} height={39} className="mp-about-thumb" src="/assets/img/about/mp/thumb-3.jpg" alt="" /> bespoke journey<br />

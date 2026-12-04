@@ -63,7 +63,7 @@ const PersonalPortfolioHeader = ({ wrapClass = "", textColor = false }) => {
                                 <div className="col-lg-5 col-sm-6 col-12">
                                     <div className="pp-header-top-wrap mb-10">
                                         <h2 className={`pp-header-top-content tp-ff-sequel-semi-bold tp-char-animation ${textColor ? 'text-white' : ''}`}>
-                                            <Link href="/">Cunnet</Link>
+                                            <Link href="/">Astrovia</Link>
                                         </h2>
                                     </div>
                                 </div>

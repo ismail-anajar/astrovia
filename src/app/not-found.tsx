@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "404 Not Found - Creative Portfolio Agency Nextjs Template",
+    title: "404 Not Found - Astrovia Agency",
 };
 
 const page = () => {

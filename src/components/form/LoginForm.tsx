@@ -32,7 +32,7 @@ const LoginForm = () => {
         <form onSubmit={handleSubmit(onSubmit)}>
             <div className="tp-login-wrapper">
                 <div className="tp-login-top text-center mb-30">
-                    <h3 className="tp-login-title">Login to Cunnet.</h3>
+                    <h3 className="tp-login-title">Login to Astrovia Agency.</h3>
                     <p>
                         Don&apos;t have an account?{" "}
                         <span>
@@ -95,7 +95,7 @@ const LoginForm = () => {
                                 <input
                                     id="email"
                                     type="email"
-                                    placeholder="cunnet@mail.com"
+                                    placeholder="hello@astrovia.agency"
                                     {...register("email", {
                                         required: "Email is required",
                                         pattern: {

@@ -25,7 +25,7 @@ Astrovia is a responsive, animation-rich marketing site for a creative agency. I
 - [Routes](#routes)
 - [Customization](#customization)
 - [Deployment](#deployment)
-- [Credits](#credits)
+- [Built by](#built-by)
 
 ## Features
 
@@ -129,6 +129,6 @@ npm run build
 npm run start
 ```
 
-## Credits
+## Built by
 
-Built on the Cunnet creative portfolio template by ThemePure, adapted for Astrovia.
+Designed and built by Astrovia Agency.

@@ -123,7 +123,7 @@ const ModernAgencyHero = () => {
                             data-ease="bounce"
                         >
                             <h2 className="mp-hero-bigtitle tp-ff-sequel-semi-bold">
-                                Cunnet
+                                Astrovia Agency
                             </h2>
                         </div>
                     </div>

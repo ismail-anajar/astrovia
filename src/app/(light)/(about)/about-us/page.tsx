@@ -6,7 +6,7 @@ import AboutUsArea from "@/components/about/AboutUsArea";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About US - Creative Portfolio Agency Nextjs Template",
+  title: "About Us - Astrovia Agency",
 };
 
 const page = () => {
