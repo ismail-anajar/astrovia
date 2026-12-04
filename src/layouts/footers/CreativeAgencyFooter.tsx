@@ -100,11 +100,7 @@ const CreativeAgencyFooter = () => {
           <div className="tp-footer-copyright-area tp-about-border pt-30 mt-70 pb-10">
             <div className="row align-items-center">
               <div className="col-xl-3 col-lg-5">
-                <div className="tp-footer-copyright-wrap mb-20">
-                  <span className="tp-footer-copyright">
-                    Powered by ThemePure
-                  </span>
-                </div>
+               
               </div>
               <div className="col-xl-6 col-lg-7">
                 <div className="tp-footer-copyright-social mb-20">

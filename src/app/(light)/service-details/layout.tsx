@@ -9,33 +9,33 @@ import PageHeader from "@/layouts/headers/PageHeader";
 import AppProvider from "@/provider/AppProvider";
 
 export default function AboutUsLayout({
-    children,
+  children,
 }: {
-    children: React.ReactNode;
+  children: React.ReactNode;
 }) {
-    return (
-        <CursorAndBackgroundProvider>
-            <ScrollSmoothProvider>
-                <AnimationWrapper>
-                    <AppProvider>
-                        <BootstrapLoader>
-                            {/* -- global component -- */}
-                            <div id="magic-cursor" className="cursor-black-bg">
-                                <div id="ball"></div>
-                            </div>
-                            <BackToTop />
-                            <HeaderSearch />
-                            <PageHeader />
-                            <div id="smooth-wrapper">
-                                <div id="smooth-content">
-                                    {children}
-                                    <BrandingStudioFooter />
-                                </div>
-                            </div>
-                        </BootstrapLoader>
-                    </AppProvider>
-                </AnimationWrapper>
-            </ScrollSmoothProvider >
-        </CursorAndBackgroundProvider >
-    );
+  return (
+    <CursorAndBackgroundProvider>
+      <ScrollSmoothProvider>
+        <AnimationWrapper>
+          <AppProvider>
+            <BootstrapLoader>
+              {/* -- global component -- */}
+              <div id="magic-cursor" className="cursor-black-bg">
+                <div id="ball"></div>
+              </div>
+              <BackToTop />
+              <HeaderSearch />
+              <PageHeader />
+              <div id="smooth-wrapper">
+                <div id="smooth-content">
+                  {children}
+                  <BrandingStudioFooter />
+                </div>
+              </div>
+            </BootstrapLoader>
+          </AppProvider>
+        </AnimationWrapper>
+      </ScrollSmoothProvider>
+    </CursorAndBackgroundProvider>
+  );
 }
