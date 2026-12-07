@@ -1,11 +1,11 @@
-import CreativeAgencyPortfolioItem from "./subComponents/CreativeAgencyPortfolioItem";
-import portfolioData from "@/data/portfolio-data";
+import ProjectCard from "./ProjectCard";
+import portfolioProjects from "@/data/portfolio-projects";
 import SmartLink from "../common/SmartLink";
 import { ButtonArrowIcon } from "@/svg";
 
 const CreativeAgencyPortfolio = () => {
     //display portfolio data
-    const portfolio = portfolioData.slice(0, 4);
+    const portfolio = portfolioProjects.slice(0, 4);
 
     return (
         <div className="tp-portfolio-area pt-145 pb-60" style={{ backgroundColor: "#1e1e1e" }}>
@@ -32,8 +32,10 @@ const CreativeAgencyPortfolio = () => {
                     </div>
 
                     {/* Render portfolio items dynamically */}
-                    {portfolio.map((item, index) => (
-                        <CreativeAgencyPortfolioItem key={index} {...item} />
+                    {portfolio.map((project, index) => (
+                        <div className="col-lg-6" key={project.slug}>
+                            <ProjectCard project={project} index={index} />
+                        </div>
                     ))}
                 </div>
             </div>

@@ -101,8 +101,7 @@ public/
 | `/service-details` | Service details |
 | `/service-details/[id]` | Service detail |
 | `/portfolio` | Portfolio |
-| `/portfolio-details` | Project details |
-| `/portfolio-details/[id]` | Project detail |
+| `/portfolio/[slug]` | Project detail |
 | `/team` | Team |
 | `/team-details` | Team member |
 | `/team-details/[id]` | Team member detail |

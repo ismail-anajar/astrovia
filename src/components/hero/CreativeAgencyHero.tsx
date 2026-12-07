@@ -9,19 +9,20 @@ import Image from "next/image";
 import Link from "next/link";
 
 const heroGalleryItems = [
-  { id: 0, img: "/assets/img/hero/Xcopy-Cover.jpeg", alt: "Xcopy" },
-  { id: 1, img: "/assets/img/hero/BMD-Cover-01.jpeg", alt: "BMD" },
-  { id: 2, img: "/assets/img/hero/Eolane-Mockup 1.jpeg", alt: "Eolane-Mockup" },
-  { id: 3, img: "/assets/img/hero/Brandezza-Cover 1.jpeg", alt: "Brandezza" },
-  { id: 4, img: "/assets/img/hero/La-Blanche Cover.jpeg", alt: "La Blanche" },
-  { id: 5, img: "/assets/img/hero/Ted-X-UIC Cover.jpeg", alt: "TedX UIC" },
-  { id: 6, img: "/assets/img/hero/French-cafe-Cover.jpeg", alt: "French-cafe" },
+  { id: 0, img: "/assets/img/hero/Xcopy-Cover.jpeg", alt: "Xcopy", href: "/portfolio/xcopy" },
+  { id: 1, img: "/assets/img/hero/BMD-Cover-01.jpeg", alt: "BMD", href: "/portfolio/bmd" },
+  { id: 2, img: "/assets/img/hero/Eolane-Mockup 1.jpeg", alt: "Eolane-Mockup", href: "/portfolio" },
+  { id: 3, img: "/assets/img/hero/Brandezza-Cover 1.jpeg", alt: "Grandezza", href: "/portfolio/grandezza" },
+  { id: 4, img: "/assets/img/hero/La-Blanche Cover.jpeg", alt: "La Blanche", href: "/portfolio/la-blanche-traiteur" },
+  { id: 5, img: "/assets/img/hero/Ted-X-UIC Cover.jpeg", alt: "TedX UIC", href: "/portfolio/tedx-uic-2024" },
+  { id: 6, img: "/assets/img/hero/French-cafe-Cover.jpeg", alt: "French-cafe", href: "/portfolio" },
   {
     id: 7,
     img: "/assets/img/hero/Provini-immobilier-Cover.jpeg",
-    alt: "Studio",
+    alt: "Provini Immobilier",
+    href: "/portfolio",
   },
-  { id: 8, img: "/assets/img/hero/awnup-web-app.png", alt: "Awnup" },
+  { id: 8, img: "/assets/img/hero/awnup-web-app.png", alt: "Awnup", href: "/portfolio" },
 ];
 
 const CreativeAgencyHero = () => {
@@ -138,7 +139,7 @@ const CreativeAgencyHero = () => {
                 <Link
                   key={item.id}
                   data-index={item.id}
-                  href="/portfolio-details"
+                  href={item.href}
                   className={`thumbs ${activeIndex === item.id ? "hovered" : ""}`}
                   onMouseEnter={() => setActiveIndex(item.id)}
                   onMouseLeave={() => setActiveIndex(null)}
@@ -163,7 +164,7 @@ const CreativeAgencyHero = () => {
           {[...heroGalleryItems, ...heroGalleryItems].map((item, index) => (
             <SwiperSlide key={`${item.id}-${index}`}>
               <div className="background-img">
-                <Link href="/portfolio-details">
+                <Link href={item.href}>
                   <Image
                     width={170}
                     height={170}
