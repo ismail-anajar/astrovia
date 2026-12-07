@@ -3,20 +3,6 @@ import servicesData from "@/data/service-data";
 import { IdProps } from "@/types/custom-dt";
 import Link from "next/link";
 
-interface ServiceLink {
-    title: string;
-    href?: string;
-}
-
-const serviceLinks: ServiceLink[] = [
-    { title: "API Development" },
-    { title: "WordPress" },
-    { title: "Cloud Migration" },
-    { title: "Front End Development" },
-    { title: "JavaScript" },
-    { title: "Flutter Framework" },
-];
-
 const ServiceDetailsIntro = ({ id }: IdProps) => {
     // Find the service that matches the given ID
     const service = servicesData.find((service) => service.id == id);
@@ -29,7 +15,7 @@ const ServiceDetailsIntro = ({ id }: IdProps) => {
                     <div className="col-xl-2 col-lg-4">
                         <div className="tp-service-details-hero-subtitle mb-20 tp_fade_anim" data-delay=".3">
                             <span className="text-uppercase fw-500">
-                                Web Design{" "}
+                                {service?.title || "Services"}{" "}
                                 <ArrowIconEleven />
                             </span>
                         </div>
@@ -46,11 +32,11 @@ const ServiceDetailsIntro = ({ id }: IdProps) => {
                     <div className="col-xl-4 col-lg-6">
                         <div className="ca-hero-service tp-service-details-hero-link ml-90 mt-90 tp_fade_anim" data-delay=".7">
                             <ul>
-                                {serviceLinks.map((link, idx) => (
-                                    <li key={idx}>
-                                        <Link href={link.href || "#"}>
-                                            <span className="explore-text" data-text={`+ ${link.title}`}>
-                                                + {link.title}
+                                {servicesData.map((item) => (
+                                    <li key={item.slug}>
+                                        <Link href={`/services/${item.slug}`}>
+                                            <span className="explore-text" data-text={`+ ${item.title}`}>
+                                                + {item.title}
                                             </span>
                                         </Link>
                                     </li>

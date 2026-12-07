@@ -9,15 +9,19 @@ import Image from "next/image";
 import Link from "next/link";
 
 const heroGalleryItems = [
-  { id: 0, img: "/assets/img/hero/thumb.jpg", alt: "Branding" },
-  { id: 1, img: "/assets/img/hero/thumb-2.jpg", alt: "Fashion" },
-  { id: 2, img: "/assets/img/hero/thumb-3.jpg", alt: "Editorial" },
-  { id: 3, img: "/assets/img/hero/thumb-4.jpg", alt: "Headshot" },
-  { id: 4, img: "/assets/img/hero/thumb-5.jpg", alt: "Lifestyle" },
-  { id: 5, img: "/assets/img/hero/thumb-6.jpg", alt: "Product" },
-  { id: 6, img: "/assets/img/hero/thumb-7.jpg", alt: "Sports" },
-  { id: 7, img: "/assets/img/hero/thumb-8.jpg", alt: "Studio" },
-  { id: 8, img: "/assets/img/hero/thumb-9.jpg", alt: "Beauty" },
+  { id: 0, img: "/assets/img/hero/Xcopy-Cover.jpeg", alt: "Xcopy" },
+  { id: 1, img: "/assets/img/hero/BMD-Cover-01.jpeg", alt: "BMD" },
+  { id: 2, img: "/assets/img/hero/Eolane-Mockup 1.jpeg", alt: "Eolane-Mockup" },
+  { id: 3, img: "/assets/img/hero/Brandezza-Cover 1.jpeg", alt: "Brandezza" },
+  { id: 4, img: "/assets/img/hero/La-Blanche Cover.jpeg", alt: "La Blanche" },
+  { id: 5, img: "/assets/img/hero/Ted-X-UIC Cover.jpeg", alt: "TedX UIC" },
+  { id: 6, img: "/assets/img/hero/French-cafe-Cover.jpeg", alt: "French-cafe" },
+  {
+    id: 7,
+    img: "/assets/img/hero/Provini-immobilier-Cover.jpeg",
+    alt: "Studio",
+  },
+  { id: 8, img: "/assets/img/hero/awnup-web-app.png", alt: "Awnup" },
 ];
 
 const CreativeAgencyHero = () => {
@@ -144,6 +148,7 @@ const CreativeAgencyHero = () => {
                     height={150}
                     src={item.img}
                     alt={item.alt}
+                    preload
                   />
                 </Link>
               ))}

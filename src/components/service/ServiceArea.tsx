@@ -112,7 +112,7 @@ const ServiceArea = () => {
                                         onMouseEnter={() => handleHover(index)}
                                     >
                                         <h2 className="tp-service-title tp-ff-sequel-roman d-inline-block">
-                                            <SmartLink href={`/service-details/${service.id}`}>
+                                            <SmartLink href={`/services/${service.slug}`}>
                                                 {service.title}
                                                 <span className="tp-service-icon d-inline-block">
                                                     <ServiceArrowIcon />
@@ -123,7 +123,7 @@ const ServiceArea = () => {
                                 ))}
 
                                 <div className="tp-service-btn pt-30">
-                                    <SmartLink className="tp-btn" href="/service">
+                                    <SmartLink className="tp-btn" href="/services">
                                         <span>
                                             <span className="text-1">More Services</span>
                                             <span className="text-2">More Services</span>
