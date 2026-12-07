@@ -20,6 +20,12 @@ export const lightMenu: MenuItem[] = [
     href: "/portfolio",
   },
   {
+    id: 8,
+    type: "none",
+    label: "Team",
+    href: "/team",
+  },
+  {
     id: 4,
     type: "none",
     label: "FAQ",
