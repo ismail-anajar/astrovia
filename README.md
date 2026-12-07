@@ -34,7 +34,7 @@ Astrovia is a responsive, animation-rich marketing site for a creative agency. I
 - Custom cursor and interactive portfolio gallery
 - Service, team, and portfolio detail pages
 - Off-canvas navigation and search panel
-- Client-side validated contact forms with toast feedback
+- Client-side validated contact form that sends inquiries through Resend
 - Per-page metadata for SEO
 
 ## Tech Stack
@@ -46,6 +46,7 @@ Astrovia is a responsive, animation-rich marketing site for a creative agency. I
 | Styling | Sass/SCSS, Bootstrap 5, Font Awesome Pro |
 | Animation | GSAP + ScrollSmoother, Swiper, Framer Motion |
 | Forms | React Hook Form, React Toastify |
+| Email | Resend |
 | Media | Next Image, React Photo View |
 | Fonts | Inter and Jost via `next/font`, Sequel Sans locally |
 
@@ -61,6 +62,18 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### Environment variables
+
+The contact form sends email through [Resend](https://resend.com). Create a `.env` file (or copy `.env.example`) and set:
+
+| Variable | Purpose |
+| --- | --- |
+| `RESEND_API_KEY` | Server-side API key from [Resend API keys](https://resend.com/api-keys). |
+| `CONTACT_TO_EMAIL` | Inbox that receives contact-form submissions (for example `astroviaagency@gmail.com`). |
+| `CONTACT_FROM_EMAIL` | Sender, for example `Astrovia Website <noreply@astrovia.agency>`. The domain must be verified in Resend. |
+
+To test before verifying a domain, use `Astrovia Website <onboarding@resend.dev>` as the sender and the email address on your Resend account as the recipient.
 
 ## Available Scripts
 
@@ -81,6 +94,7 @@ src/
 ├── components/   Page sections and reusable UI
 ├── layouts/      Headers, footers, and shell components
 ├── data/         Static content: portfolio, team, services, FAQ, etc.
+├── emails/       HTML email templates
 ├── hooks/        GSAP, cursor, menu, and scroll hooks
 ├── provider/     Client-side app providers
 ├── svg/          Icon components
@@ -115,11 +129,11 @@ public/
 - **Navigation** — edit `src/data/MenuRenderer/menu-light.ts`.
 - **Styles** — global styles live in `src/app/globals.scss`; theme, component, and layout partials live in `public/assets/scss/`.
 - **Metadata** — page titles and descriptions are defined in each `page.tsx` or `layout.tsx`.
-- **Forms** — contact forms use client-side validation and toast notifications. Connect the `onSubmit` handlers to your API or email service before going live.
+- **Forms** — the contact form posts to `src/app/api/contact/route.ts`, which sends the inquiry through Resend. Set `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL` to control the recipient and sender.
 
 ## Deployment
 
-The project is ready for [Vercel](https://vercel.com/new). Import the repository, keep the default Next.js settings, and deploy.
+The project is ready for [Vercel](https://vercel.com/new). Import the repository, keep the default Next.js settings, and deploy. Add `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, and `CONTACT_FROM_EMAIL` to the project's environment variables.
 
 For a Node.js host:
 

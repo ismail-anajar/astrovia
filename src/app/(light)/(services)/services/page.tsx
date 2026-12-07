@@ -12,7 +12,10 @@ const page = () => {
   return (
     <main>
       <ServiceIntroBanner />
-      <PageBanner />
+      <PageBanner
+        src="/assets/img/banner/BMD-Cover-01.jpg.jpeg"
+        alt="BMD branded delivery van wrapped in the new identity"
+      />
       <ServiceArea />
       <ServiceGallery />
     </main>
