@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 
 import "swiper/css/bundle";
 import "./globals.scss";
+import { Analytics } from "@vercel/analytics/next";
 
 import CursorAndBackgroundProvider from "@/provider/CustomCursorProvider";
 import ScrollSmoothProvider from "@/provider/ScrollSmoothProvider";
@@ -33,7 +34,8 @@ const jost = Jost({
 
 export const metadata: Metadata = {
   title: "Astrovia Agency - Creative Portfolio Agency",
-  description: "Astrovia Agency builds bold brands, websites, and digital experiences.",
+  description:
+    "Astrovia Agency builds bold brands, websites, and digital experiences.",
 };
 
 export default function RootLayout({
@@ -44,6 +46,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${inter.variable} ${jost.variable}`}>
+        <Analytics />
         <CursorAndBackgroundProvider>
           <ScrollSmoothProvider>
             <AnimationWrapper>
