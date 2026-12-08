@@ -1,22 +1,45 @@
 import { FooterSectionDT } from "@/types/custom-dt";
+import { siteConfig } from "@/config/site";
 
 export const QUICK_LINKS = [
-    "About",
-    "Who we are",
-    "Services",
-    "Projects",
-    "Blog",
-    "Pricing",
-    "Contact Us",
+    { label: "About", href: "/about-us" },
+    { label: "Services", href: "/services" },
+    { label: "Portfolio", href: "/portfolio" },
+    { label: "Team", href: "/team" },
+    { label: "FAQ", href: "/faq" },
+    { label: "Contact", href: "/contact" },
 ];
 
-export const SOCIAL_LINKS = [
-    "Facebook",
-    "Twitter",
-    "Dribbble",
-    "Instagram",
-    "YouTube",
-];
+const SOCIAL_LABELS: Record<string, string> = {
+    behance: "Behance",
+    dribbble: "Dribbble",
+    facebook: "Facebook",
+    instagram: "Instagram",
+    linkedin: "LinkedIn",
+    twitter: "Twitter",
+    x: "X",
+    youtube: "YouTube",
+};
+
+/**
+ * Only render profiles that have a real URL in `siteConfig.social`.
+ * Add official URLs there; the footer hides the row until then instead of
+ * linking every icon to "#".
+ */
+export const SOCIAL_PROFILES = siteConfig.social.map((href) => {
+    let label = "Profile";
+
+    try {
+        const host = new URL(href).hostname.replace(/^www\./, "");
+        const key = host.split(".")[0];
+        label =
+            SOCIAL_LABELS[key] ?? key.charAt(0).toUpperCase() + key.slice(1);
+    } catch {
+        label = "Profile";
+    }
+
+    return { label, href };
+});
 
 export const OFFICE_LOCATIONS = [
     "New York",

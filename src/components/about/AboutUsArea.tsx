@@ -6,9 +6,9 @@ const AboutUsArea = () => {
                 <div className="row">
                     <div className="col-xxl-8 offset-xxl-2 col-xl-10">
                         <div className="about-us-title-wrap">
-                            <h2 className="about-us-title tp-ff-sequel-medium tp-text-perspective">Delivering creative visuals that<br />
-                                stand out. make your vision a reality
-                                with Astrovia Agency.</h2>
+                            <h1 className="about-us-title tp-ff-sequel-medium tp-text-perspective">A creative studio building<br />
+                                brands that stand out and digital
+                                experiences that work.</h1>
                         </div>
                     </div>
                 </div>

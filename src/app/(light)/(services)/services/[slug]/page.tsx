@@ -6,6 +6,14 @@ import ServiceFinalCta from "@/components/service/details/ServiceFinalCta";
 import ServiceFaqSection from "@/components/service/details/ServiceFaqSection";
 import { getServiceDetail, serviceDetailsData } from "@/data/service-details-data";
 import PageBanner from "@/components/banner/PageBanner";
+import JsonLd from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
+import {
+    breadcrumbSchema,
+    faqSchema,
+    serviceSchema,
+    webPageSchema,
+} from "@/lib/schema";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 
@@ -26,34 +34,22 @@ export async function generateMetadata({
     const service = getServiceDetail(slug);
 
     if (!service) {
-        return {
-            title: "Service Not Found - Astrovia Agency",
-        };
+        return pageMetadata({
+            title: "Service Not Found",
+            description: "The requested service page could not be found.",
+            path: `/services/${slug}`,
+            noIndex: true,
+        });
     }
 
-    return {
+    return pageMetadata({
         title: service.metaTitle,
         description: service.metaDescription,
+        path: `/services/${service.slug}`,
         keywords: service.keywords,
-        openGraph: {
-            title: service.metaTitle,
-            description: service.metaDescription,
-            siteName: "Astrovia Agency",
-            images: [
-                {
-                    url: service.banner.src,
-                    alt: service.banner.alt,
-                },
-            ],
-            type: "website",
-        },
-        twitter: {
-            card: "summary_large_image",
-            title: service.metaTitle,
-            description: service.metaDescription,
-            images: [service.banner.src],
-        },
-    };
+        image: service.banner.src,
+        imageAlt: service.banner.alt,
+    });
 }
 
 export default async function ServiceDetailPage({ params }: ServiceDetailPageProps) {
@@ -69,52 +65,30 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
         name,
     }));
 
-    const structuredData = {
-        "@context": "https://schema.org",
-        "@graph": [
-            {
-                "@type": "Service",
-                name: service.name,
-                serviceType: service.name,
-                description: service.metaDescription,
-                provider: {
-                    "@type": "Organization",
-                    name: "Astrovia Agency",
-                },
-            },
-            {
-                "@type": "FAQPage",
-                mainEntity: service.faq.items.map((item) => ({
-                    "@type": "Question",
-                    name: item.question,
-                    acceptedAnswer: {
-                        "@type": "Answer",
-                        text: item.answer,
-                    },
-                })),
-            },
-            {
-                "@type": "BreadcrumbList",
-                itemListElement: [
-                    {
-                        "@type": "ListItem",
-                        position: 1,
-                        name: "Services",
-                        item: "/services",
-                    },
-                    {
-                        "@type": "ListItem",
-                        position: 2,
-                        name: service.name,
-                        item: `/services/${service.slug}`,
-                    },
-                ],
-            },
-        ],
-    };
+    const servicePath = `/services/${service.slug}`;
+    const structuredData = [
+        webPageSchema({
+            type: "ItemPage",
+            name: `${service.name} Services`,
+            description: service.metaDescription,
+            path: servicePath,
+            image: service.hero.image.src,
+        }),
+        serviceSchema(service),
+        faqSchema(service.faq.items, {
+            path: servicePath,
+            name: `${service.name} frequently asked questions`,
+        }),
+        breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Services", path: "/services" },
+            { name: service.name, path: servicePath },
+        ]),
+    ];
 
     return (
         <main>
+            <JsonLd data={structuredData} />
             <ServiceDetailHero service={service} />
             <PageBanner src={service.banner.src} alt={service.banner.alt} />
             <ServiceProcessSection process={service.process} />
@@ -129,11 +103,6 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
                 cta={service.cta}
                 currentSlug={service.slug}
                 services={serviceNavigation}
-            />
-
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
             />
         </main>
     );

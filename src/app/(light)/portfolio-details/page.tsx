@@ -1,7 +1,7 @@
-import { redirect } from "next/navigation";
+import { permanentRedirect } from "next/navigation";
 
 const PortfolioDetailsPage = () => {
-    redirect("/portfolio");
+    permanentRedirect("/portfolio");
 };
 
 export default PortfolioDetailsPage;

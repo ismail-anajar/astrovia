@@ -1,4 +1,5 @@
-import { QUICK_LINKS, SOCIAL_LINKS } from "@/data/footer-data";
+import { QUICK_LINKS, SOCIAL_PROFILES } from "@/data/footer-data";
+import { siteConfig } from "@/config/site";
 import { getCurrentYear } from "@/utils/getCurrentYear";
 import SmartLink from "@/components/common/SmartLink";
 import { ArrowIconTwo } from "@/svg/ArrowIcons";
@@ -23,8 +24,8 @@ const BrandingStudioFooter = () => {
                                 <h5 className="tp-footer-subtitle text-white mb-25">Quick links</h5>
                                 <div className="tp-hero-social">
                                     {QUICK_LINKS.map((item) => (
-                                        <Link key={item} href="#">
-                                            {item}
+                                        <Link key={item.href} href={item.href}>
+                                            {item.label}
                                         </Link>
                                     ))}
                                 </div>
@@ -33,7 +34,7 @@ const BrandingStudioFooter = () => {
                         <div className="col-xxl-3 offset-xxl-2 col-xl-4 offset-xl-1">
                             <div className="tp-footer-widget cs-footer-widget-2 mb-30 tp_fade_anim" data-delay=".6">
                                 <span className="tp-footer-dec text-white">Searching for exceptional talents?</span>
-                                <h4 className="tp-footer-email tp-ff-sequel-roman text-white"><Link href="mailto:hello@astrovia.agency">hello@astrovia.agency</Link></h4>
+                                <h4 className="tp-footer-email tp-ff-sequel-roman text-white"><Link href={`mailto:${siteConfig.email}`}>{siteConfig.email}</Link></h4>
                             </div>
                         </div>
                     </div>
@@ -44,24 +45,32 @@ const BrandingStudioFooter = () => {
                                     <span className="tp-footer-copyright">Powered by Astrovia Agency</span>
                                 </div>
                             </div>
-                            <div className="col-xl-6 col-lg-7">
-                                <div className="tp-footer-copyright-social mb-20 tp_fade_anim" data-delay=".5">
-                                    {SOCIAL_LINKS.slice(0, 4).map((social) => (
-                                        <Link key={social} href="#" className="flex items-center gap-1">
-                                            {social} <ArrowIconTwo />
-                                        </Link>
-                                    ))}
+                            {SOCIAL_PROFILES.length > 0 ? (
+                                <div className="col-xl-6 col-lg-7">
+                                    <div className="tp-footer-copyright-social mb-20 tp_fade_anim" data-delay=".5">
+                                        {SOCIAL_PROFILES.map((social) => (
+                                            <Link
+                                                key={social.href}
+                                                href={social.href}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="flex items-center gap-1"
+                                            >
+                                                {social.label} <ArrowIconTwo />
+                                            </Link>
+                                        ))}
+                                    </div>
                                 </div>
-                            </div>
+                            ) : null}
                             <div className="col-xl-3">
                                 <div className="tp-footer-copyright-wrap text-lg-end mb-20 tp_fade_anim" data-delay=".7">
-                                    <span className="tp-footer-copyright">Copyright © <span className="update-year">{getCurrentYear()}</span></span>
+                                    <span className="tp-footer-copyright">Copyright © <span className="update-year">{getCurrentYear()}</span> Astrovia Agency.</span>
                                 </div>
                             </div>
                             <div className="col-12">
                                 <div className="tp-title-anim no-animrtion text-center fix pb-15 tp_fade_anim" data-delay=".4" data-fade-from="bottom" data-ease="bounce">
                                     <h2 className="tp-title-anim-inner cs-footer-bigtitle justify-content-center tp-ff-sequel-heavy-disp text-uppercase text-white">
-                                        <SmartLink className="tp-title-text" href="/contact-us">Say Hello!</SmartLink>
+                                        <SmartLink className="tp-title-text" href="/contact">Say Hello!</SmartLink>
                                     </h2>
                                 </div>
                             </div>

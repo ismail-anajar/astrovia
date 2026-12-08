@@ -1,4 +1,5 @@
-import { QUICK_LINKS, SOCIAL_LINKS } from "@/data/footer-data";
+import { QUICK_LINKS, SOCIAL_PROFILES } from "@/data/footer-data";
+import { siteConfig } from "@/config/site";
 import BrandLogo from "../../components/common/BrandLogo";
 import { getCurrentYear } from "@/utils/getCurrentYear";
 import SmartLink from "@/components/common/SmartLink";
@@ -20,7 +21,7 @@ const CreativeAgencyFooter = () => {
                   <span className="tp-about-btn-transform d-inline-block">
                     <SmartLink
                       className="tp-btn tp-btn-border tp-ff-inter"
-                      href="/contact-us"
+                      href="/contact"
                     >
                       <span>
                         <span className="text-1">Get In Touch</span>
@@ -46,8 +47,8 @@ const CreativeAgencyFooter = () => {
                   <h5 className="tp-footer-subtitle mb-25">Quick links</h5>
                   <div className="tp-hero-social">
                     {QUICK_LINKS.map((item) => (
-                      <Link key={item} href="#">
-                        {item}
+                      <Link key={item.href} href={item.href}>
+                        {item.label}
                       </Link>
                     ))}
                   </div>
@@ -62,8 +63,8 @@ const CreativeAgencyFooter = () => {
                     Searching for exceptional talents?
                   </span>
                   <h4 className="tp-footer-email tp-ff-sequel-roman">
-                    <Link href="mailto:astrovia.agency@gmail.com">
-                      astrovia.agency@gmail.com
+                    <Link href={`mailto:${siteConfig.email}`}>
+                      {siteConfig.email}
                     </Link>
                   </h4>
                 </div>
@@ -77,7 +78,7 @@ const CreativeAgencyFooter = () => {
                 >
                   <BrandLogo
                     logo1Width={229}
-                    logo1Height={60}
+                    logo1Height={70}
                     logo2Width={229}
                     logo2Height={56}
                   />
@@ -89,7 +90,7 @@ const CreativeAgencyFooter = () => {
                   data-delay=".7"
                 >
                   <h2 className="tp-footer-bigtext text-uppercase tp-ff-sequel-bold-head">
-                    <SmartLink href="/contact-us" className="text-scale-anim">
+                    <SmartLink href="/contact" className="text-scale-anim">
                       Say Hello!
                     </SmartLink>
                   </h2>
@@ -99,27 +100,30 @@ const CreativeAgencyFooter = () => {
           </div>
           <div className="tp-footer-copyright-area tp-about-border pt-30 mt-70 pb-10">
             <div className="row align-items-center">
-              <div className="col-xl-3 col-lg-5">
-               
-              </div>
-              <div className="col-xl-6 col-lg-7">
-                <div className="tp-footer-copyright-social mb-20">
-                  {SOCIAL_LINKS.slice(0, 4).map((social) => (
-                    <Link
-                      key={social}
-                      href="#"
-                      className="flex items-center gap-1"
-                    >
-                      {social} <ArrowIconTwo />
-                    </Link>
-                  ))}
+              <div className="col-xl-3 col-lg-5"></div>
+              {SOCIAL_PROFILES.length > 0 ? (
+                <div className="col-xl-6 col-lg-7">
+                  <div className="tp-footer-copyright-social mb-20">
+                    {SOCIAL_PROFILES.map((social) => (
+                      <Link
+                        key={social.href}
+                        href={social.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-1"
+                      >
+                        {social.label} <ArrowIconTwo />
+                      </Link>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              ) : null}
               <div className="col-xl-3">
                 <div className="tp-footer-copyright-wrap text-lg-end mb-20">
                   <span className="tp-footer-copyright">
                     Copyright ©{" "}
-                    <span className="update-year">{getCurrentYear()}</span>
+                    <span className="update-year">{getCurrentYear()}</span>{" "}
+                    Astrovia Agency.
                   </span>
                 </div>
               </div>

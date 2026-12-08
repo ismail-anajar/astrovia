@@ -1,10 +1,14 @@
-import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-    title: "404 Not Found - Astrovia Agency",
-};
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+    title: "Page Not Found",
+    description: "The page you are looking for could not be found.",
+    path: "/404",
+    noIndex: true,
+});
 
 const page = () => {
     return (
@@ -13,10 +17,10 @@ const page = () => {
                 <div className="row">
                     <div className="col-xl-12">
                         <div className="tp-error-wrapper text-center">
-                            <h4 className="tp-error-title">Oops!</h4>
-                            <Image className="img-fluid" width={866} height={340} src="/assets/img/error/error.png" alt="error image" />
+                            <h1 className="tp-error-title">Oops!</h1>
+                            <Image className="img-fluid" width={866} height={340} src="/assets/img/error/error.png" alt="Page not found illustration" />
                             <div className="tp-error-content">
-                                <h4 className="tp-error-title-sm">Something went Wrong...</h4>
+                                <h2 className="tp-error-title-sm">Something went wrong...</h2>
                                 <p>Sorry, we {`couldn't`} find your page.</p>
                                 <Link className="tp-btn" href="/">Back to Home</Link>
                             </div>

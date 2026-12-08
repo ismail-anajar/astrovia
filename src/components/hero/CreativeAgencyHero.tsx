@@ -56,9 +56,14 @@ const CreativeAgencyHero = () => {
                 className="tp-hero-title-wrap text-center mb-40 tp_fade_anim"
                 data-delay=".4"
               >
-                <h2 className="tp-hero-title tp-title-middle-animetion tp-ff-sequel-bold-head">
+                <h1 className="tp-hero-title tp-title-middle-animetion tp-ff-sequel-bold-head">
                   Astrovia Agency
-                </h2>
+                  <span className="visually-hidden">
+                    {" "}
+                    — a creative agency for branding, web design,
+                    development, social media, and AI solutions
+                  </span>
+                </h1>
               </div>
             </div>
             <div className="col-lg-3 col-md-5">

@@ -1,14 +1,41 @@
 import ContactMeArea from "@/components/contact/ContactMeArea";
-import { Metadata } from "next";
+import JsonLd from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
+import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
 
-export const metadata: Metadata = {
-    title: "Contact - Astrovia Agency",
-};
+export const metadata = pageMetadata({
+    title: "Contact & Project Inquiries",
+    description:
+        "Contact Astrovia Agency to discuss a branding, web design, development, social media, or AI project. Tell us what you want to build.",
+    path: "/contact",
+    keywords: [
+        "contact Astrovia Agency",
+        "hire a creative agency",
+        "branding project inquiry",
+        "web design quote",
+        "AI project consultation",
+    ],
+});
+
+const structuredData = [
+    webPageSchema({
+        type: "ContactPage",
+        name: "Contact Astrovia Agency",
+        description:
+            "Start a branding, web design, development, social media, or AI project with Astrovia Agency.",
+        path: "/contact",
+    }),
+    breadcrumbSchema([
+        { name: "Home", path: "/" },
+        { name: "Contact", path: "/contact" },
+    ]),
+];
 
 const page = () => {
     return (
         <main>
-            <ContactMeArea/>
+            <JsonLd data={structuredData} />
+            <ContactMeArea />
         </main>
     );
 };

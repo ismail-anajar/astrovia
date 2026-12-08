@@ -11,7 +11,7 @@ const TeamIntro = () => {
                 <div className="row">
                     <div className="col-12">
                         <div className="tp-service-details-hero-title text-center">
-                            <h2 className="tp-ff-sequel-bold-head mb-30 tp_fade_anim" data-delay=".3">Our <span className="text-red">Creative</span><br /> Team Members</h2>
+                            <h1 className="tp-ff-sequel-bold-head mb-30 tp_fade_anim" data-delay=".3">The team behind <span className="text-red">Astrovia</span><br /> Agency</h1>
                             <div className="tp-breadcrumb-list tp_fade_anim" data-delay=".5">
                                 <ul>
                                     <li><SmartLink href="/">Home</SmartLink></li>

@@ -1,6 +1,9 @@
 import ProjectCard from "@/components/portfolio/ProjectCard";
+import JsonLd from "@/components/seo/JsonLd";
 import portfolioProjects, { getPortfolioProject } from "@/data/portfolio-projects";
 import type { PortfolioProjectImage } from "@/types/portfolio-project-dt";
+import { pageMetadata } from "@/lib/seo";
+import { breadcrumbSchema, creativeWorkSchema, webPageSchema } from "@/lib/schema";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -46,26 +49,30 @@ export async function generateMetadata({
     const project = getPortfolioProject(slug);
 
     if (!project) {
-        return { title: "Project not found - Astrovia Agency" };
+        return pageMetadata({
+            title: "Project Not Found",
+            description: "The requested project could not be found.",
+            path: `/portfolio/${slug}`,
+            noIndex: true,
+        });
     }
 
-    return {
-        title: `${project.title} — ${project.category} - Astrovia Agency`,
+    return pageMetadata({
+        title: `${project.title} — ${project.category}`,
         description: project.summary,
-        openGraph: {
-            title: `${project.title} - Astrovia Agency`,
-            description: project.summary,
-            type: "article",
-            images: [
-                {
-                    url: project.cover.src,
-                    width: project.cover.width,
-                    height: project.cover.height,
-                    alt: project.cover.alt,
-                },
-            ],
-        },
-    };
+        path: `/portfolio/${project.slug}`,
+        keywords: [
+            project.client,
+            project.category,
+            project.location,
+            ...project.services,
+        ],
+        image: project.cover.src,
+        imageAlt: project.cover.alt,
+        imageWidth: project.cover.width,
+        imageHeight: project.cover.height,
+        type: "article",
+    });
 }
 
 const ProjectPage = async ({ params }: ProjectPageProps) => {
@@ -85,8 +92,26 @@ const ProjectPage = async ({ params }: ProjectPageProps) => {
         .filter((item) => item.slug !== project.slug)
         .slice(0, 3);
 
+    const projectPath = `/portfolio/${project.slug}`;
+    const structuredData = [
+        webPageSchema({
+            type: "ItemPage",
+            name: `${project.title} — ${project.category}`,
+            description: project.summary,
+            path: projectPath,
+            image: project.cover.src,
+        }),
+        creativeWorkSchema(project),
+        breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Portfolio", path: "/portfolio" },
+            { name: project.title, path: projectPath },
+        ]),
+    ];
+
     return (
         <main>
+            <JsonLd data={structuredData} />
             <article>
                 <section className="astro-project-hero tp-hero-bg">
                     <div className="container">

@@ -20,7 +20,7 @@ const AboutUsTeam = () => {
                 <div className="about-us-team-slider-content">
                     <div className="text-center d-inline-block">
                         <h3 className="about-us-team-slider-title tp-ff-inter fw-600">The Team</h3>
-                        <SmartLink className="tp-btn tp-ff-inter text-uppercase" href="/team-details">
+                        <SmartLink className="tp-btn tp-ff-inter text-uppercase" href="/team">
                             <span>
                                 <span className="text-1">Discover Team</span>
                                 <span className="text-2">Discover Team</span>

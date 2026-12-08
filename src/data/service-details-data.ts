@@ -5,7 +5,7 @@ export const serviceDetailsData: ServiceDetail[] = [
         slug: "branding",
         index: "01",
         name: "Branding",
-        metaTitle: "Branding Services - Astrovia Agency",
+        metaTitle: "Branding Services",
         metaDescription:
             "Strategy-led branding, identity design, and visual systems that make your business unmistakable. Explore Astrovia Agency's branding services.",
         keywords: [
@@ -150,7 +150,7 @@ export const serviceDetailsData: ServiceDetail[] = [
         slug: "ui-ux-design",
         index: "02",
         name: "UI/UX Design",
-        metaTitle: "UI/UX Design Services - Astrovia Agency",
+        metaTitle: "UI/UX Design Services",
         metaDescription:
             "Research-led UX, intuitive interfaces, and scalable design systems for digital products. Explore Astrovia Agency's UI/UX design services.",
         keywords: [
@@ -300,7 +300,7 @@ export const serviceDetailsData: ServiceDetail[] = [
         slug: "development",
         index: "03",
         name: "Development",
-        metaTitle: "Web & App Development Services - Astrovia Agency",
+        metaTitle: "Web & App Development Services",
         metaDescription:
             "Fast, scalable websites, web apps, and mobile products built with modern technology. Explore Astrovia Agency's development services.",
         keywords: [
@@ -450,7 +450,7 @@ export const serviceDetailsData: ServiceDetail[] = [
         slug: "social-media",
         index: "04",
         name: "Social Media",
-        metaTitle: "Social Media Services - Astrovia Agency",
+        metaTitle: "Social Media Services",
         metaDescription:
             "Strategy, content, design, and paid social that turn attention into a loyal audience. Explore Astrovia Agency's social media services.",
         keywords: [
@@ -600,7 +600,7 @@ export const serviceDetailsData: ServiceDetail[] = [
         slug: "ai-solutions",
         index: "05",
         name: "AI Solutions",
-        metaTitle: "AI Solutions & Automation - Astrovia Agency",
+        metaTitle: "AI Solutions & Automation",
         metaDescription:
             "Practical AI integration, workflow automation, and custom AI tools that make teams faster and smarter. Explore Astrovia Agency's AI solutions.",
         keywords: [

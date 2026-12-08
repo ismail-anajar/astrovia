@@ -88,7 +88,8 @@ const FooterMainContent = () => {
             <div className="tp-footer-copyright-wrap text-lg-end mb-20">
               <span className="tp-footer-copyright">
                 Copyright ©{" "}
-                <span className="update-year">{getCurrentYear()}</span>
+                <span className="update-year">{getCurrentYear()}</span>{" "}
+                Astrovia Agency.
               </span>
             </div>
           </div>

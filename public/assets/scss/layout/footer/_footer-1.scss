@@ -32,10 +32,12 @@
       font-size: 30px;
     }
     @media #{$xs} {
-      font-size: 38px;
+      font-size: 24px;
     }
     & a {
       text-decoration: underline;
+      overflow-wrap: anywhere;
+      word-break: break-word;
       &:hover {
         color: var(--tp-theme-primary);
         text-decoration-color: var(--tp-theme-primary);
@@ -245,6 +247,9 @@
       font-size: 42px;
       @media #{$xxl,$xl,$lg,$md,$sm,$xs} {
         font-size: 36px;
+      }
+      @media #{$sm,$xs} {
+        font-size: 24px;
       }
     }
     & .tp-hero-social a {

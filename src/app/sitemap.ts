@@ -1,0 +1,94 @@
+import type { MetadataRoute } from "next";
+
+import { absoluteUrl } from "@/lib/seo";
+import { siteConfig } from "@/config/site";
+import { serviceDetailsData } from "@/data/service-details-data";
+import portfolioProjects from "@/data/portfolio-projects";
+import { teamData } from "@/data/team-data";
+
+const lastModified = new Date();
+
+export default function sitemap(): MetadataRoute.Sitemap {
+    const staticRoutes: MetadataRoute.Sitemap = [
+        {
+            url: siteConfig.url,
+            lastModified,
+            changeFrequency: "weekly",
+            priority: 1,
+        },
+        {
+            url: absoluteUrl("/services"),
+            lastModified,
+            changeFrequency: "weekly",
+            priority: 0.9,
+        },
+        {
+            url: absoluteUrl("/portfolio"),
+            lastModified,
+            changeFrequency: "weekly",
+            priority: 0.9,
+        },
+        {
+            url: absoluteUrl("/about-us"),
+            lastModified,
+            changeFrequency: "monthly",
+            priority: 0.8,
+        },
+        {
+            url: absoluteUrl("/contact"),
+            lastModified,
+            changeFrequency: "monthly",
+            priority: 0.8,
+        },
+        {
+            url: absoluteUrl("/faq"),
+            lastModified,
+            changeFrequency: "monthly",
+            priority: 0.7,
+        },
+        {
+            url: absoluteUrl("/team"),
+            lastModified,
+            changeFrequency: "monthly",
+            priority: 0.6,
+        },
+    ];
+
+    const serviceRoutes: MetadataRoute.Sitemap = serviceDetailsData.map(
+        (service) => ({
+            url: absoluteUrl(`/services/${service.slug}`),
+            lastModified,
+            changeFrequency: "monthly",
+            priority: 0.8,
+            images: [
+                absoluteUrl(service.hero.image.src),
+                absoluteUrl(service.banner.src),
+            ],
+        })
+    );
+
+    const projectRoutes: MetadataRoute.Sitemap = portfolioProjects.map(
+        (project) => ({
+            url: absoluteUrl(`/portfolio/${project.slug}`),
+            lastModified,
+            changeFrequency: "monthly",
+            priority: 0.8,
+            images: [
+                absoluteUrl(project.cover.src),
+                ...project.gallery.slice(0, 4).map((image) =>
+                    absoluteUrl(image.src)
+                ),
+            ],
+        })
+    );
+
+    const teamRoutes: MetadataRoute.Sitemap = teamData.map((member) => ({
+        url: absoluteUrl(`/team-details/${member.id}`),
+        lastModified,
+        changeFrequency: "yearly",
+        priority: 0.5,
+        images: [absoluteUrl(member.image)],
+    }));
+
+    return [...staticRoutes, ...serviceRoutes, ...projectRoutes, ...teamRoutes];
+}

@@ -62,13 +62,13 @@ const TeamDetailsArea = ({ id }: IdProps) => {
                     <div className="col-xxl-5 col-xl-6 col-lg-6">
                         <div className="tp-team-details-wrapper mr-115 mb-30">
                             <div className="tp-team-details-text">
-                                <h4 className="tp-section-title fs-92 tp-ff-sequel-semi-bold mb-15">
+                                <h1 className="tp-section-title fs-92 tp-ff-sequel-semi-bold mb-15">
                                     {teamInfo?.name.split(" ").map((w, i) => (
                                         <span key={i}>
                                             {w} <br />
                                         </span>
                                     ))}
-                                </h4>
+                                </h1>
                                 <span className="tp-team-details-text-sub mb-30 d-inline-block">
                                     {teamInfo?.role}
                                 </span>

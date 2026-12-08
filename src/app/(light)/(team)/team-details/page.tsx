@@ -1,17 +1,9 @@
+import { permanentRedirect } from "next/navigation";
 
-import TeamDetailsArea from "@/components/team/TeamDetailsArea";
-import { Metadata } from "next";
-
-export const metadata: Metadata = {
-    title: "Team Details - Astrovia Agency",
-};
-
-const Page = () => {
-    return (
-        <main>
-            <TeamDetailsArea id={1}/>
-        </main>
-    );
-};
-
-export default Page;
+/**
+ * This index previously rendered member #1 and duplicated the canonical
+ * /team-details/[id] page. Send visitors and crawlers to the team overview.
+ */
+export default function TeamDetailsIndex() {
+    permanentRedirect("/team");
+}
