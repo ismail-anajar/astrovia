@@ -127,12 +127,12 @@ const CreativeAgencyHero = () => {
             <div className="col-lg-6 col-md-7">
               <div className="tp-hero-btn mb-30 d-flex flex-wrap gap-2 justify-content-md-center">
                 <div
-                  className="tp_fade_anim"
+                  className="tp_fade_anim tp-hero-w-responsive"
                   data-delay=".6"
                   data-fade-from="bottom"
                   data-ease="bounce"
                 >
-                  <Link className="tp-btn" href="/portfolio">
+                  <Link className="tp-btn w-100" href="/portfolio">
                     <span>
                       <span className="text-1">Explore Our Work</span>
                       <span className="text-2">Explore Our Work</span>
@@ -144,12 +144,12 @@ const CreativeAgencyHero = () => {
                   </Link>
                 </div>
                 <div
-                  className="tp_fade_anim"
+                  className="tp_fade_anim tp-hero-w-responsive"
                   data-delay=".7"
                   data-fade-from="bottom"
                   data-ease="bounce"
                 >
-                  <Link className="tp-btn tp-btn-grey" href="/contact">
+                  <Link className="tp-btn tp-btn-grey w-100" href="/contact">
                     <span>
                       <span className="text-1">Start A Project</span>
                       <span className="text-2">Start A Project</span>

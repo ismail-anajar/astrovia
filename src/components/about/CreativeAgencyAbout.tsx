@@ -18,7 +18,7 @@ const features = [
 
 const CreativeAgencyAbout = () => {
   return (
-    <section className="tp-about-area pt-85">
+    <section className="tp-about-area pt-60">
       <div className="container">
         <div className="row align-items-end">
           <div className="col-xxl-10 col-xl-12">

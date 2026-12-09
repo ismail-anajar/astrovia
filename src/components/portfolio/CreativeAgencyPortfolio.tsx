@@ -20,7 +20,7 @@ const CreativeAgencyPortfolio = () => {
                 We Don&apos;t Just Build. We Create Experiences That Matter
                 <span className="tp-about-btn-transform d-inline-block ml-20">
                   <SmartLink
-                    className="tp-btn tp-btn-white-border tp-ff-inter"
+                    className="tp-btn tp-btn-white-border tp-ff-inter w-responsive"
                     href="/portfolio"
                   >
                     <span>

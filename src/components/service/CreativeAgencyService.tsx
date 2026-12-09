@@ -127,7 +127,7 @@ const CreativeAgencyService = () => {
               ))}
 
               <div className="tp-service-btn pt-30">
-                <SmartLink className="tp-btn" href="/services">
+                <SmartLink className="tp-btn w-responsive" href="/services">
                   <span>
                     <span className="text-1">Explore Our Services</span>
                     <span className="text-2">Explore Our Services</span>

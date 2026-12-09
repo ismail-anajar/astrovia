@@ -20,7 +20,7 @@ const CreativeAgencyFooter = () => {
                   Let&apos;s build something amazing together{" "}
                   <span className="tp-about-btn-transform d-inline-block">
                     <SmartLink
-                      className="tp-btn tp-btn-border tp-ff-inter"
+                      className="tp-btn tp-btn-border tp-ff-inter w-responsive"
                       href="/contact"
                     >
                       <span>
