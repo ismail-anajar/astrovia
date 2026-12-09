@@ -11,6 +11,7 @@ export interface PortfolioProject {
     title: string;
     client: string;
     category: string;
+    filters: string[];
     year: string;
     location: string;
     accent: string;

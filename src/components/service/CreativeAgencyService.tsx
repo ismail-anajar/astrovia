@@ -70,7 +70,7 @@ const CreativeAgencyService = () => {
           <div className="col-12">
             <div className="tp-service-subtitle-wrap tp-about-border pt-25 d-flex justify-content-between gap-3 mb-50">
               <span className="tp-section-subtitle tp-ff-sequel-roman">
-                Our latest Services
+                What We Do
               </span>
               {/* <span className="tp-section-subtitle tp-ff-sequel-roman">( 24 )</span> */}
             </div>
@@ -129,8 +129,8 @@ const CreativeAgencyService = () => {
               <div className="tp-service-btn pt-30">
                 <SmartLink className="tp-btn" href="/services">
                   <span>
-                    <span className="text-1">More Services</span>
-                    <span className="text-2">More Services</span>
+                    <span className="text-1">Explore Our Services</span>
+                    <span className="text-2">Explore Our Services</span>
                   </span>
                   <i>
                     <ButtonArrowIcon />

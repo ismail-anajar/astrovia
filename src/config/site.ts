@@ -16,35 +16,40 @@ export const siteConfig = {
   ),
   locale: "en_US",
   language: "en",
-  title: "Astrovia Agency | Branding, Web Design & AI Solutions",
+  title: "Astrovia Agency | Branding, Web Design, Video & AI",
   description:
-    "Astrovia Agency is a creative studio building bold brands, high-performing websites and apps, social campaigns, and practical AI solutions.",
+    "Astrovia Agency is a creative studio building bold brands, high-performing websites and apps, social campaigns, video, and practical AI solutions.",
   shortDescription:
-    "Branding, web design, development, social media, and AI solutions for ambitious brands.",
+    "Branding, web design, development, social media, video editing, and AI solutions for ambitious brands.",
   tagline: "Brands, websites, and digital experiences that move the needle.",
-  email: "hello@astrovia.agency",
+  email: "astroviaagency@gmail.com",
+  location: "United States",
   /**
-   * Add the real phone number and postal address when they are confirmed.
-   * They enable stronger local SEO and LocalBusiness rich results.
+   * Add the street address and city when they are confirmed. They enable
+   * stronger local SEO and LocalBusiness rich results.
    * Example:
-   * telephone: "+212 770 010 007",
+   * telephone: "+1 555 010 0000",
    * address: {
-   *   streetAddress: "158b Avenue de Roma",
-   *   addressLocality: "Lisboa",
-   *   addressCountry: "PT",
+   *   streetAddress: "123 Main Street",
+   *   addressLocality: "New York",
+   *   addressRegion: "NY",
+   *   postalCode: "10001",
+   *   addressCountry: "US",
    * },
    */
   telephone: undefined as string | undefined,
-  address: undefined as
+  address: {
+    addressCountry: "US",
+  } as
     | {
-        streetAddress: string;
-        addressLocality: string;
+        streetAddress?: string;
+        addressLocality?: string;
         postalCode?: string;
         addressRegion?: string;
         addressCountry: string;
       }
     | undefined,
-  areaServed: ["Worldwide"],
+  areaServed: ["United States", "Worldwide"],
   /**
    * Add the official social profile URLs (LinkedIn, Instagram, Behance,
    * Dribbble, etc.) so Organization schema can declare them via sameAs.
@@ -61,6 +66,9 @@ export const siteConfig = {
     "Mobile applications",
     "Social media strategy",
     "Content design",
+    "Video editing",
+    "Motion graphics",
+    "Short-form video",
     "AI integration",
     "Workflow automation",
   ],
@@ -72,6 +80,8 @@ export const siteConfig = {
     "web development",
     "UI/UX design",
     "social media agency",
+    "video editing agency",
+    "motion graphics",
     "AI solutions",
     "digital agency",
     "Astrovia Agency",

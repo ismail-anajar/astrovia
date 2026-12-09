@@ -146,8 +146,8 @@ The site ships with the technical foundation search engines and LLM products nee
 - **Structured data** — Organization, ProfessionalService, WebSite, WebPage, Service, FAQPage, CreativeWork, Person, ItemList, and BreadcrumbList JSON-LD are generated from the same static data as the pages. See `src/lib/schema.ts`.
 - **Crawl files** — `src/app/sitemap.ts` and `src/app/robots.ts` generate `/sitemap.xml` and `/robots.txt`. The robots policy explicitly allows major AI crawlers (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, and others).
 - **LLM knowledge files** — `/llms.txt` is a short, link-rich brief; `/llms-full.txt` contains expanded service, process, FAQ, and case-study details. Both are generated from local data by `src/lib/llms.ts`.
-- **Social image** — `/og` generates a 1200×630 branded card with `next/og`.
-- **Entity consistency** — name, description, email, services, and social profiles come from `src/config/site.ts`. Update that file when business details change.
+- **Social image** — `/og` generates a branded 1200×630 card with `next/og`. Service pages use their own cover in `public/assets/img/og/services/`, and project pages use their project cover in `public/assets/img/og/projects/`, so shared links never fall back to the generic card. Regenerate those files if the source image changes.
+- **Entity consistency** — name, description, email, location, services, and social profiles come from `src/config/site.ts`. Update that file when business details change.
 - **Internal linking** — navigation and footer links point at canonical routes, and legacy template URLs permanently redirect in `next.config.ts`.
 
 ### After launch

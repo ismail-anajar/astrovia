@@ -100,10 +100,9 @@ const CreativeAgencyFooter = () => {
           </div>
           <div className="tp-footer-copyright-area tp-about-border pt-30 mt-70 pb-10">
             <div className="row align-items-center">
-              <div className="col-xl-3 col-lg-5"></div>
               {SOCIAL_PROFILES.length > 0 ? (
-                <div className="col-xl-6 col-lg-7">
-                  <div className="tp-footer-copyright-social mb-20">
+                <div className="col-12">
+                  <div className="tp-footer-copyright-social justify-content-center mb-20">
                     {SOCIAL_PROFILES.map((social) => (
                       <Link
                         key={social.href}
@@ -118,8 +117,8 @@ const CreativeAgencyFooter = () => {
                   </div>
                 </div>
               ) : null}
-              <div className="col-xl-3">
-                <div className="tp-footer-copyright-wrap text-lg-end mb-20">
+              <div className="col-12">
+                <div className="tp-footer-copyright-wrap text-center mb-20">
                   <span className="tp-footer-copyright">
                     Copyright ©{" "}
                     <span className="update-year">{getCurrentYear()}</span>{" "}

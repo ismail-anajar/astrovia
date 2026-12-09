@@ -3,7 +3,8 @@ export type ServiceSlug =
     | "ui-ux-design"
     | "development"
     | "social-media"
-    | "ai-solutions";
+    | "ai-solutions"
+    | "video-editing";
 
 export interface ServiceDetailImage {
     src: string;

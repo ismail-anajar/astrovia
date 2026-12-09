@@ -7,7 +7,7 @@ export const teamData: TeamMember[] = [
     role: "Co-Ordinator",
     image: "/assets/img/team/membar.jpg",
     phone: "+(302) 555-0107",
-    email: "hello@astrovia.agency",
+    email: "astroviaagency@gmail.com",
     description:
       "As a creative coordinator, Halvam focuses on managing cross-functional teams and delivering high-quality outcomes for global clients.",
     details: [

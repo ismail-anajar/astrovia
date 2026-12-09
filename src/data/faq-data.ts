@@ -18,19 +18,19 @@ export const faqItems: FaqItemDt[] = [
         id: "Two",
         title: "What services does Astrovia Agency offer?",
         content:
-            "The studio offers five core services: branding (strategy, identity, and guidelines), UI/UX design (research, wireframes, interfaces, and design systems), development (websites, web apps, e-commerce, and mobile products), social media (strategy, content, and paid campaigns), and AI solutions (integration, automation, and custom tools).",
+            "The studio offers six core services: branding (strategy, identity, and guidelines), UI/UX design (research, wireframes, interfaces, and design systems), development (websites, web apps, e-commerce, and mobile products), social media (strategy, content, and paid campaigns), video editing (editing, motion graphics, captions, and short-form content), and AI solutions (integration, automation, and custom tools).",
     },
     {
         id: "Three",
         title: "Where is Astrovia Agency based, and do you work internationally?",
         content:
-            "Astrovia Agency is a remote-first creative studio that works with clients internationally. Projects have been delivered for companies and organisations in the United States, Morocco, France, Portugal, and beyond, with collaboration handled across time zones.",
+            "Astrovia Agency is based in the United States and works as a remote-first creative studio with clients internationally. Projects have been delivered for companies and organisations in the United States, Morocco, France, Portugal, and beyond, with collaboration handled across time zones.",
     },
     {
         id: "Four",
         title: "How long does a project take?",
         content:
-            "A focused brand identity usually takes 6–10 weeks. A marketing website typically takes 4–8 weeks, while a custom web application usually takes 8–16 weeks or more. AI pilots often run 4–12 weeks. Every timeline is confirmed after discovery, once the scope and decision process are clear.",
+            "A focused brand identity usually takes 6–10 weeks. A marketing website typically takes 4–8 weeks, while a custom web application usually takes 8–16 weeks or more. AI pilots often run 4–12 weeks, and video edits take a few days for a short social clip or 2–4 weeks for a longer brand film. Every timeline is confirmed after discovery, once the scope and decision process are clear.",
     },
     {
         id: "Five",
@@ -66,7 +66,7 @@ export const faqItems: FaqItemDt[] = [
         id: "Ten",
         title: "How do I start a project with Astrovia Agency?",
         content:
-            "Send a short brief through the contact page or email hello@astrovia.agency. Include what you want to build, the problem you are solving, your ideal timeline, and a rough budget range if you have one. The studio will reply with the next steps and, when it is a good fit, a discovery call.",
+            "Send a short brief through the contact page or email astroviaagency@gmail.com. Include what you want to build, the problem you are solving, your ideal timeline, and a rough budget range if you have one. The studio will reply with the next steps and, when it is a good fit, a discovery call.",
     },
     {
         id: "Eleven",
@@ -85,6 +85,12 @@ export const faqItems: FaqItemDt[] = [
         title: "Do you offer AI solutions for businesses?",
         content:
             "Yes. Astrovia Agency builds practical AI systems: integrations inside existing products, workflow automation, custom assistants, smart search, summarisation, and internal tools. The focus is a real business bottleneck and a measurable result, not a demo that never ships.",
+    },
+    {
+        id: "Fourteen",
+        title: "Do you offer video editing and motion graphics?",
+        content:
+            "Yes. Astrovia Agency edits brand films, interviews, product and service videos, event highlights, social campaigns, and short-form vertical content. The work covers story-first editing, motion graphics, captions, colour correction, sound polish, and platform-ready exports.",
     },
 ];
 
@@ -135,6 +141,6 @@ export const digitalStudioFaq: FaqItemDt[] = [
         id: "collapseSaven",
         question: "How do I start a project?",
         answer:
-            "Send a short brief through the contact page or email hello@astrovia.agency with your goals, timeline, and budget range. The studio will reply with next steps.",
+            "Send a short brief through the contact page or email astroviaagency@gmail.com with your goals, timeline, and budget range. The studio will reply with next steps.",
     },
 ];

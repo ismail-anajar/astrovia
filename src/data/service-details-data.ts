@@ -751,6 +751,161 @@ export const serviceDetailsData: ServiceDetail[] = [
             buttonLabel: "Start the conversation",
         },
     },
+    {
+        slug: "video-editing",
+        index: "06",
+        name: "Video Editing",
+        metaTitle: "Video Editing & Motion Graphics",
+        metaDescription:
+            "Professional video editing, motion graphics, and short-form content that turn raw footage into stories people watch. Explore Astrovia Agency's video editing services.",
+        keywords: [
+            "video editing agency",
+            "video editing services",
+            "motion graphics",
+            "short-form video editing",
+            "social media video editing",
+        ],
+        hero: {
+            eyebrow: "Video Editing",
+            title: "Footage that earns the next second.",
+            intro:
+                "We shape raw footage into clear, gripping stories — cut for pace, polished with motion graphics, and built for the place where people will actually watch.",
+            highlights: ["Video editing", "Motion graphics", "Short-form content"],
+            ctaLabel: "Let's Cut Your Story",
+            image: {
+                src: "/assets/img/service/video-editing.jpeg",
+                alt: "Video editing suite with monitor timelines and a glowing film strip twisting through the air",
+            },
+        },
+        banner: {
+            src: "/assets/img/service/video-editing.jpeg",
+            alt: "Editing timeline and footage on dual monitors in a dark studio",
+        },
+        process: {
+            eyebrow: "Our process",
+            title: "From loose footage to a cut that holds attention.",
+            description:
+                "Every edit starts with the story and the viewing context, not the transition pack. We build the structure first, then layer in rhythm, sound, and graphics.",
+            steps: [
+                {
+                    title: "Brief",
+                    description:
+                        "We agree on the audience, platform, message, length, and the action the video should drive before a single clip is cut.",
+                },
+                {
+                    title: "Assembly",
+                    description:
+                        "We review the footage, select the strongest moments, and assemble a clear story spine in the right order.",
+                },
+                {
+                    title: "Rough Cut",
+                    description:
+                        "Pacing, structure, and transitions take shape. You see the story working before we spend time on polish.",
+                },
+                {
+                    title: "Polish",
+                    description:
+                        "We refine timing, add motion graphics, captions, colour correction, and sound design so the cut feels finished.",
+                },
+                {
+                    title: "Delivery",
+                    description:
+                        "You receive exports sized for each platform, plus organised source files and any agreed versions for future use.",
+                },
+            ],
+        },
+        offerings: {
+            eyebrow: "What we offer",
+            title: "Editing built for the way people watch.",
+            intro:
+                "From long-form stories to vertical clips, we edit with the destination in mind — keeping the message clear whether the viewer is leaning in or scrolling past.",
+            items: [
+                {
+                    title: "Video Editing",
+                    description:
+                        "Story-first cuts for brand films, interviews, product videos, and event content.",
+                },
+                {
+                    title: "Motion Graphics",
+                    description:
+                        "Animated titles, lower thirds, logo reveals, and graphic elements that carry the brand.",
+                },
+                {
+                    title: "Short-Form Video",
+                    description:
+                        "Fast, vertical edits for Reels, TikTok, and Shorts, with hooks and pacing built for the feed.",
+                },
+                {
+                    title: "Social Media Video",
+                    description:
+                        "Campaign edits and cutdowns that keep one story consistent across every channel.",
+                },
+                {
+                    title: "Colour & Sound",
+                    description:
+                        "Colour correction, clean audio, music, and sound effects that make the edit feel professional.",
+                },
+                {
+                    title: "Captions & Subtitles",
+                    description:
+                        "Readable, on-brand captions that keep silent viewers engaged and improve accessibility.",
+                },
+            ],
+        },
+        faq: {
+            eyebrow: "Good to know",
+            title: "The questions worth asking before you send footage.",
+            items: [
+                {
+                    question: "What kinds of video do you edit?",
+                    answer:
+                        "We edit brand films, interviews, product and service videos, event highlights, social campaigns, and short-form vertical content. If you have footage and a clear goal, we can shape it into a finished edit.",
+                },
+                {
+                    question: "How long does a video edit take?",
+                    answer:
+                        "A short social edit can take a few days, while a longer brand film with motion graphics usually takes two to four weeks. The timeline depends on footage volume, graphics, and the number of review rounds, and is confirmed before work starts.",
+                },
+                {
+                    question: "Do you shoot the video as well?",
+                    answer:
+                        "Our core service is editing and post-production. We can work with footage you have already captured, or help you plan a shoot and brief a production partner when new footage is needed.",
+                },
+                {
+                    question: "Can you work with our existing brand assets?",
+                    answer:
+                        "Yes. We use your logo, typography, colours, and templates so the video feels like part of the same brand system. If the assets are incomplete, we can create a simple motion kit for the edit.",
+                },
+                {
+                    question: "How many revisions are included?",
+                    answer:
+                        "Most projects include two structured review rounds — one on the rough cut and one on the polished version. Additional rounds are agreed in the proposal so scope and timing stay clear.",
+                },
+                {
+                    question: "How do we receive the final files?",
+                    answer:
+                        "You receive platform-ready exports in the formats and aspect ratios you need, delivered through a shared folder. Organised project files can be included when agreed in the scope.",
+                },
+            ],
+        },
+        message: {
+            eyebrow: "Cut with intent",
+            title: "A good edit is felt before it is noticed.",
+            description:
+                "The best cuts do not show off. They remove hesitation, keep the story moving, and make every second feel like it belongs.",
+            image: {
+                src: "/assets/img/service/video-editing.jpeg",
+                alt: "Glowing film strip and editing timeline representing story, rhythm, and motion",
+            },
+        },
+        cta: {
+            eyebrow: "Start with the story",
+            title: "Let's Cut Your Story.",
+            description:
+                "Send us the footage, the goal, and where it needs to run. We will shape the edit around the audience you want to reach.",
+            buttonLabel: "Start the conversation",
+        },
+    },
 ];
 
 export const getServiceDetail = (slug: string) =>

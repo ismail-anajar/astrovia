@@ -1,0 +1,908 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/*  Astrovia case study
+/*----------------------------------------*/
+
+.astro-project-label {
+    display: block;
+    margin-bottom: 16px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #8a8a8a;
+}
+
+/* case study — hero */
+.astro-project-hero {
+    background-color: #fff;
+    padding: 175px 0 70px;
+
+    @media #{$lg, $md} {
+        padding-top: 150px;
+    }
+
+    @media #{$sm, $xs} {
+        padding: 130px 0 50px;
+    }
+
+    &-topline {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding-bottom: 22px;
+        border-bottom: 1px solid rgba(30, 30, 30, 0.12);
+        margin-bottom: 60px;
+
+        @media #{$sm, $xs} {
+            margin-bottom: 40px;
+        }
+    }
+
+    &-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--tp-common-black);
+
+        span {
+            transition: transform 0.3s ease;
+        }
+
+        &:hover span {
+            transform: translateX(-4px);
+        }
+    }
+
+    &-count {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #8a8a8a;
+    }
+
+    &-intro {
+        max-width: 1180px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    &-kicker {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 26px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #6b6b6b;
+    }
+
+    &-dot {
+        width: 8px;
+        height: 8px;
+        display: inline-block;
+        flex-shrink: 0;
+        border-radius: 50%;
+    }
+
+    &-title {
+        margin: 0;
+        font-family: var(--tp-ff-sequel-bold-head);
+        font-size: clamp(58px, 10vw, 150px);
+        line-height: 0.88;
+        letter-spacing: -0.055em;
+        text-transform: uppercase;
+        color: var(--tp-common-black);
+        text-wrap: balance;
+
+        @media #{$sm, $xs} {
+            letter-spacing: -0.04em;
+        }
+    }
+
+    &-summary {
+        max-width: 700px;
+        margin: 28px auto 0;
+        font-size: 20px;
+        line-height: 1.6;
+        letter-spacing: -0.015em;
+        color: var(--tp-grey-1);
+
+        @media #{$md, $sm} {
+            font-size: 18px;
+        }
+
+        @media #{$xs} {
+            margin-top: 22px;
+            font-size: 16px;
+        }
+    }
+
+    &-actions {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 16px 30px;
+        margin-top: 36px;
+
+        @media #{$xs} {
+            margin-top: 28px;
+        }
+    }
+
+    &-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding-bottom: 7px;
+        border-bottom: 1px solid rgba(30, 30, 30, 0.22);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--tp-common-black);
+
+        span {
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        &:hover {
+            color: var(--tp-theme-primary);
+            border-color: currentColor;
+
+            span {
+                transform: translateY(4px);
+            }
+        }
+    }
+}
+
+/* case study — cover */
+.astro-project-cover {
+    background-color: #fff;
+    padding: 0 0 80px;
+
+    @media #{$sm, $xs} {
+        padding-bottom: 55px;
+    }
+
+    &-figure {
+        margin: 0;
+    }
+
+    &-media {
+        overflow: hidden;
+        border-radius: 14px;
+        background-color: #ededed;
+
+        img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        @media #{$xs} {
+            border-radius: 10px;
+        }
+    }
+
+    &-caption {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        margin-top: 14px;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #8a8a8a;
+
+        @media #{$xs} {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 6px;
+        }
+    }
+}
+
+.astro-project-meta {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 30px;
+    margin: 46px 0 0;
+    padding: 26px 0;
+    border-top: 1px solid rgba(30, 30, 30, 0.12);
+    border-bottom: 1px solid rgba(30, 30, 30, 0.12);
+
+    @media #{$lg, $md} {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 40px;
+    }
+
+    @media #{$sm, $xs} {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        margin-top: 36px;
+        padding: 22px 0;
+    }
+
+    &-item {
+        dt {
+            margin-bottom: 6px;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #8a8a8a;
+        }
+
+        dd {
+            margin: 0;
+            font-family: var(--tp-ff-sequel-semi-bold);
+            font-size: 18px;
+            line-height: 1.35;
+            letter-spacing: -0.02em;
+            color: var(--tp-common-black);
+        }
+    }
+}
+
+/* case study — story */
+.astro-project-story {
+    background-color: var(--tp-grey-4);
+    padding: 110px 0;
+
+    @media #{$lg, $md} {
+        padding: 85px 0;
+    }
+
+    @media #{$sm, $xs} {
+        padding: 60px 0 70px;
+    }
+
+    &-rail {
+        position: sticky;
+        top: 120px;
+
+        @media #{$lg, $md, $sm, $xs} {
+            position: static;
+            margin-bottom: 45px;
+        }
+    }
+
+    &-title {
+        margin: 0 0 26px;
+        font-family: var(--tp-ff-sequel-bold-head);
+        font-size: clamp(38px, 4.8vw, 66px);
+        line-height: 0.94;
+        letter-spacing: -0.045em;
+        text-transform: uppercase;
+        color: var(--tp-common-black);
+    }
+
+    &-count {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        color: #8a8a8a;
+    }
+
+    &-details {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        gap: 40px;
+        margin-top: 50px;
+        padding-top: 36px;
+        border-top: 1px solid rgba(30, 30, 30, 0.12);
+
+        @media #{$sm, $xs} {
+            grid-template-columns: 1fr;
+            gap: 28px;
+            margin-top: 40px;
+        }
+    }
+
+    &-subtitle {
+        margin: 0 0 14px;
+        font-family: var(--tp-ff-body);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #8a8a8a;
+    }
+}
+
+.astro-project-chapters {
+    border-top: 1px solid rgba(30, 30, 30, 0.12);
+}
+
+.astro-project-chapter {
+    display: grid;
+    grid-template-columns: 86px minmax(0, 1fr);
+    gap: 26px;
+    padding: 34px 0;
+    border-bottom: 1px solid rgba(30, 30, 30, 0.12);
+
+    @media #{$sm, $xs} {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 26px 0;
+    }
+
+    &-index {
+        font-family: var(--tp-ff-sequel-bold-head);
+        font-size: 44px;
+        line-height: 0.9;
+        letter-spacing: -0.04em;
+        color: rgba(30, 30, 30, 0.18);
+
+        @media #{$sm, $xs} {
+            font-size: 30px;
+        }
+    }
+
+    &-title {
+        margin: 0 0 10px;
+        font-family: var(--tp-ff-sequel-semi-bold);
+        font-size: 22px;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+        text-transform: uppercase;
+        color: var(--tp-common-black);
+
+        @media #{$sm, $xs} {
+            font-size: 18px;
+        }
+    }
+
+    &-body p {
+        margin: 0;
+        font-size: 17px;
+        line-height: 1.75;
+        letter-spacing: -0.01em;
+        color: #555;
+
+        @media #{$sm, $xs} {
+            font-size: 16px;
+        }
+    }
+}
+
+.astro-project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        padding: 7px 13px;
+        border: 1px solid rgba(30, 30, 30, 0.14);
+        border-radius: 40px;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.4;
+        color: #555;
+    }
+}
+
+.astro-project-deliverables {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        position: relative;
+        margin-bottom: 6px;
+        padding-left: 16px;
+        font-size: 14px;
+        line-height: 1.55;
+        color: #555;
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: 9px;
+            left: 0;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background-color: var(--tp-common-black);
+            opacity: 0.28;
+        }
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+}
+
+.astro-project-related {
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(30, 30, 30, 0.12);
+
+    &-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 24px;
+    }
+
+    &-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding-bottom: 5px;
+        border-bottom: 1px solid rgba(30, 30, 30, 0.2);
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--tp-common-black);
+
+        svg {
+            opacity: 0.4;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        &:hover {
+            color: var(--tp-theme-primary);
+            border-color: currentColor;
+
+            svg {
+                opacity: 1;
+                transform: translateX(4px);
+            }
+        }
+    }
+}
+
+/* case study — gallery */
+.astro-project-gallery {
+    background-color: #fff;
+    padding: 110px 0 90px;
+
+    @media #{$lg, $md} {
+        padding-top: 85px;
+    }
+
+    @media #{$sm, $xs} {
+        padding: 60px 0 50px;
+    }
+
+    &-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 46px;
+
+        @media #{$sm, $xs} {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 30px;
+        }
+    }
+
+    &-title {
+        margin: 0;
+        font-family: var(--tp-ff-sequel-bold-head);
+        font-size: clamp(40px, 5.5vw, 78px);
+        line-height: 0.9;
+        letter-spacing: -0.05em;
+        text-transform: uppercase;
+        color: var(--tp-common-black);
+    }
+
+    &-count {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #8a8a8a;
+        white-space: nowrap;
+    }
+}
+
+.astro-project-poster {
+    position: relative;
+    height: clamp(380px, 58vw, 760px);
+    overflow: hidden;
+    background-color: #111;
+    color: var(--tp-common-white);
+
+    &-image {
+        object-fit: cover;
+    }
+
+    &-shade {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.12) 0%,
+            rgba(0, 0, 0, 0.05) 40%,
+            rgba(0, 0, 0, 0.72) 100%
+        );
+    }
+
+    &-content {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        display: flex;
+        padding: clamp(24px, 4vw, 54px) 0;
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+    }
+
+    &-eyebrow {
+        max-width: 70%;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.72);
+    }
+
+    &-bottom {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 30px;
+
+        @media #{$sm, $xs} {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+        }
+    }
+
+    &-title {
+        max-width: 900px;
+        margin: 0;
+        font-family: var(--tp-ff-sequel-bold-head);
+        font-size: clamp(40px, 7vw, 110px);
+        line-height: 0.86;
+        letter-spacing: -0.05em;
+        text-transform: uppercase;
+        color: var(--tp-common-white);
+    }
+
+    &-meta {
+        flex-shrink: 0;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.72);
+    }
+}
+
+.astro-project-masonry {
+    columns: 2;
+    column-gap: 36px;
+    margin-top: 70px;
+
+    @media #{$md} {
+        column-gap: 28px;
+        margin-top: 55px;
+    }
+
+    @media #{$sm, $xs} {
+        columns: 1;
+        column-gap: 0;
+        margin-top: 45px;
+    }
+}
+
+.astro-project-figure {
+    break-inside: avoid;
+    margin: 0 0 40px;
+
+    @media #{$sm, $xs} {
+        margin-bottom: 30px;
+    }
+
+    &-media {
+        position: relative;
+        display: block;
+        width: 100%;
+        padding: 0;
+        border: 0;
+        overflow: hidden;
+        border-radius: 12px;
+        background-color: #f0f0f0;
+        cursor: zoom-in;
+        text-align: left;
+
+        @media #{$xs} {
+            border-radius: 10px;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            height: auto;
+            transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+        }
+
+        &:hover img {
+            transform: scale(1.03);
+        }
+
+        &.is-tall img {
+            max-height: 1150px;
+            object-fit: cover;
+            object-position: top center;
+        }
+    }
+
+    &-index {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        z-index: 2;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 34px;
+        height: 26px;
+        padding: 0 9px;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        border-radius: 40px;
+        background: rgba(0, 0, 0, 0.26);
+        backdrop-filter: blur(8px);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: var(--tp-common-white);
+    }
+
+    &-zoom {
+        position: absolute;
+        right: 14px;
+        bottom: 14px;
+        z-index: 2;
+        width: 38px;
+        height: 38px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background-color: var(--tp-common-white);
+        color: var(--tp-common-black);
+        opacity: 0;
+        transform: translateY(6px);
+        transition: opacity 0.3s ease, transform 0.3s ease,
+            background-color 0.3s ease, color 0.3s ease;
+    }
+
+    &-media:hover &-zoom {
+        opacity: 1;
+        transform: translateY(0);
+        background-color: var(--tp-theme-primary);
+        color: var(--tp-common-white);
+    }
+
+    @media (hover: none) {
+        &-zoom {
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+    &-note {
+        position: absolute;
+        left: 14px;
+        bottom: 14px;
+        z-index: 2;
+        padding: 6px 10px;
+        border-radius: 30px;
+        background: rgba(0, 0, 0, 0.48);
+        backdrop-filter: blur(8px);
+        font-size: 9px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--tp-common-white);
+    }
+
+    figcaption {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        margin-top: 12px;
+        font-size: 11px;
+        font-weight: 500;
+        line-height: 1.55;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #8a8a8a;
+
+        span {
+            flex-shrink: 0;
+            font-weight: 600;
+            color: var(--tp-common-black);
+        }
+    }
+}
+
+/* case study — next project */
+.astro-project-next {
+    background-color: var(--tp-common-black);
+    color: var(--tp-common-white);
+    padding: 110px 0;
+
+    @media #{$lg, $md} {
+        padding: 85px 0;
+    }
+
+    @media #{$sm, $xs} {
+        padding: 60px 0 65px;
+    }
+
+    &-topline {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding-bottom: 22px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+        margin-bottom: 60px;
+
+        @media #{$sm, $xs} {
+            margin-bottom: 40px;
+        }
+    }
+
+    &-label {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.55);
+    }
+
+    &-all {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding-bottom: 5px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--tp-common-white);
+
+        span {
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        &:hover span {
+            transform: translate(3px, -3px);
+        }
+    }
+
+    &-card {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
+        gap: clamp(30px, 5vw, 80px);
+        color: var(--tp-common-white);
+
+        @media #{$lg, $md, $sm, $xs} {
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+    }
+
+    &-copy {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    &-index {
+        display: block;
+        margin-bottom: 20px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+    }
+
+    &-title {
+        margin: 0 0 20px;
+        font-family: var(--tp-ff-sequel-bold-head);
+        font-size: clamp(48px, 6.4vw, 100px);
+        line-height: 0.88;
+        letter-spacing: -0.055em;
+        text-transform: uppercase;
+        color: var(--tp-common-white);
+    }
+
+    &-meta {
+        display: block;
+        margin-bottom: 34px;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.55);
+    }
+
+    &-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 16px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--tp-common-white);
+    }
+
+    &-arrow {
+        width: 46px;
+        height: 46px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        border-radius: 50%;
+        transition: background-color 0.3s ease, color 0.3s ease,
+            border-color 0.3s ease, transform 0.3s ease;
+    }
+
+    &-card:hover &-arrow {
+        background-color: var(--tp-common-white);
+        border-color: var(--tp-common-white);
+        color: var(--tp-common-black);
+        transform: translateX(4px);
+    }
+
+    &-media {
+        position: relative;
+        display: block;
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+        border-radius: 14px;
+        background-color: #222;
+
+        img {
+            object-fit: cover;
+            transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+        }
+
+        @media #{$xs} {
+            border-radius: 10px;
+        }
+    }
+
+    &-card:hover &-media img {
+        transform: scale(1.04);
+    }
+}

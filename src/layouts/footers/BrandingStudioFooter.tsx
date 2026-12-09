@@ -40,14 +40,14 @@ const BrandingStudioFooter = () => {
                     </div>
                     <div className="tp-footer-copyright-area tp-about-border mt-65 pt-30 pb-10">
                         <div className="row align-items-center">
-                            <div className="col-xl-3 col-lg-5">
-                                <div className="tp-footer-copyright-wrap mb-20 tp_fade_anim" data-delay=".3">
+                            <div className="col-12">
+                                <div className="tp-footer-copyright-wrap text-center mb-20 tp_fade_anim" data-delay=".3">
                                     <span className="tp-footer-copyright">Powered by Astrovia Agency</span>
                                 </div>
                             </div>
                             {SOCIAL_PROFILES.length > 0 ? (
                                 <div className="col-xl-6 col-lg-7">
-                                    <div className="tp-footer-copyright-social mb-20 tp_fade_anim" data-delay=".5">
+                                    <div className="tp-footer-copyright-social justify-content-center mb-20 tp_fade_anim" data-delay=".5">
                                         {SOCIAL_PROFILES.map((social) => (
                                             <Link
                                                 key={social.href}
@@ -62,8 +62,8 @@ const BrandingStudioFooter = () => {
                                     </div>
                                 </div>
                             ) : null}
-                            <div className="col-xl-3">
-                                <div className="tp-footer-copyright-wrap text-lg-end mb-20 tp_fade_anim" data-delay=".7">
+                            <div className="col-12">
+                                <div className="tp-footer-copyright-wrap text-center mb-20 tp_fade_anim" data-delay=".7">
                                     <span className="tp-footer-copyright">Copyright © <span className="update-year">{getCurrentYear()}</span> Astrovia Agency.</span>
                                 </div>
                             </div>

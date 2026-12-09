@@ -41,13 +41,7 @@ export const SOCIAL_PROFILES = siteConfig.social.map((href) => {
     return { label, href };
 });
 
-export const OFFICE_LOCATIONS = [
-    "New York",
-    "France",
-    "German",
-    "Italy",
-    "Mexico",
-];
+export const OFFICE_LOCATIONS = ["United States"];
 
 //shop footer section data
 export const footerMenuData: FooterSectionDT[] = [

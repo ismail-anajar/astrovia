@@ -9,20 +9,60 @@ import Image from "next/image";
 import Link from "next/link";
 
 const heroGalleryItems = [
-  { id: 0, img: "/assets/img/hero/Xcopy-Cover.jpeg", alt: "Xcopy", href: "/portfolio/xcopy" },
-  { id: 1, img: "/assets/img/hero/BMD-Cover-01.jpeg", alt: "BMD", href: "/portfolio/bmd" },
-  { id: 2, img: "/assets/img/hero/Eolane-Mockup 1.jpeg", alt: "Eolane-Mockup", href: "/portfolio" },
-  { id: 3, img: "/assets/img/hero/Brandezza-Cover 1.jpeg", alt: "Grandezza", href: "/portfolio/grandezza" },
-  { id: 4, img: "/assets/img/hero/La-Blanche Cover.jpeg", alt: "La Blanche", href: "/portfolio/la-blanche-traiteur" },
-  { id: 5, img: "/assets/img/hero/Ted-X-UIC Cover.jpeg", alt: "TedX UIC", href: "/portfolio/tedx-uic-2024" },
-  { id: 6, img: "/assets/img/hero/French-cafe-Cover.jpeg", alt: "French-cafe", href: "/portfolio" },
+  {
+    id: 0,
+    img: "/assets/img/hero/Xcopy-Cover.jpeg",
+    alt: "Xcopy",
+    href: "/portfolio/xcopy",
+  },
+  {
+    id: 1,
+    img: "/assets/img/hero/BMD-Cover-01.jpeg",
+    alt: "BMD",
+    href: "/portfolio/bmd",
+  },
+  {
+    id: 2,
+    img: "/assets/img/hero/Eolane-Mockup 1.jpeg",
+    alt: "Eolane-Mockup",
+    href: "/portfolio",
+  },
+  {
+    id: 3,
+    img: "/assets/img/hero/Brandezza-Cover 1.jpeg",
+    alt: "Grandezza",
+    href: "/portfolio/grandezza",
+  },
+  {
+    id: 4,
+    img: "/assets/img/hero/La-Blanche Cover.jpeg",
+    alt: "La Blanche",
+    href: "/portfolio/la-blanche-traiteur",
+  },
+  {
+    id: 5,
+    img: "/assets/img/hero/Ted-X-UIC Cover.jpeg",
+    alt: "TedX UIC",
+    href: "/portfolio/tedx-uic-2024",
+  },
+  {
+    id: 6,
+    img: "/assets/img/hero/French-cafe-Cover.jpeg",
+    alt: "French-cafe",
+    href: "/portfolio",
+  },
   {
     id: 7,
     img: "/assets/img/hero/Provini-immobilier-Cover.jpeg",
     alt: "Provini Immobilier",
     href: "/portfolio",
   },
-  { id: 8, img: "/assets/img/hero/awnup-web-app.png", alt: "Awnup", href: "/portfolio" },
+  {
+    id: 8,
+    img: "/assets/img/hero/awnup-web-app.png",
+    alt: "Awnup",
+    href: "/portfolio",
+  },
 ];
 
 const CreativeAgencyHero = () => {
@@ -60,8 +100,9 @@ const CreativeAgencyHero = () => {
                   Astrovia Agency
                   <span className="visually-hidden">
                     {" "}
-                    — a creative agency for branding, web design,
-                    development, social media, and AI solutions
+                    — We bring creativity, technology & strategy together to
+                    build brands and digital experiences that move businesses
+                    forward
                   </span>
                 </h1>
               </div>
@@ -75,10 +116,11 @@ const CreativeAgencyHero = () => {
                   <span className="tp-hero-shape">
                     <HeroStarIcon />
                   </span>
-                  We build websites, apps &<br />
-                  campaigns that actually move the
+                  We bring creativity, technology
+                  <br /> & strategy together to build brands and digital
+                  experiences
                   <br />
-                  needle for growing brands.
+                  that move businesses forward
                 </p>
               </div>
             </div>
@@ -92,8 +134,8 @@ const CreativeAgencyHero = () => {
                 >
                   <Link className="tp-btn" href="/portfolio">
                     <span>
-                      <span className="text-1">Explore All Work</span>
-                      <span className="text-2">Explore All Work</span>
+                      <span className="text-1">Explore Our Work</span>
+                      <span className="text-2">Explore Our Work</span>
                     </span>
                     <i>
                       <ButtonArrowIcon />
@@ -109,8 +151,8 @@ const CreativeAgencyHero = () => {
                 >
                   <Link className="tp-btn tp-btn-grey" href="/contact">
                     <span>
-                      <span className="text-1">Contact Me</span>
-                      <span className="text-2">Contact Me</span>
+                      <span className="text-1">Start A Project</span>
+                      <span className="text-2">Start A Project</span>
                     </span>
                     <i>
                       <ButtonArrowIcon />

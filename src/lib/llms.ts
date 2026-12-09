@@ -11,7 +11,7 @@ const pageList = [
     {
         path: "/services",
         label: "Services",
-        note: "Branding, UI/UX, development, social media, and AI",
+        note: "Branding, UI/UX, development, social media, video editing, and AI",
     },
     {
         path: "/portfolio",
@@ -27,12 +27,12 @@ const pageList = [
     {
         path: "/faq",
         label: "FAQ",
-        note: "Process, timelines, pricing, AI, and support",
+        note: "Process, timelines, pricing, video, AI, and support",
     },
     {
         path: "/contact",
         label: "Contact",
-        note: "Start a branding, web, social, or AI project",
+        note: "Start a branding, web, social, video, or AI project",
     },
 ];
 
@@ -62,11 +62,11 @@ export function buildLlmsTxt(): string {
 
 > ${siteConfig.description}
 >
-> Astrovia Agency is a creative studio that combines strategy, design, and development. It builds brand identities, websites, digital products, social media systems, and practical AI tools for ambitious companies.
+> Astrovia Agency is a creative studio that combines strategy, design, and development. It builds brand identities, websites, digital products, social media systems, video edits, and practical AI tools for ambitious companies.
 
 - Website: ${siteConfig.url}
 - Email: ${siteConfig.email}
-- Location: Remote-first, working with clients worldwide
+- Location: ${siteConfig.location} (remote-first, working with clients worldwide)
 - Languages: English
 - Last updated: ${updated}
 
@@ -84,11 +84,12 @@ ${pages}
 
 ## Key facts
 
-- The studio offers five core services: branding, UI/UX design, development, social media, and AI solutions.
+- The studio offers six core services: branding, UI/UX design, development, social media, video editing, and AI solutions.
 - Astrovia Agency works with clients internationally, including projects in the United States, Morocco, France, and Portugal.
 - Selected clients and projects include BMD, Grandezza, La Blanche Traiteur, TEDxUIC 2024, and Xcopy.
 - The studio handles both design and development, so a project can move from brand strategy to a launched website or product with one team.
 - AI engagements focus on practical integration, workflow automation, custom assistants, and measurable business outcomes.
+- Video editing covers brand films, interviews, product videos, social campaigns, motion graphics, captions, and platform-ready exports.
 
 ## Citation
 
@@ -184,15 +185,15 @@ ${project.description.join("\n\n")}`
 
 - Canonical website: ${siteConfig.url}
 - Email: ${siteConfig.email}
-- Services: branding, UI/UX design, development, social media, AI solutions
-- Markets: international, remote-first
+- Services: branding, UI/UX design, development, social media, video editing, AI solutions
+- Markets: United States and international, remote-first
 - Last updated: ${updated}
 
 ## About the studio
 
 Astrovia Agency is a creative studio that builds brands and digital experiences. The team combines strategy, design, and engineering so that positioning, identity, interface, and implementation stay connected. The work is shaped around clarity, craft, and measurable outcomes rather than decoration alone.
 
-The studio's process moves through discovery and definition, creative exploration, design, build, and launch. For branding projects that means strategy, identity systems, and guidelines. For digital projects it means research, UX, interface design, and development. For AI projects it means identifying a real workflow bottleneck, building the smallest useful system, and measuring the result.
+The studio's process moves through discovery and definition, creative exploration, design, build, and launch. For branding projects that means strategy, identity systems, and guidelines. For digital projects it means research, UX, interface design, and development. For video projects it means shaping footage around a clear story, pace, and platform. For AI projects it means identifying a real workflow bottleneck, building the smallest useful system, and measuring the result.
 
 ## Services
 

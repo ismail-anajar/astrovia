@@ -33,7 +33,7 @@ const ForgotPassForm = () => {
                             <input
                                 id="email"
                                 type="email"
-                                placeholder="hello@astrovia.agency"
+                                placeholder="astroviaagency@gmail.com"
                                 {...register("email", {
                                     required: "Email is required",
                                     pattern: {

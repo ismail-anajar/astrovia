@@ -6,13 +6,14 @@ import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
 export const metadata = pageMetadata({
     title: "Contact & Project Inquiries",
     description:
-        "Contact Astrovia Agency to discuss a branding, web design, development, social media, or AI project. Tell us what you want to build.",
+        "Contact Astrovia Agency to discuss a branding, web design, development, social media, video editing, or AI project. Tell us what you want to build.",
     path: "/contact",
     keywords: [
         "contact Astrovia Agency",
         "hire a creative agency",
         "branding project inquiry",
         "web design quote",
+        "video editing quote",
         "AI project consultation",
     ],
 });
@@ -22,7 +23,7 @@ const structuredData = [
         type: "ContactPage",
         name: "Contact Astrovia Agency",
         description:
-            "Start a branding, web design, development, social media, or AI project with Astrovia Agency.",
+            "Start a branding, web design, development, social media, video editing, or AI project with Astrovia Agency.",
         path: "/contact",
     }),
     breadcrumbSchema([

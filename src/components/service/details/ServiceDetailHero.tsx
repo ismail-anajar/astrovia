@@ -6,9 +6,10 @@ import Link from "next/link";
 
 interface ServiceDetailHeroProps {
     service: ServiceDetail;
+    total: string;
 }
 
-const ServiceDetailHero = ({ service }: ServiceDetailHeroProps) => {
+const ServiceDetailHero = ({ service, total }: ServiceDetailHeroProps) => {
     return (
         <section className="tp-service-hero about-us-spacing pb-90">
             <div className="container">
@@ -30,7 +31,7 @@ const ServiceDetailHero = ({ service }: ServiceDetailHeroProps) => {
                             aria-hidden="true"
                         >
                             <span>{service.index}</span>
-                            <span>/ 05</span>
+                            <span>/ {total}</span>
                         </div>
                     </div>
 

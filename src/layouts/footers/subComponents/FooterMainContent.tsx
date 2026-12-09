@@ -34,7 +34,7 @@ const FooterMainContent = () => {
               Searching for exceptional talents?
             </span>
             <h4 className="tp-footer-email tp-ff-sequel-roman text-white">
-              <Link href="mailto:hello@astrovia.agency">hello@astrovia.agency</Link>
+              <Link href="mailto:astroviaagency@gmail.com">astroviaagency@gmail.com</Link>
             </h4>
           </div>
         </div>

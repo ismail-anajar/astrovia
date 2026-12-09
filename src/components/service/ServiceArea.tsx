@@ -66,9 +66,7 @@ const ServiceArea = () => {
           <div className="col-xxl-11 col-xl-12">
             <div className="tp-about-title-wrap mb-30">
               <h2 className="tp-section-title reveal-text">
-                At Astrovia Agency, we don&apos;t just build websites or
-                campaigns,
-                <br /> we craft purpose-driven digital journeys.
+                We craft digital journeys, not just websites.
               </h2>
             </div>
           </div>
@@ -127,7 +125,7 @@ const ServiceArea = () => {
                   </div>
                 ))}
 
-                <div className="tp-service-btn pt-30">
+                {/* <div className="tp-service-btn pt-30">
                   <SmartLink className="tp-btn" href="/services">
                     <span>
                       <span className="text-1">More Services</span>
@@ -138,7 +136,7 @@ const ServiceArea = () => {
                       <ButtonArrowIcon />
                     </i>
                   </SmartLink>
-                </div>
+                </div> */}
               </div>
             </div>
           </div>

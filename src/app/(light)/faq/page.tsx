@@ -8,7 +8,7 @@ import { breadcrumbSchema, faqSchema } from "@/lib/schema";
 export const metadata = pageMetadata({
     title: "Frequently Asked Questions",
     description:
-        "Answers to common questions about Astrovia Agency's services, process, timelines, pricing, AI work, and project support.",
+        "Answers to common questions about Astrovia Agency's services, process, timelines, pricing, video, AI work, and project support.",
     path: "/faq",
     keywords: [
         "Astrovia Agency FAQ",

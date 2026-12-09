@@ -47,8 +47,10 @@ export async function generateMetadata({
         description: service.metaDescription,
         path: `/services/${service.slug}`,
         keywords: service.keywords,
-        image: service.banner.src,
-        imageAlt: service.banner.alt,
+        image: `/assets/img/og/services/${service.slug}.jpg`,
+        imageAlt: service.hero.image.alt,
+        imageWidth: 1200,
+        imageHeight: 630,
     });
 }
 
@@ -66,6 +68,7 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
     }));
 
     const servicePath = `/services/${service.slug}`;
+    const serviceTotal = String(serviceDetailsData.length).padStart(2, "0");
     const structuredData = [
         webPageSchema({
             type: "ItemPage",
@@ -89,7 +92,7 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
     return (
         <main>
             <JsonLd data={structuredData} />
-            <ServiceDetailHero service={service} />
+            <ServiceDetailHero service={service} total={serviceTotal} />
             <PageBanner src={service.banner.src} alt={service.banner.alt} />
             <ServiceProcessSection process={service.process} />
             <ServiceOfferingsSection offerings={service.offerings} />

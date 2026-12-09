@@ -10,7 +10,7 @@ const defaultOgImage = {
     url: absoluteUrl(siteConfig.ogImage),
     width: 1200,
     height: 630,
-    alt: "Astrovia Agency — branding, web design, and AI solutions",
+    alt: "Astrovia Agency — branding, web design, video, and AI solutions",
 };
 
 function verificationMetadata(): Metadata["verification"] {
@@ -45,7 +45,7 @@ export const rootMetadata: Metadata = {
     creator: siteConfig.name,
     publisher: siteConfig.name,
     category: "Design",
-    classification: "Creative agency, branding, web design, and AI solutions",
+    classification: "Creative agency, branding, web design, video editing, and AI solutions",
     keywords: [...siteConfig.keywords],
     referrer: "origin-when-cross-origin",
     alternates: {

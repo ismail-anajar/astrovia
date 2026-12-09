@@ -9,6 +9,7 @@ const services = [
     "UI/UX",
     "Development",
     "Social Media",
+    "Video Editing",
     "AI Solutions",
 ];
 
@@ -89,7 +90,7 @@ export function GET() {
                             maxWidth: 900,
                         }}
                     >
-                        Branding, web design, development, social, and AI
+                        Branding, web design, development, social, video, and AI
                         systems built to be remembered.
                     </div>
                 </div>

@@ -70,7 +70,7 @@ const ServiceFinalCta = ({ cta, currentSlug, services }: ServiceFinalCtaProps) =
                 </div>
 
                 <div className="tp-service-cta-bottom">
-                    <span>Branding / UI/UX / Development / Social / AI</span>
+                    <span>Branding / UI/UX / Development / Social / Video / AI</span>
                     <Link href="/services">
                         All services
                         <ArrowIconTwelve />

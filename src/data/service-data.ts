@@ -41,6 +41,14 @@ const servicesData: serviceDT[] = [
     description:
       "We leverage artificial intelligence to build smarter solutions, automate workflows, and unlock new possibilities for your business.",
   },
+  {
+    id: 6,
+    slug: "video-editing",
+    title: "Video Editing",
+    image: "/assets/img/service/video-editing.jpeg",
+    description:
+      "We transform raw footage into compelling visual stories through professional editing, seamless transitions, dynamic motion graphics, and engaging effects that capture attention and bring your brand's message to life.",
+  },
 ];
 
 export default servicesData;
