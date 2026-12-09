@@ -9,13 +9,13 @@ import Link from "next/link";
 const BrandingStudioFooter = () => {
     return (
         <footer>
-            <div className="tp-footer-area mp-footer-style cs-footer-style pt-105 tp-section-bg">
+            <div className="tp-footer-area mp-footer-style cs-footer-style pt-145 tp-section-bg">
                 <div className="container">
                     <div className="row">
                         <div className="col-xxl-4 col-xl-3 col-lg-4">
                             <div className="tp-footer-logo mb-40 tp_fade_anim" data-delay=".4">
                                 <Link href="/">
-                                    <Image width={230} height={56} src="/assets/img/logo/logo-white.png" alt="logo" />
+                                    <Image className="footer-astrovia-logo" width={230} height={56} src="/assets/img/logo/astrovia-logo.png" alt="Astrovia Agency" />
                                 </Link>
                             </div>
                         </div>

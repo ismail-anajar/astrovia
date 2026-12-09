@@ -11,7 +11,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import CursorAndBackgroundProvider from "@/provider/CustomCursorProvider";
 import ScrollSmoothProvider from "@/provider/ScrollSmoothProvider";
 import AnimationWrapper from "@/components/shared/animation/AnimationWrapper";
-import CreativeAgencyFooter from "@/layouts/footers/CreativeAgencyFooter";
+import BrandingStudioFooter from "@/layouts/footers/BrandingStudioFooter";
 import HeaderSearch from "@/layouts/headers/subComponents/HeaderSearch";
 import BackToTop from "@/components/shared/BackToTop/BackToTop";
 import PageHeader from "@/layouts/headers/PageHeader";
@@ -61,7 +61,7 @@ export default function RootLayout({
                 <div id="smooth-wrapper">
                   <div id="smooth-content">
                     {children}
-                    <CreativeAgencyFooter />
+                    <BrandingStudioFooter />
                   </div>
                 </div>
               </AppProvider>

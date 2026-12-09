@@ -1,4 +1,3 @@
-import BrandingStudioBrand from "@/components/brand/BrandingStudioBrand";
 import AboutUsTeam from "@/components/team/AboutUsTeam";
 import AboutUsSlider from "@/components/about/AboutUsSlider";
 import AboutUsIntro from "@/components/about/AboutUsIntro";
@@ -37,12 +36,11 @@ const structuredData = [
 
 const page = () => {
     return (
-        <main>
+        <main className="about-page">
             <JsonLd data={structuredData} />
             <AboutUsArea />
             <AboutUsSlider />
             <AboutUsIntro />
-            <BrandingStudioBrand spacingClass="pb-160" />
             <AboutUsTeam />
         </main>
     );

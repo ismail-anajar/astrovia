@@ -243,13 +243,16 @@
 
 .cs-footer {
   &-style {
+    & .footer-astrovia-logo {
+      filter: brightness(0) invert(1);
+    }
     & .tp-footer-email {
-      font-size: 42px;
+      font-size: 24px;
       @media #{$xxl,$xl,$lg,$md,$sm,$xs} {
-        font-size: 36px;
+        font-size: 22px;
       }
       @media #{$sm,$xs} {
-        font-size: 24px;
+        font-size: 18px;
       }
     }
     & .tp-hero-social a {
