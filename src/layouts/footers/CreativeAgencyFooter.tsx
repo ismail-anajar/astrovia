@@ -41,8 +41,7 @@ const CreativeAgencyFooter = () => {
             <div className="row">
               <div className="col-xxl-3 col-xl-4 col-lg-6">
                 <div
-                  className="tp-footer-widget tp-footer-link mb-30 tp_fade_anim"
-                  data-delay=".4"
+                  className="tp-footer-widget tp-footer-link mb-30"
                 >
                   <h5 className="tp-footer-subtitle mb-25">Quick links</h5>
                   <div className="tp-hero-social">
@@ -56,8 +55,7 @@ const CreativeAgencyFooter = () => {
               </div>
               <div className="col-xxl-4 col-xl-5 offset-xxl-5 offset-xl-3 col-lg-6">
                 <div
-                  className="tp-footer-widget ml-40 mb-30 tp_fade_anim"
-                  data-delay=".5"
+                  className="tp-footer-widget ml-40 mb-30"
                 >
                   <span className="tp-footer-dec">
                     Searching for exceptional talents?
@@ -73,8 +71,7 @@ const CreativeAgencyFooter = () => {
             <div className="row align-items-end mt-35">
               <div className="col-lg-4">
                 <div
-                  className="tp-header-logo tp-footer-logo mb-30 tp_fade_anim"
-                  data-delay=".6"
+                  className="tp-header-logo tp-footer-logo mb-30"
                 >
                   <BrandLogo
                     logo1Width={229}
@@ -86,8 +83,7 @@ const CreativeAgencyFooter = () => {
               </div>
               <div className="col-lg-8">
                 <div
-                  className="tp-footer-text text-lg-end tp_fade_anim"
-                  data-delay=".7"
+                  className="tp-footer-text text-lg-end"
                 >
                   <h2 className="tp-footer-bigtext text-uppercase tp-ff-sequel-bold-head">
                     <SmartLink href="/contact" className="text-scale-anim">

@@ -14,8 +14,7 @@ const BrandingStudioFooter = () => {
           <div className="row">
             <div className="col-xxl-4 col-xl-3 col-lg-4">
               <div
-                className="tp-footer-logo mb-40 tp_fade_anim"
-                data-delay=".4"
+                className="tp-footer-logo mb-40"
               >
                 <Link href="/">
                   <Image
@@ -30,8 +29,7 @@ const BrandingStudioFooter = () => {
             </div>
             <div className="col-xxl-3 col-xl-4 col-lg-8">
               <div
-                className="tp-footer-widget tp-footer-link cs-footer-widget-1 mb-30 tp_fade_anim"
-                data-delay=".5"
+                className="tp-footer-widget tp-footer-link cs-footer-widget-1 mb-30"
               >
                 <h5 className="tp-footer-subtitle text-white mb-25">
                   Quick links
@@ -47,8 +45,7 @@ const BrandingStudioFooter = () => {
             </div>
             <div className="col-xxl-3 offset-xxl-2 col-xl-4 offset-xl-1">
               <div
-                className="tp-footer-widget cs-footer-widget-2 mb-30 tp_fade_anim"
-                data-delay=".6"
+                className="tp-footer-widget cs-footer-widget-2 mb-30"
               >
                 <span className="tp-footer-dec text-white">
                   Searching for exceptional talents?
@@ -65,8 +62,7 @@ const BrandingStudioFooter = () => {
             <div className="row align-items-center">
               <div className="col-12">
                 <div
-                  className="tp-footer-copyright-wrap text-center mb-20 tp_fade_anim"
-                  data-delay=".3"
+                  className="tp-footer-copyright-wrap text-center mb-20"
                 >
                   <span className="tp-footer-copyright">
                     Powered by Astrovia Agency
@@ -76,8 +72,7 @@ const BrandingStudioFooter = () => {
               {SOCIAL_PROFILES.length > 0 ? (
                 <div className="col-xl-6 col-lg-7">
                   <div
-                    className="tp-footer-copyright-social justify-content-center mb-20 tp_fade_anim"
-                    data-delay=".5"
+                    className="tp-footer-copyright-social justify-content-center mb-20"
                   >
                     {SOCIAL_PROFILES.map((social) => (
                       <Link
@@ -95,8 +90,7 @@ const BrandingStudioFooter = () => {
               ) : null}
               <div className="col-12">
                 <div
-                  className="tp-footer-copyright-wrap text-center mb-20 tp_fade_anim"
-                  data-delay=".7"
+                  className="tp-footer-copyright-wrap text-center mb-20"
                 >
                   <span className="tp-footer-copyright">
                     Copyright ©{" "}
@@ -107,10 +101,7 @@ const BrandingStudioFooter = () => {
               </div>
               <div className="col-12">
                 <div
-                  className="tp-title-anim no-animrtion text-center fix pb-15 tp_fade_anim"
-                  data-delay=".4"
-                  data-fade-from="bottom"
-                  data-ease="bounce"
+                  className="tp-title-anim no-animrtion text-center fix pb-15"
                 >
                   <h2 className="tp-title-anim-inner cs-footer-bigtitle justify-content-center tp-ff-sequel-heavy-disp text-uppercase text-white">
                     <SmartLink className="tp-title-text" href="/contact">

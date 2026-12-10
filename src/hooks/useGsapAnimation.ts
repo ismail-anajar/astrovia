@@ -262,7 +262,21 @@ export const revealTextAnim = () => {
   const elements = gsap.utils.toArray<HTMLElement>(".reveal-text");
 
   elements.forEach((el) => {
-    const split = new SplitText(el, { type: "lines,words,chars", linesClass: "split-line" });
+    // On mobile the stylesheets hide some <br> tags. Without a space, the
+    // words on both sides get glued together once SplitText wraps them into
+    // word blocks ("campaigns.At", "journeyswith"). Keep the break on desktop,
+    // but add a collapsible space next to it so mobile can wrap naturally.
+    el.querySelectorAll("br").forEach((br) => {
+      if (getComputedStyle(br).display === "none") {
+        br.after(" ");
+      }
+    });
+
+    // Split words/chars only: line wrappers lock the line breaks measured at
+    // split time, so a late font swap or a mobile resize leaves headings
+    // broken across several short lines. Words still keep chars from breaking
+    // mid-word while the browser reflows the text naturally.
+    const split = new SplitText(el, { type: "words,chars" });
 
     gsap.set(split.chars, { opacity: 0.3, x: -7 });
 
