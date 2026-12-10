@@ -17,7 +17,8 @@ const CreativeAgencyPortfolio = () => {
           <div className="col-lg-9">
             <div className="tp-portfolio-title-wrap mb-65">
               <h2 className="tp-section-title tp-text-perspective text-white">
-                We Don&apos;t Just Build. We Create Experiences That Matter
+                At Astrovia, we turn fresh ideas into digital experiences that
+                truly inspire.
                 <span className="tp-about-btn-transform d-inline-block ml-20">
                   <SmartLink
                     className="tp-btn tp-btn-white-border tp-ff-inter w-responsive"

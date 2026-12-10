@@ -5,7 +5,7 @@
 /*----------------------------------------*/
 .#{$theme-prifix}-service {
   &-title {
-    font-size: 80px;
+    font-size: 120px;
     line-height: 1.1;
     letter-spacing: -0.05em;
     text-transform: uppercase;
@@ -16,7 +16,7 @@
       0 6px,
       0 6px;
     @media #{$xl} {
-      font-size: 65px;
+      font-size: 90px;
     }
     @media #{$lg,$md,$sm} {
       font-size: 70px;
@@ -998,7 +998,12 @@
       inset: 0;
       z-index: 1;
       background:
-        linear-gradient(90deg, rgba(0, 0, 0, 0.84) 0%, rgba(0, 0, 0, 0.45) 55%, rgba(0, 0, 0, 0.08) 100%),
+        linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.84) 0%,
+          rgba(0, 0, 0, 0.45) 55%,
+          rgba(0, 0, 0, 0.08) 100%
+        ),
         linear-gradient(0deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 52%);
     }
 

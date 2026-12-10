@@ -1,35 +1,19 @@
+import portfolioProjects from "./portfolio-projects";
+
+// Every project in the portfolio appears in the gallery. Each project
+// contributes its cover plus gallery images, and the resulting 18 images are
+// split across the same three columns used by the original service gallery.
+const projectImages = portfolioProjects.flatMap((project) =>
+    [project.cover, ...project.gallery].slice(0, 4).map((image) => image.src)
+);
+
+const images = projectImages.slice(0, 18);
+
+const column = (offset: number) =>
+    images.filter((_, index) => index % 3 === offset);
+
 export const galleryColumns = [
-    {
-        speed: 0.1,
-        images: [
-            "/assets/img/gallery/thumb.jpg",
-            "/assets/img/gallery/thumb-2.jpg",
-            "/assets/img/gallery/thumb-3.jpg",
-            "/assets/img/gallery/thumb-4.jpg",
-            "/assets/img/gallery/thumb-5.jpg",
-            "/assets/img/gallery/thumb-6.jpg",
-        ],
-    },
-    {
-        speed: 0.8,
-        images: [
-            "/assets/img/gallery/thumb-7.jpg",
-            "/assets/img/gallery/thumb-8.jpg",
-            "/assets/img/gallery/thumb-9.jpg",
-            "/assets/img/gallery/thumb-10.jpg",
-            "/assets/img/gallery/thumb-11.jpg",
-            "/assets/img/gallery/thumb-12.jpg",
-        ],
-    },
-    {
-        speed: 0.1,
-        images: [
-            "/assets/img/gallery/thumb.jpg",
-            "/assets/img/gallery/thumb-6.jpg",
-            "/assets/img/gallery/thumb-2.jpg",
-            "/assets/img/gallery/thumb-7.jpg",
-            "/assets/img/gallery/thumb-3.jpg",
-            "/assets/img/gallery/thumb-9.jpg",
-        ],
-    },
+    { speed: 0.1, images: column(0) },
+    { speed: 0.8, images: column(1) },
+    { speed: 0.1, images: column(2) },
 ];

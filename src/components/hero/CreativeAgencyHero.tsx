@@ -96,15 +96,9 @@ const CreativeAgencyHero = () => {
                 className="tp-hero-title-wrap text-center mb-40 tp_fade_anim"
                 data-delay=".4"
               >
-                <h1 className="tp-hero-title tp-title-middle-animetion tp-ff-sequel-bold-head">
+                <h2 className="tp-hero-title tp-title-middle-animetion tp-ff-sequel-bold-head">
                   Astrovia Agency
-                  <span className="visually-hidden">
-                    {" "}
-                    — We bring creativity, technology & strategy together to
-                    build brands and digital experiences that move businesses
-                    forward
-                  </span>
-                </h1>
+                </h2>
               </div>
             </div>
             <div className="col-lg-3 col-md-5">
@@ -116,11 +110,9 @@ const CreativeAgencyHero = () => {
                   <span className="tp-hero-shape">
                     <HeroStarIcon />
                   </span>
-                  We bring creativity, technology
-                  <br /> & strategy together to build brands and digital
-                  experiences
-                  <br />
-                  that move businesses forward
+                  We turn bold ideas into <br />
+                  digital experiences that inspire <br />
+                  brands to grow and thrive.
                 </p>
               </div>
             </div>

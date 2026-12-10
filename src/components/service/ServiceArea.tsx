@@ -66,7 +66,11 @@ const ServiceArea = () => {
           <div className="col-xxl-11 col-xl-12">
             <div className="tp-about-title-wrap mb-30">
               <h2 className="tp-section-title reveal-text">
-                We craft digital journeys, not just websites.
+                Not just websites. Not just campaigns.
+                <br />
+                At Astrovia, we craft digital journeys
+                <br />
+                with purpose in every pixel.
               </h2>
             </div>
           </div>

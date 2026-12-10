@@ -24,13 +24,13 @@
     }
   }
   &-title {
-    font-size: 200px;
+    font-size: 190px;
     line-height: 95%;
     letter-spacing: -0.05em;
     text-transform: uppercase;
     color: var(--tp-common-black);
     @media #{$x4l,} {
-      font-size: 200px;
+      font-size: 180px;
     }
     @media #{$x3l} {
       font-size: 190px;
@@ -50,6 +50,16 @@
     @media #{$sm,$xs} {
       font-size: 62px;
     }
+    .tp-title-word {
+      display: inline-block;
+      white-space: nowrap;
+    }
+    .tp-title-char {
+      display: inline-block;
+    }
+  }
+  &-dec-wrap {
+    container-type: inline-size;
   }
   &-dec {
     font-weight: 500;
@@ -57,10 +67,8 @@
     line-height: 156%;
     letter-spacing: -0.03em;
     color: var(--tp-grey-1);
-    @media #{$xl,$lg,$md,$sm,$xs} {
-      & br {
-        display: none;
-      }
+    .#{$theme-prifix}-hero-dec-wrap & {
+      font-size: min(18px, calc(100cqw / 14));
     }
   }
   &-shape {

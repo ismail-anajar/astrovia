@@ -5,7 +5,8 @@ const AboutIntro = () => {
   return (
     <div className="tp-about-title-wrap mb-30">
       <h2 className="tp-section-title tp-text-perspective">
-        Great digital experiences start with a clear vision and bold ideas
+        We don&apos;t just create digital experiences, we shape bold ideas into
+        meaningful brand connections.
         <span className="tp-about-btn-transform d-inline-block ml-20">
           <SmartLink
             className="tp-btn tp-ff-inter w-responsive"
