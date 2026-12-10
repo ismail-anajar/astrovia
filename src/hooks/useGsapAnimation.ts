@@ -98,11 +98,16 @@ export const fadeAnimation = (): void => {
         };
       }
 
-      gsap.from(item, vars);
+      const tween = gsap.from(item, vars);
+      if (process.env.NODE_ENV === "development" && typeof window !== "undefined") {
+        const debugWindow = window as Window & {
+          __fadeTweens?: typeof tween[];
+        };
+        (debugWindow.__fadeTweens ||= []).push(tween);
+      }
     });
   });
 };
-
 
 //  tp-text-perspective
 export const textPerspectiveAnim = () => {
