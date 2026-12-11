@@ -2,19 +2,11 @@
 import PortfolioProjectCard from "./subComponents/PortfolioProjectCard";
 import { motion, AnimatePresence } from "framer-motion";
 import portfolioProjects from "@/data/portfolio-projects";
+import { portfolioFilters } from "@/data/portfolio-filters";
 import { useState } from "react";
 
-const portfolioFilters = [
-    { key: "all", label: "All" },
-    { key: "branding", label: "Branding" },
-    { key: "web", label: "Web" },
-    { key: "campaigns", label: "Campaigns" },
-];
-
-type PortfolioFilter = (typeof portfolioFilters)[number]["key"];
-
 const PortfolioArea = () => {
-    const [activeTab, setActiveTab] = useState<PortfolioFilter>("all");
+    const [activeTab, setActiveTab] = useState("all");
 
     const filteredPortfolio =
         activeTab === "all"

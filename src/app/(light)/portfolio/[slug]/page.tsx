@@ -18,12 +18,6 @@ type ProjectPageProps = {
     params: Promise<{ slug: string }>;
 };
 
-const projectFilterServiceMap: Record<string, string[]> = {
-    branding: ["branding"],
-    web: ["ui-ux-design", "development"],
-    campaigns: ["social-media", "video-editing"],
-};
-
 export const generateStaticParams = () =>
     portfolioProjects.map((project) => ({ slug: project.slug }));
 
@@ -80,11 +74,7 @@ const ProjectPage = async ({ params }: ProjectPageProps) => {
     );
     const nextNumber = String(nextIndex + 1).padStart(2, "0");
 
-    const relatedServiceSlugs = new Set(
-        project.filters.flatMap(
-            (filter) => projectFilterServiceMap[filter] ?? []
-        )
-    );
+    const relatedServiceSlugs = new Set(project.filters);
     const relatedServices = serviceDetailsData.filter((service) =>
         relatedServiceSlugs.has(service.slug)
     );

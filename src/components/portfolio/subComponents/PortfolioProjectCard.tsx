@@ -4,9 +4,13 @@ import Link from "next/link";
 
 interface PortfolioProjectCardProps {
     project: PortfolioProject;
+    sizes?: string;
 }
 
-const PortfolioProjectCard = ({ project }: PortfolioProjectCardProps) => {
+const PortfolioProjectCard = ({
+    project,
+    sizes = "(max-width: 991px) 100vw, 50vw",
+}: PortfolioProjectCardProps) => {
     const tags = project.category
         .split(/[+/]/)
         .map((tag) => tag.trim())
@@ -29,7 +33,7 @@ const PortfolioProjectCard = ({ project }: PortfolioProjectCardProps) => {
                         }}
                         width={project.cover.width}
                         height={project.cover.height}
-                        sizes="(max-width: 991px) 100vw, 50vw"
+                        sizes={sizes}
                         className="w-100"
                         src={project.cover.src}
                         alt={project.cover.alt}

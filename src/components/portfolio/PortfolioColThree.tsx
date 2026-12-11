@@ -1,21 +1,22 @@
 "use client";
-import PortfolioSingleCard from "./subComponents/PortfolioSingleCard";
-import { filterItems } from "@/data/portfolio-data-two";
+import PortfolioProjectCard from "./subComponents/PortfolioProjectCard";
+import portfolioProjects from "@/data/portfolio-projects";
+import { portfolioFilters } from "@/data/portfolio-filters";
 import { motion, AnimatePresence } from "framer-motion";
-import portfolioData from "@/data/portfolio-data";
 import { useState } from "react";
 
 const PortfolioColThree = () => {
     const [activeTab, setActiveTab] = useState("all");
-    const portfolio = portfolioData.slice(49, 58);
 
-    // Filter portfolio based on active tab
+    // Filter projects by the real service they were made for
     const filteredPortfolio =
         activeTab === "all"
-            ? portfolio // all items
-            : portfolio.filter((item) => item.filterCategory?.includes(activeTab));
+            ? portfolioProjects
+            : portfolioProjects.filter((project) =>
+                  project.filters.includes(activeTab)
+              );
 
-    // Animation variants  
+    // Animation variants
     const containerVariants = {
         hidden: { opacity: 0, y: 50 },
         visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
@@ -28,11 +29,12 @@ const PortfolioColThree = () => {
                     <div className="tp-portfolio-inner-tab-wrap mb-55 tp_fade_anim" data-delay=".7">
                         <nav>
                             <div className="nav nav-tabs justify-content-center" role="tablist">
-                                {filterItems.map((tab) => (
+                                {portfolioFilters.map((tab) => (
                                     <button
                                         key={tab.key}
                                         className={`nav-link ${activeTab === tab.key ? "active" : ""}`}
                                         type="button"
+                                        aria-pressed={activeTab === tab.key}
                                         onClick={() => setActiveTab(tab.key)}
                                     >
                                         {tab.label}
@@ -51,9 +53,12 @@ const PortfolioColThree = () => {
                             animate="visible"
                             exit="exit">
                             <div className="row gx-40">
-                                {filteredPortfolio.map((item, index) => (
-                                    <div className="col-xl-4 col-lg-6" key={index}>
-                                        <PortfolioSingleCard item={item} />
+                                {filteredPortfolio.map((project) => (
+                                    <div className="col-xl-4 col-lg-6" key={project.slug}>
+                                        <PortfolioProjectCard
+                                            project={project}
+                                            sizes="(max-width: 991px) 100vw, (max-width: 1199px) 50vw, 33vw"
+                                        />
                                     </div>
                                 ))}
                             </div>
