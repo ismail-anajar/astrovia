@@ -32,7 +32,7 @@ const structuredData = [
         "/team",
         teamData.map((member) => ({
             name: member.name,
-            path: `/team-details/${member.id}`,
+            path: `/team-details/${member.slug}`,
             description: `${member.role} at Astrovia Agency`,
             type: "Person",
             image: member.image,

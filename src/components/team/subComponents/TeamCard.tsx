@@ -14,7 +14,7 @@ const TeamCard: React.FC<teamPropsDT> = ({ item }) => {
                 className="ca-team-item ca-team-item-2 tp-hover-item mb-35"
                 data-delay={item.delay}
             >
-                <SmartLink href={`/team-details/${item.id}`}
+                <SmartLink href={`/team-details/${item.slug}`}
                     className="ca-portfolio-thumb mb-20 p-relative fix d-block"
                 >
                     <div
@@ -24,13 +24,13 @@ const TeamCard: React.FC<teamPropsDT> = ({ item }) => {
                         data-speedin="1"
                         data-speedout="1"
                     >
-                        <Image width={408} height={419} className="img-fluid w-100" src={item.image} alt="team image" />
+                        <Image width={408} height={419} className="img-fluid w-100" src={item.image} alt={item.name} />
                     </div>
                 </SmartLink>
 
                 <div className="ca-team-content">
                     <h5 className="ca-team-title tp-ff-inter mb-0">
-                        <SmartLink href={`/team-details/${item.id}`} className="common-underline">
+                        <SmartLink href={`/team-details/${item.slug}`} className="common-underline">
                             {item.name}
                         </SmartLink>
                     </h5>

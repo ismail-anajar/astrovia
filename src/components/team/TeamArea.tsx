@@ -3,7 +3,7 @@ import { teamData } from "@/data/team-data";
 
 const TeamArea = () => {
     //display team data
-    const displayTeamItem = teamData.slice(0, 8);
+    const displayTeamItem = teamData;
 
     return (
         <div className="ca-team-area pb-115">

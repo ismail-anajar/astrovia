@@ -299,7 +299,7 @@ export function creativeWorkSchema(project: PortfolioProject): SchemaNode {
 }
 
 export function personSchema(member: TeamMember): SchemaNode {
-    const url = absoluteUrl(`/team-details/${member.id}`);
+    const url = absoluteUrl(`/team-details/${member.slug}`);
 
     return {
         "@type": "Person",

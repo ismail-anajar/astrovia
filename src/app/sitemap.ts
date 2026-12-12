@@ -83,7 +83,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     );
 
     const teamRoutes: MetadataRoute.Sitemap = teamData.map((member) => ({
-        url: absoluteUrl(`/team-details/${member.id}`),
+        url: absoluteUrl(`/team-details/${member.slug}`),
         lastModified,
         changeFrequency: "yearly",
         priority: 0.5,

@@ -2,7 +2,39 @@ import { TeamMember } from "@/types/team-dt";
 
 export const teamData: TeamMember[] = [
   {
+    id: 9,
+    slug: "ismail-anajar",
+    name: "Ismail Anajar",
+    role: "Full-Stack Developer",
+    image: "/assets/img/team/ismail-anajar.jpg",
+    phone: "+212 601107231",
+    email: "ismailanajar52@gmail.com",
+    description:
+      "Full-Stack Developer building high-performance, responsive, and maintainable web applications. Specializes in frontend development with React and Next.js, with backend experience in Node.js and NestJS across the full product lifecycle.",
+    details: [
+      { label: "Location", value: "Casablanca, Morocco" },
+      { label: "Position", value: "Full-Stack Developer" },
+      { label: "Email", value: "ismailanajar52@gmail.com" },
+      { label: "Experience", value: "9+ years" },
+      { label: "Qualification", value: "Bachelor of Physics Science, Ibn Zohr University" },
+      { label: "Languages", value: "Arabic (Native), English (Conversational)" },
+    ],
+    experience: [
+      "Full-Stack Developer at Awnup — built and owned a service marketplace and administration dashboard end to end.",
+      "Frontend Developer at Astrovia — developed web applications for e-commerce, loyalty, marketing, and internal business tools.",
+      "Freelance Full-Stack / Frontend Developer — delivered web projects across multiple industries.",
+    ],
+    skills: [],
+    expertise: [
+      "Frontend development",
+      "Full-stack applications",
+      "Backend & API integration",
+    ],
+    delay: 0.3,
+  },
+  {
     id: 1,
+    slug: "halvam-alvida",
     name: "Halvam Alvida",
     role: "Co-Ordinator",
     image: "/assets/img/team/membar.jpg",
@@ -31,6 +63,7 @@ export const teamData: TeamMember[] = [
   },
   {
     id: 2,
+    slug: "rosalina-willaim",
     name: "Rosalina Willaim",
     role: "Economy Manager",
     image: "/assets/img/team/membar-2.jpg",
@@ -59,6 +92,7 @@ export const teamData: TeamMember[] = [
   },
   {
     id: 3,
+    slug: "jerome-bell",
     name: "Jerome Bell",
     role: "Legal Officer",
     image: "/assets/img/team/membar-3.jpg",
@@ -87,6 +121,7 @@ export const teamData: TeamMember[] = [
   },
   {
     id: 4,
+    slug: "guy-hawkins",
     name: "Guy Hawkins",
     role: "CEO Astrovia Agency",
     image: "/assets/img/team/membar-4.jpg",
@@ -115,6 +150,7 @@ export const teamData: TeamMember[] = [
   },
   {
     id: 5,
+    slug: "halvam-alvida-project-coordinator",
     name: "Halvam Alvida",
     role: "Co-Ordinator",
     image: "/assets/img/team/membar-5.jpg",
@@ -142,6 +178,7 @@ export const teamData: TeamMember[] = [
   },
   {
     id: 6,
+    slug: "rosalina-willaim-economy-manager",
     name: "Rosalina Willaim",
     role: "Economy Manager",
     image: "/assets/img/team/membar-6.jpg",
@@ -169,6 +206,7 @@ export const teamData: TeamMember[] = [
   },
   {
     id: 7,
+    slug: "jerome-bell-legal-officer",
     name: "Jerome Bell",
     role: "Legal Officer",
     image: "/assets/img/team/membar-7.jpg",
@@ -196,6 +234,7 @@ export const teamData: TeamMember[] = [
   },
   {
     id: 8,
+    slug: "guy-hawkins-founder",
     name: "Guy Hawkins",
     role: "CEO Astrovia Agency",
     image: "/assets/img/team/membar-8.jpg",

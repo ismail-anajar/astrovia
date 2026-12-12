@@ -10,6 +10,7 @@ export interface TeamSkill {
 
 export interface TeamMember {
     id: number;
+    slug: string;
     name: string;
     role: string;
     image: string;
@@ -19,5 +20,6 @@ export interface TeamMember {
     details: TeamDetailItem[];
     experience: string[];
     skills: TeamSkill[];
+    expertise?: string[];
     delay?: number; // optional animation delay
 }

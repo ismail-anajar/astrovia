@@ -8,33 +8,34 @@ import {
     webPageSchema,
 } from "@/lib/schema";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 
 type TeamDetailsPageProps = {
-    params: Promise<{ id: string }>;
+    params: Promise<{ slug: string }>;
 };
 
-export const dynamicParams = false;
-
 export function generateStaticParams() {
-    return teamData.map((member) => ({ id: String(member.id) }));
+    return teamData.map((member) => ({ slug: member.slug }));
 }
 
-function getTeamMember(id: string) {
-    return teamData.find((member) => String(member.id) === id);
+function getTeamMember(slug: string) {
+    return (
+        teamData.find((member) => member.slug === slug) ??
+        teamData.find((member) => String(member.id) === slug)
+    );
 }
 
 export async function generateMetadata({
     params,
 }: TeamDetailsPageProps): Promise<Metadata> {
-    const { id } = await params;
-    const member = getTeamMember(id);
+    const { slug } = await params;
+    const member = getTeamMember(slug);
 
     if (!member) {
         return pageMetadata({
             title: "Team Member Not Found",
             description: "The requested team profile could not be found.",
-            path: `/team-details/${id}`,
+            path: `/team-details/${slug}`,
             noIndex: true,
         });
     }
@@ -44,7 +45,7 @@ export async function generateMetadata({
     return pageMetadata({
         title: `${member.name} — ${role || "Team Profile"}`,
         description: member.description,
-        path: `/team-details/${member.id}`,
+        path: `/team-details/${member.slug}`,
         keywords: [
             member.name,
             member.role,
@@ -58,14 +59,18 @@ export async function generateMetadata({
 }
 
 export default async function TeamDetails({ params }: TeamDetailsPageProps) {
-    const { id } = await params;
-    const member = getTeamMember(id);
+    const { slug } = await params;
+    const member = getTeamMember(slug);
 
     if (!member) {
         notFound();
     }
 
-    const memberPath = `/team-details/${member.id}`;
+    if (slug !== member.slug) {
+        permanentRedirect(`/team-details/${member.slug}`);
+    }
+
+    const memberPath = `/team-details/${member.slug}`;
     const structuredData = [
         webPageSchema({
             type: "ProfilePage",
@@ -85,7 +90,7 @@ export default async function TeamDetails({ params }: TeamDetailsPageProps) {
     return (
         <main>
             <JsonLd data={structuredData} />
-            <TeamDetailsArea id={member.id} />
+            <TeamDetailsArea slug={member.slug} />
         </main>
     );
 }
