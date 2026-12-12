@@ -1,0 +1,507 @@
+"use server";
+
+import { revalidatePath, revalidateTag } from "next/cache";
+import { redirect } from "next/navigation";
+import { z } from "zod";
+
+import { prisma } from "@/lib/prisma";
+import { CACHE_TAGS } from "@/lib/cache-tags";
+import { requireAdmin } from "@/lib/auth";
+import { deleteUploadedFile } from "@/lib/uploadthing-server";
+
+export type AdminFormState = {
+  status: "idle" | "error";
+  message: string;
+  fieldErrors?: Record<string, string[] | undefined>;
+};
+
+const slugSchema = z
+  .string()
+  .trim()
+  .max(140)
+  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Use lowercase letters, numbers, and hyphens only.")
+  .optional();
+
+const serviceSchema = z.object({
+  title: z.string().trim().min(1, "Title is required").max(140),
+  slug: slugSchema,
+  description: z.string().trim().min(1, "Description is required").max(3000),
+  image: z.string().trim().max(600).optional(),
+  imageKey: z.string().trim().max(600).optional(),
+  sortOrder: z.coerce.number().int().min(0).max(100000),
+  published: z.boolean(),
+});
+
+const teamSchema = z.object({
+  name: z.string().trim().min(1, "Name is required").max(140),
+  slug: slugSchema,
+  role: z.string().trim().min(1, "Role is required").max(140),
+  image: z.string().trim().min(1, "Upload an image").max(600),
+  imageKey: z.string().trim().max(600).optional(),
+  phone: z.string().trim().min(1, "Phone is required").max(60),
+  email: z.string().trim().email("Enter a valid email").max(200),
+  description: z.string().trim().min(1, "Description is required").max(3000),
+  detailsText: z.string().max(4000),
+  experienceText: z.string().max(4000),
+  skillsText: z.string().max(4000),
+  sortOrder: z.coerce.number().int().min(0).max(100000),
+  published: z.boolean(),
+});
+
+const portfolioSchema = z.object({
+  title: z.string().trim().min(1, "Title is required").max(140),
+  slug: slugSchema,
+  subtitle: z.string().trim().max(200).optional(),
+  year: z.string().trim().max(20).optional(),
+  image: z.string().trim().min(1, "Upload an image").max(600),
+  imageKey: z.string().trim().max(600).optional(),
+  tagsText: z.string().max(1000),
+  filterCategory: z.array(z.enum(["design", "motion", "web", "ai"])).max(4),
+  category: z.string().trim().max(100).optional(),
+  homeOrder: z.coerce.number().int().min(1).max(1000).nullable(),
+  gridOrder: z.coerce.number().int().min(1).max(1000).nullable(),
+  published: z.boolean(),
+});
+
+const faqSchema = z.object({
+  question: z.string().trim().min(1, "Question is required").max(500),
+  answer: z.string().trim().min(1, "Answer is required").max(5000),
+  slug: slugSchema,
+  sortOrder: z.coerce.number().int().min(0).max(100000),
+  published: z.boolean(),
+});
+
+function text(formData: FormData, key: string): string {
+  return String(formData.get(key) ?? "").trim();
+}
+
+function optionalText(formData: FormData, key: string): string | undefined {
+  const value = text(formData, key);
+  return value || undefined;
+}
+
+function idFrom(formData: FormData): number | null {
+  const raw = text(formData, "id");
+  if (!raw) return null;
+  const id = Number.parseInt(raw, 10);
+  return Number.isSafeInteger(id) && id > 0 ? id : null;
+}
+
+function nullableOrder(formData: FormData, key: string): number | null {
+  const raw = text(formData, key);
+  if (!raw) return null;
+  const value = Number.parseInt(raw, 10);
+  return Number.isSafeInteger(value) && value > 0 ? value : null;
+}
+
+function slugify(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 120) || "item";
+}
+
+async function uniqueServiceSlug(base: string, excludeId?: number) {
+  return findUniqueSlug(base, excludeId, (slug) =>
+    prisma.service.findUnique({ where: { slug }, select: { id: true } }),
+  );
+}
+
+async function uniqueTeamSlug(base: string, excludeId?: number) {
+  return findUniqueSlug(base, excludeId, (slug) =>
+    prisma.teamMember.findUnique({ where: { slug }, select: { id: true } }),
+  );
+}
+
+async function uniquePortfolioSlug(base: string, excludeId?: number) {
+  return findUniqueSlug(base, excludeId, (slug) =>
+    prisma.portfolioProject.findUnique({ where: { slug }, select: { id: true } }),
+  );
+}
+
+async function uniqueFaqSlug(base: string, excludeId?: number) {
+  return findUniqueSlug(base, excludeId, (slug) =>
+    prisma.faq.findUnique({ where: { slug }, select: { id: true } }),
+  );
+}
+
+async function findUniqueSlug(
+  base: string,
+  excludeId: number | undefined,
+  lookup: (slug: string) => Promise<{ id: number } | null>,
+): Promise<string> {
+  const root = slugify(base);
+  let candidate = root;
+  let suffix = 2;
+
+  while (true) {
+    const existing = await lookup(candidate);
+    if (!existing || existing.id === excludeId) return candidate;
+    candidate = `${root}-${suffix}`;
+    suffix += 1;
+  }
+}
+
+function revalidateContent(tag: string) {
+  revalidateTag(tag, { expire: 0 });
+  revalidatePath("/", "layout");
+}
+
+function parseDetailLines(raw: string) {
+  return raw
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .flatMap((line) => {
+      const index = line.indexOf(":");
+      if (index < 1) return [];
+      return [
+        {
+          label: line.slice(0, index).trim(),
+          value: line.slice(index + 1).trim(),
+        },
+      ];
+    });
+}
+
+function parseListLines(raw: string) {
+  return raw
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+}
+
+function parseSkillLines(raw: string) {
+  return parseDetailLines(raw).flatMap((item) => {
+    const value = Number.parseInt(item.value, 10);
+    if (!Number.isFinite(value)) return [];
+    return [
+      {
+        title: item.label,
+        value: Math.min(100, Math.max(0, value)),
+      },
+    ];
+  });
+}
+
+function parseTags(raw: string) {
+  return raw
+    .split(",")
+    .map((tag) => tag.trim())
+    .filter(Boolean);
+}
+
+export async function saveService(
+  _state: AdminFormState,
+  formData: FormData,
+): Promise<AdminFormState> {
+  await requireAdmin();
+
+  const parsed = serviceSchema.safeParse({
+    title: text(formData, "title"),
+    slug: optionalText(formData, "slug"),
+    description: text(formData, "description"),
+    image: optionalText(formData, "image"),
+    imageKey: optionalText(formData, "imageKey"),
+    sortOrder: text(formData, "sortOrder") || "0",
+    published: formData.get("published") === "on",
+  });
+
+  if (!parsed.success) {
+    return {
+      status: "error",
+      message: "Please check the highlighted fields.",
+      fieldErrors: parsed.error.flatten().fieldErrors,
+    };
+  }
+
+  const id = idFrom(formData);
+  const slug = await uniqueServiceSlug(parsed.data.slug || parsed.data.title, id ?? undefined);
+
+  const data = {
+    title: parsed.data.title,
+    slug,
+    description: parsed.data.description,
+    image: parsed.data.image || null,
+    imageKey: parsed.data.imageKey || null,
+    sortOrder: parsed.data.sortOrder,
+    published: parsed.data.published,
+  };
+
+  if (id) {
+    const existing = await prisma.service.findUnique({
+      where: { id },
+      select: { imageKey: true },
+    });
+
+    if (!existing) {
+      return { status: "error", message: "Service not found." };
+    }
+
+    if (existing.imageKey && existing.imageKey !== data.imageKey) {
+      await deleteUploadedFile(existing.imageKey);
+    }
+
+    await prisma.service.update({ where: { id }, data });
+  } else {
+    await prisma.service.create({ data });
+  }
+
+  revalidateContent(CACHE_TAGS.services);
+  redirect("/admin/services?saved=1");
+}
+
+export async function deleteService(formData: FormData): Promise<void> {
+  await requireAdmin();
+  const id = idFrom(formData);
+  if (!id) redirect("/admin/services");
+
+  const existing = await prisma.service.findUnique({
+    where: { id },
+    select: { imageKey: true },
+  });
+
+  if (!existing) redirect("/admin/services");
+
+  await prisma.service.delete({ where: { id } });
+  await deleteUploadedFile(existing.imageKey);
+  revalidateContent(CACHE_TAGS.services);
+  redirect("/admin/services?deleted=1");
+}
+
+export async function saveTeamMember(
+  _state: AdminFormState,
+  formData: FormData,
+): Promise<AdminFormState> {
+  await requireAdmin();
+
+  const parsed = teamSchema.safeParse({
+    name: text(formData, "name"),
+    slug: optionalText(formData, "slug"),
+    role: text(formData, "role"),
+    image: text(formData, "image"),
+    imageKey: optionalText(formData, "imageKey"),
+    phone: text(formData, "phone"),
+    email: text(formData, "email"),
+    description: text(formData, "description"),
+    detailsText: text(formData, "detailsText"),
+    experienceText: text(formData, "experienceText"),
+    skillsText: text(formData, "skillsText"),
+    sortOrder: text(formData, "sortOrder") || "0",
+    published: formData.get("published") === "on",
+  });
+
+  if (!parsed.success) {
+    return {
+      status: "error",
+      message: "Please check the highlighted fields.",
+      fieldErrors: parsed.error.flatten().fieldErrors,
+    };
+  }
+
+  const id = idFrom(formData);
+  const slug = await uniqueTeamSlug(parsed.data.slug || parsed.data.name, id ?? undefined);
+
+  const data = {
+    name: parsed.data.name,
+    slug,
+    role: parsed.data.role,
+    image: parsed.data.image,
+    imageKey: parsed.data.imageKey || null,
+    phone: parsed.data.phone,
+    email: parsed.data.email,
+    description: parsed.data.description,
+    details: parseDetailLines(parsed.data.detailsText),
+    experience: parseListLines(parsed.data.experienceText),
+    skills: parseSkillLines(parsed.data.skillsText),
+    sortOrder: parsed.data.sortOrder,
+    published: parsed.data.published,
+  };
+
+  if (id) {
+    const existing = await prisma.teamMember.findUnique({
+      where: { id },
+      select: { imageKey: true },
+    });
+
+    if (!existing) {
+      return { status: "error", message: "Team member not found." };
+    }
+
+    if (existing.imageKey && existing.imageKey !== data.imageKey) {
+      await deleteUploadedFile(existing.imageKey);
+    }
+
+    await prisma.teamMember.update({ where: { id }, data });
+  } else {
+    await prisma.teamMember.create({ data });
+  }
+
+  revalidateContent(CACHE_TAGS.team);
+  redirect("/admin/team?saved=1");
+}
+
+export async function deleteTeamMember(formData: FormData): Promise<void> {
+  await requireAdmin();
+  const id = idFrom(formData);
+  if (!id) redirect("/admin/team");
+
+  const existing = await prisma.teamMember.findUnique({
+    where: { id },
+    select: { imageKey: true },
+  });
+
+  if (!existing) redirect("/admin/team");
+
+  await prisma.teamMember.delete({ where: { id } });
+  await deleteUploadedFile(existing.imageKey);
+  revalidateContent(CACHE_TAGS.team);
+  redirect("/admin/team?deleted=1");
+}
+
+export async function savePortfolioProject(
+  _state: AdminFormState,
+  formData: FormData,
+): Promise<AdminFormState> {
+  await requireAdmin();
+
+  const parsed = portfolioSchema.safeParse({
+    title: text(formData, "title"),
+    slug: optionalText(formData, "slug"),
+    subtitle: optionalText(formData, "subtitle"),
+    year: optionalText(formData, "year"),
+    image: text(formData, "image"),
+    imageKey: optionalText(formData, "imageKey"),
+    tagsText: text(formData, "tagsText"),
+    filterCategory: formData.getAll("filterCategory"),
+    category: optionalText(formData, "category"),
+    homeOrder: nullableOrder(formData, "homeOrder"),
+    gridOrder: nullableOrder(formData, "gridOrder"),
+    published: formData.get("published") === "on",
+  });
+
+  if (!parsed.success) {
+    return {
+      status: "error",
+      message: "Please check the highlighted fields.",
+      fieldErrors: parsed.error.flatten().fieldErrors,
+    };
+  }
+
+  const id = idFrom(formData);
+  const slug = await uniquePortfolioSlug(
+    parsed.data.slug || parsed.data.title,
+    id ?? undefined,
+  );
+
+  const data = {
+    title: parsed.data.title,
+    slug,
+    subtitle: parsed.data.subtitle || null,
+    year: parsed.data.year || null,
+    image: parsed.data.image,
+    imageKey: parsed.data.imageKey || null,
+    tags: parseTags(parsed.data.tagsText),
+    filterCategory: parsed.data.filterCategory,
+    category: parsed.data.category || null,
+    homeOrder: parsed.data.homeOrder,
+    gridOrder: parsed.data.gridOrder,
+    published: parsed.data.published,
+  };
+
+  if (id) {
+    const existing = await prisma.portfolioProject.findUnique({
+      where: { id },
+      select: { imageKey: true },
+    });
+
+    if (!existing) {
+      return { status: "error", message: "Project not found." };
+    }
+
+    if (existing.imageKey && existing.imageKey !== data.imageKey) {
+      await deleteUploadedFile(existing.imageKey);
+    }
+
+    await prisma.portfolioProject.update({ where: { id }, data });
+  } else {
+    await prisma.portfolioProject.create({ data });
+  }
+
+  revalidateContent(CACHE_TAGS.portfolio);
+  redirect("/admin/portfolio?saved=1");
+}
+
+export async function deletePortfolioProject(formData: FormData): Promise<void> {
+  await requireAdmin();
+  const id = idFrom(formData);
+  if (!id) redirect("/admin/portfolio");
+
+  const existing = await prisma.portfolioProject.findUnique({
+    where: { id },
+    select: { imageKey: true },
+  });
+
+  if (!existing) redirect("/admin/portfolio");
+
+  await prisma.portfolioProject.delete({ where: { id } });
+  await deleteUploadedFile(existing.imageKey);
+  revalidateContent(CACHE_TAGS.portfolio);
+  redirect("/admin/portfolio?deleted=1");
+}
+
+export async function saveFaq(
+  _state: AdminFormState,
+  formData: FormData,
+): Promise<AdminFormState> {
+  await requireAdmin();
+
+  const parsed = faqSchema.safeParse({
+    question: text(formData, "question"),
+    answer: text(formData, "answer"),
+    slug: optionalText(formData, "slug"),
+    sortOrder: text(formData, "sortOrder") || "0",
+    published: formData.get("published") === "on",
+  });
+
+  if (!parsed.success) {
+    return {
+      status: "error",
+      message: "Please check the highlighted fields.",
+      fieldErrors: parsed.error.flatten().fieldErrors,
+    };
+  }
+
+  const id = idFrom(formData);
+  const slug = await uniqueFaqSlug(parsed.data.slug || parsed.data.question, id ?? undefined);
+
+  const data = {
+    question: parsed.data.question,
+    answer: parsed.data.answer,
+    slug,
+    sortOrder: parsed.data.sortOrder,
+    published: parsed.data.published,
+  };
+
+  if (id) {
+    await prisma.faq.update({ where: { id }, data });
+  } else {
+    await prisma.faq.create({ data });
+  }
+
+  revalidateContent(CACHE_TAGS.faqs);
+  redirect("/admin/faqs?saved=1");
+}
+
+export async function deleteFaq(formData: FormData): Promise<void> {
+  await requireAdmin();
+  const id = idFrom(formData);
+  if (!id) redirect("/admin/faqs");
+
+  await prisma.faq.delete({ where: { id } }).catch(() => {});
+  revalidateContent(CACHE_TAGS.faqs);
+  redirect("/admin/faqs?deleted=1");
+}

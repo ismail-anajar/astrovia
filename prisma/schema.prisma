@@ -1,0 +1,127 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum InquiryStatus {
+  NEW
+  READ
+  ARCHIVED
+}
+
+model AdminUser {
+  id           String         @id @default(cuid())
+  email        String         @unique
+  name         String
+  passwordHash String
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  sessions     AdminSession[]
+}
+
+model AdminSession {
+  id        String    @id @default(cuid())
+  tokenHash String    @unique
+  userId    String
+  user      AdminUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Service {
+  id          Int      @id @default(autoincrement())
+  slug        String   @unique
+  title       String
+  description String
+  image       String?
+  imageKey    String?
+  sortOrder   Int      @default(0)
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([published, sortOrder])
+}
+
+model TeamMember {
+  id          Int      @id @default(autoincrement())
+  slug        String   @unique
+  name        String
+  role        String
+  image       String
+  imageKey    String?
+  phone       String
+  email       String
+  description String
+  details     Json
+  experience  Json
+  skills      Json
+  sortOrder   Int      @default(0)
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([published, sortOrder])
+}
+
+model PortfolioProject {
+  id             Int      @id @default(autoincrement())
+  slug           String   @unique
+  title          String
+  subtitle       String?
+  year           String?
+  image          String
+  imageKey       String?
+  tags           String[]
+  filterCategory String[]
+  category       String?
+  homeOrder      Int?
+  gridOrder      Int?
+  published      Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([published, homeOrder])
+  @@index([published, gridOrder])
+}
+
+model Faq {
+  id        Int      @id @default(autoincrement())
+  slug      String   @unique
+  question  String
+  answer    String
+  sortOrder Int      @default(0)
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([published, sortOrder])
+}
+
+model Inquiry {
+  id        Int           @id @default(autoincrement())
+  name      String
+  email     String
+  company   String?
+  website   String?
+  interests String[]
+  budget    String
+  exact     String?
+  timeline  String?
+  message   String
+  ipHash    String?
+  status    InquiryStatus @default(NEW)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([createdAt])
+  @@index([ipHash, createdAt])
+  @@index([status])
+}

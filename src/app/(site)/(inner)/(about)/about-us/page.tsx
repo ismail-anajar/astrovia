@@ -1,0 +1,24 @@
+import BrandingStudioBrand from "@/components/brand/BrandingStudioBrand";
+import AboutUsTeam from "@/components/team/AboutUsTeam";
+import AboutUsSlider from "@/components/about/AboutUsSlider";
+import AboutUsIntro from "@/components/about/AboutUsIntro";
+import AboutUsArea from "@/components/about/AboutUsArea";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "About Us",
+};
+
+const page = () => {
+  return (
+    <main>
+      <AboutUsArea />
+      <AboutUsSlider />
+      <AboutUsIntro />
+      <BrandingStudioBrand spacingClass="pb-160" />
+      <AboutUsTeam />
+    </main>
+  );
+};
+
+export default page;
