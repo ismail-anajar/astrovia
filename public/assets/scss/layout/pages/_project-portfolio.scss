@@ -1,0 +1,261 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/*  Astrovia portfolio
+/*----------------------------------------*/
+
+/* all work — hero
+/*----------------------------------------*/
+.astro-work-hero {
+    background-color: var(--color-bg-hero);
+    padding: 185px 0 85px;
+
+    @media #{$lg, $md} {
+        padding-top: 150px;
+    }
+
+    @media #{$sm, $xs} {
+        padding: 130px 0 60px;
+    }
+
+    &-topline {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding-bottom: 22px;
+        border-bottom: 1px solid rgba(30, 30, 30, 0.1);
+        margin-bottom: 55px;
+
+        @media #{$xs} {
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+        }
+    }
+
+    &-bottom {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 50px;
+        margin-top: 55px;
+
+        @media #{$md, $sm, $xs} {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 30px;
+            margin-top: 35px;
+        }
+    }
+}
+
+.astro-work-eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(30, 30, 30, 0.55);
+}
+
+.astro-work-title {
+    font-family: var(--tp-ff-sequel-bold-head);
+    font-size: clamp(70px, 12.4vw, 186px);
+    line-height: 0.88;
+    letter-spacing: -0.055em;
+    text-transform: uppercase;
+    color: var(--tp-common-black);
+    margin: 0;
+
+    @media #{$sm, $xs} {
+        letter-spacing: -0.04em;
+    }
+}
+
+.astro-work-lede {
+    max-width: 560px;
+    font-size: 20px;
+    line-height: 1.55;
+    letter-spacing: -0.02em;
+    color: var(--tp-grey-1);
+    margin: 0;
+
+    @media #{$sm, $xs} {
+        font-size: 17px;
+    }
+}
+
+.astro-work-scroll {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--tp-common-black);
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(30, 30, 30, 0.2);
+
+    span {
+        display: inline-block;
+        transition: transform 0.3s ease;
+    }
+
+    &:hover {
+        span {
+            transform: translateY(4px);
+        }
+    }
+}
+
+/* all work — grid
+/*----------------------------------------*/
+.astro-work-section {
+    background-color: var(--tp-common-black);
+    padding: 110px 0 45px;
+
+    @media #{$lg, $md} {
+        padding-top: 85px;
+    }
+
+    @media #{$sm, $xs} {
+        padding-top: 65px;
+    }
+
+    &-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 20px;
+        padding-bottom: 26px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+        margin-bottom: 60px;
+
+        @media #{$sm, $xs} {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 40px;
+        }
+    }
+
+    &-title {
+        font-family: var(--tp-ff-sequel-bold-head);
+        font-size: 52px;
+        line-height: 1;
+        letter-spacing: -0.045em;
+        text-transform: uppercase;
+        color: var(--tp-common-white);
+        margin: 0;
+
+        @media #{$sm, $xs} {
+            font-size: 38px;
+        }
+    }
+
+    &-meta {
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.45);
+    }
+}
+
+.astro-work-card {
+    &-link {
+        display: block;
+    }
+
+    &-media {
+        position: relative;
+        aspect-ratio: 4 / 3;
+        background-color: #2a2a2a;
+    }
+
+    &-image {
+        object-fit: cover;
+    }
+
+    &-index {
+        position: absolute;
+        top: 18px;
+        left: 18px;
+        z-index: 2;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 36px;
+        height: 28px;
+        padding: 0 10px;
+        border-radius: 40px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        background: rgba(0, 0, 0, 0.22);
+        backdrop-filter: blur(8px);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: var(--tp-common-white);
+    }
+
+    &-open {
+        position: absolute;
+        right: 18px;
+        bottom: 18px;
+        z-index: 2;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 18px;
+        border-radius: 40px;
+        background: var(--tp-common-white);
+        color: var(--tp-common-black);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        transform: translateY(6px);
+        opacity: 0;
+        transition: transform 0.35s ease, opacity 0.35s ease,
+            background-color 0.35s ease, color 0.35s ease;
+
+        span {
+            transition: transform 0.35s ease;
+        }
+
+        @media (hover: none) {
+            transform: none;
+            opacity: 1;
+        }
+    }
+
+    &-link:hover &-open {
+        transform: translateY(0);
+        opacity: 1;
+        background: var(--tp-theme-primary);
+        color: var(--tp-common-white);
+
+        span {
+            transform: translate(3px, -3px);
+        }
+    }
+
+    &-year {
+        color: rgba(255, 255, 255, 0.5);
+    }
+
+    .tp-portfolio-content {
+        padding-top: 22px;
+    }
+
+    .tp-portfolio-subtitle {
+        color: rgba(255, 255, 255, 0.65);
+    }
+
+    @media #{$sm, $xs} {
+        margin-bottom: 50px;
+    }
+}
+
+/*----------------------------------------*/

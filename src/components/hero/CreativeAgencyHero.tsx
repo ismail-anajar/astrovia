@@ -9,15 +9,60 @@ import Image from "next/image";
 import Link from "next/link";
 
 const heroGalleryItems = [
-  { id: 0, img: "/assets/img/hero/thumb.jpg", alt: "Branding" },
-  { id: 1, img: "/assets/img/hero/thumb-2.jpg", alt: "Fashion" },
-  { id: 2, img: "/assets/img/hero/thumb-3.jpg", alt: "Editorial" },
-  { id: 3, img: "/assets/img/hero/thumb-4.jpg", alt: "Headshot" },
-  { id: 4, img: "/assets/img/hero/thumb-5.jpg", alt: "Lifestyle" },
-  { id: 5, img: "/assets/img/hero/thumb-6.jpg", alt: "Product" },
-  { id: 6, img: "/assets/img/hero/thumb-7.jpg", alt: "Sports" },
-  { id: 7, img: "/assets/img/hero/thumb-8.jpg", alt: "Studio" },
-  { id: 8, img: "/assets/img/hero/thumb-9.jpg", alt: "Beauty" },
+  {
+    id: 0,
+    img: "/assets/img/hero/Xcopy-Cover.jpeg",
+    alt: "Xcopy",
+    href: "/portfolio/xcopy",
+  },
+  {
+    id: 1,
+    img: "/assets/img/hero/BMD-Cover-01.jpeg",
+    alt: "BMD",
+    href: "/portfolio/bmd",
+  },
+  {
+    id: 2,
+    img: "/assets/img/hero/Eolane-Mockup 1.jpeg",
+    alt: "Eolane-Mockup",
+    href: "/portfolio",
+  },
+  {
+    id: 3,
+    img: "/assets/img/hero/Brandezza-Cover 1.jpeg",
+    alt: "Grandezza",
+    href: "/portfolio/grandezza",
+  },
+  {
+    id: 4,
+    img: "/assets/img/hero/La-Blanche Cover.jpeg",
+    alt: "La Blanche",
+    href: "/portfolio/la-blanche-traiteur",
+  },
+  {
+    id: 5,
+    img: "/assets/img/hero/Ted-X-UIC Cover.jpeg",
+    alt: "TedX UIC",
+    href: "/portfolio/tedx-uic-2024",
+  },
+  {
+    id: 6,
+    img: "/assets/img/hero/French-cafe-Cover.jpeg",
+    alt: "French-cafe",
+    href: "/portfolio",
+  },
+  {
+    id: 7,
+    img: "/assets/img/hero/Provini-immobilier-Cover.jpeg",
+    alt: "Provini Immobilier",
+    href: "/portfolio",
+  },
+  {
+    id: 8,
+    img: "/assets/img/hero/awnup-web-app.png",
+    alt: "Awnup",
+    href: "/portfolio",
+  },
 ];
 
 const CreativeAgencyHero = () => {
@@ -65,25 +110,24 @@ const CreativeAgencyHero = () => {
                   <span className="tp-hero-shape">
                     <HeroStarIcon />
                   </span>
-                  We build websites, apps &<br />
-                  campaigns that actually move the
-                  <br />
-                  needle for growing brands.
+                  We turn bold ideas into <br />
+                  digital experiences that inspire <br />
+                  brands to grow and thrive.
                 </p>
               </div>
             </div>
             <div className="col-lg-6 col-md-7">
               <div className="tp-hero-btn mb-30 d-flex flex-wrap gap-2 justify-content-md-center">
                 <div
-                  className="tp_fade_anim"
+                  className="tp_fade_anim tp-hero-w-responsive"
                   data-delay=".6"
                   data-fade-from="bottom"
                   data-ease="bounce"
                 >
-                  <Link className="tp-btn" href="/portfolio">
+                  <Link className="tp-btn w-100" href="/portfolio">
                     <span>
-                      <span className="text-1">Explore All Work</span>
-                      <span className="text-2">Explore All Work</span>
+                      <span className="text-1">Explore Our Work</span>
+                      <span className="text-2">Explore Our Work</span>
                     </span>
                     <i>
                       <ButtonArrowIcon />
@@ -92,15 +136,15 @@ const CreativeAgencyHero = () => {
                   </Link>
                 </div>
                 <div
-                  className="tp_fade_anim"
+                  className="tp_fade_anim tp-hero-w-responsive"
                   data-delay=".7"
                   data-fade-from="bottom"
                   data-ease="bounce"
                 >
-                  <Link className="tp-btn tp-btn-grey" href="/contact">
+                  <Link className="tp-btn tp-btn-grey w-100" href="/contact">
                     <span>
-                      <span className="text-1">Contact Me</span>
-                      <span className="text-2">Contact Me</span>
+                      <span className="text-1">Start A Project</span>
+                      <span className="text-2">Start A Project</span>
                     </span>
                     <i>
                       <ButtonArrowIcon />
@@ -134,7 +178,7 @@ const CreativeAgencyHero = () => {
                 <Link
                   key={item.id}
                   data-index={item.id}
-                  href="/portfolio-details"
+                  href={item.href}
                   className={`thumbs ${activeIndex === item.id ? "hovered" : ""}`}
                   onMouseEnter={() => setActiveIndex(item.id)}
                   onMouseLeave={() => setActiveIndex(null)}
@@ -144,6 +188,7 @@ const CreativeAgencyHero = () => {
                     height={150}
                     src={item.img}
                     alt={item.alt}
+                    preload
                   />
                 </Link>
               ))}
@@ -158,7 +203,7 @@ const CreativeAgencyHero = () => {
           {[...heroGalleryItems, ...heroGalleryItems].map((item, index) => (
             <SwiperSlide key={`${item.id}-${index}`}>
               <div className="background-img">
-                <Link href="/portfolio-details">
+                <Link href={item.href}>
                   <Image
                     width={170}
                     height={170}

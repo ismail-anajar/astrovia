@@ -1,18 +1,19 @@
 "use client";
-import PortfolioSingleCard from "./subComponents/PortfolioSingleCard";
+import PortfolioProjectCard from "./subComponents/PortfolioProjectCard";
 import { motion, AnimatePresence } from "framer-motion";
-import { filterItems } from "@/data/portfolio-data-two";
-import portfolioData from "@/data/portfolio-data";
+import portfolioProjects from "@/data/portfolio-projects";
+import { portfolioFilters } from "@/data/portfolio-filters";
 import { useState } from "react";
 
 const PortfolioArea = () => {
     const [activeTab, setActiveTab] = useState("all");
 
-    // Filter portfolio based on active tab
     const filteredPortfolio =
         activeTab === "all"
-            ? portfolioData.slice(43, 49) // all items
-            : portfolioData.slice(43, 49).filter((item) => item.filterCategory?.includes(activeTab));
+            ? portfolioProjects
+            : portfolioProjects.filter((project) =>
+                  project.filters.includes(activeTab)
+              );
 
     // Animation variants
     const containerVariants = {
@@ -27,12 +28,13 @@ const PortfolioArea = () => {
                 {/* Tabs */}
                 <div className="tp-portfolio-inner-tab-wrap mb-55 tp_fade_anim" data-delay=".7">
                     <nav>
-                        <div className="nav nav-tabs justify-content-center" role="tablist">
-                            {filterItems.map((tab) => (
+                        <div className="nav nav-tabs justify-content-center">
+                            {portfolioFilters.map((tab) => (
                                 <button
                                     key={tab.key}
                                     className={`nav-link ${activeTab === tab.key ? "active" : ""}`}
                                     type="button"
+                                    aria-pressed={activeTab === tab.key}
                                     onClick={() => setActiveTab(tab.key)}
                                 >
                                     {tab.label}
@@ -53,9 +55,9 @@ const PortfolioArea = () => {
                         exit="exit"
                     >
                         <div className="row gx-60">
-                            {filteredPortfolio.map((item) => (
-                                <div className="col-lg-6" key={item.id}>
-                                    <PortfolioSingleCard item={item} />
+                            {filteredPortfolio.map((project) => (
+                                <div className="col-lg-6" key={project.slug}>
+                                    <PortfolioProjectCard project={project} />
                                 </div>
                             ))}
                         </div>

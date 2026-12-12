@@ -25,7 +25,7 @@ const ContactUsFormArea = () => {
                                     <Link className="tp-contact-tel" href="tel:(510)395-2600">(510) 395-2600</Link>
                                 </div>
                                 <div className="mb-30">
-                                    <Link className="tp-contact-mail" href="mailto:hello@astrovia.agency">hello@astrovia.agency</Link>
+                                    <Link className="tp-contact-mail" href="mailto:astroviaagency@gmail.com">astroviaagency@gmail.com</Link>
                                 </div>
                                 <div className="tp-contact-address mb-30">
                                     <h4>Address</h4>

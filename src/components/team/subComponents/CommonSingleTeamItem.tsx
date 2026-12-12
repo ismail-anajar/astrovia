@@ -14,7 +14,7 @@ const CommonSingleTeamItem: React.FC<teamPropsDT> = ({ item, isTitleWhite = true
                 className="ca-team-item tp-hover-item mb-30 tp_fade_anim"
                 data-delay={item.delay}
             >
-                <SmartLink href={`/team-details/${item.id}`}
+                <SmartLink href={`/team-details/${item.slug}`}
                     className="ca-portfolio-thumb mb-20 p-relative fix d-block"
                 >
                     <div
@@ -30,7 +30,7 @@ const CommonSingleTeamItem: React.FC<teamPropsDT> = ({ item, isTitleWhite = true
 
                 <div className="ca-team-content">
                     <h5 className={`ca-team-title tp-ff-inter ${isTitleWhite ? "text-white" : ""}  mb-0`}>
-                        <SmartLink href={`/team-details/${item.id}`} className="common-underline">
+                        <SmartLink href={`/team-details/${item.slug}`} className="common-underline">
                             {item.name}
                         </SmartLink>
                     </h5>

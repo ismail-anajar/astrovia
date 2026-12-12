@@ -10,20 +10,36 @@ gsap.registerPlugin(ScrollTrigger);
 export const titleMiddleAnimetion = () => {
   const mm = gsap.matchMedia();
   mm.add("(min-width: 768px)", () => {
-    const title = document.querySelector(".tp-title-middle-animetion");
+    const title = document.querySelector<HTMLElement>(
+      ".tp-title-middle-animetion"
+    );
     if (!title) return;
 
-    const letters = title.textContent.split("");
+    // Keep words together so the title only wraps between words, never
+    // between individual letters, and preserve the spaces between words.
+    const words = (title.textContent ?? "").trim().split(/\s+/).filter(Boolean);
     title.textContent = "";
-    letters.forEach(char => {
-      const span = document.createElement("span");
-      span.textContent = char;
-      span.style.display = "inline-block";
-      title.appendChild(span);
+
+    words.forEach((word, wordIndex) => {
+      const wordSpan = document.createElement("span");
+      wordSpan.className = "tp-title-word";
+
+      word.split("").forEach((char) => {
+        const charSpan = document.createElement("span");
+        charSpan.className = "tp-title-char";
+        charSpan.textContent = char;
+        wordSpan.appendChild(charSpan);
+      });
+
+      title.appendChild(wordSpan);
+
+      if (wordIndex < words.length - 1) {
+        title.appendChild(document.createTextNode(" "));
+      }
     });
 
     // Scroll Animation
-    gsap.to(".tp-title-middle-animetion span", {
+    gsap.to(".tp-title-middle-animetion .tp-title-char", {
       y: -220,
       stagger: {
         each: 0.04,
@@ -82,11 +98,16 @@ export const fadeAnimation = (): void => {
         };
       }
 
-      gsap.from(item, vars);
+      const tween = gsap.from(item, vars);
+      if (process.env.NODE_ENV === "development" && typeof window !== "undefined") {
+        const debugWindow = window as Window & {
+          __fadeTweens?: typeof tween[];
+        };
+        (debugWindow.__fadeTweens ||= []).push(tween);
+      }
     });
   });
 };
-
 
 //  tp-text-perspective
 export const textPerspectiveAnim = () => {
@@ -241,7 +262,21 @@ export const revealTextAnim = () => {
   const elements = gsap.utils.toArray<HTMLElement>(".reveal-text");
 
   elements.forEach((el) => {
-    const split = new SplitText(el, { type: "lines,words,chars", linesClass: "split-line" });
+    // On mobile the stylesheets hide some <br> tags. Without a space, the
+    // words on both sides get glued together once SplitText wraps them into
+    // word blocks ("campaigns.At", "journeyswith"). Keep the break on desktop,
+    // but add a collapsible space next to it so mobile can wrap naturally.
+    el.querySelectorAll("br").forEach((br) => {
+      if (getComputedStyle(br).display === "none") {
+        br.after(" ");
+      }
+    });
+
+    // Split words/chars only: line wrappers lock the line breaks measured at
+    // split time, so a late font swap or a mobile resize leaves headings
+    // broken across several short lines. Words still keep chars from breaking
+    // mid-word while the browser reflows the text naturally.
+    const split = new SplitText(el, { type: "words,chars" });
 
     gsap.set(split.chars, { opacity: 0.3, x: -7 });
 

@@ -3,25 +3,20 @@
 import { useForm, useWatch } from "react-hook-form";
 import { toast } from "react-toastify";
 import { ButtonArrowIcon } from "@/svg";
+import { CONTACT_BUDGETS, CONTACT_INTERESTS } from "@/data/contact-data";
+import type {
+    ContactApiResponse,
+    ContactFormValues,
+} from "@/types/contact-dt";
 
-type ContactFormValues = {
-    name: string;
-    email: string;
-    company?: string;
-    website?: string;
-    interests: string[];
-    budget: string;
-    exact?: string;
-    timeline?: string;
-    message: string;
-};
 const ContactMeForm = () => {
     const {
         register,
         handleSubmit,
-        formState: { errors },
+        formState: { errors, isSubmitting },
         reset,
         control,
+        setError,
     } = useForm<ContactFormValues>({
         defaultValues: {
             interests: [],
@@ -30,13 +25,64 @@ const ContactMeForm = () => {
 
     useWatch({ control, name: "interests" });
 
-    const onSubmit = () => {
-        toast.success("Message sent successfully!");
-        reset();
+    const onSubmit = async (values: ContactFormValues) => {
+        try {
+            const response = await fetch("/api/contact", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(values),
+            });
+
+            const data = (await response
+                .json()
+                .catch(() => null)) as ContactApiResponse | null;
+
+            if (!response.ok || !data?.success) {
+                if (data && !data.success) {
+                    if (data.fieldErrors) {
+                        Object.entries(data.fieldErrors).forEach(
+                            ([field, message]) => {
+                                setError(field as keyof ContactFormValues, {
+                                    type: "server",
+                                    message,
+                                });
+                            }
+                        );
+                    }
+
+                    toast.error(data.message);
+                } else {
+                    toast.error(
+                        "Something went wrong while sending your message. Please try again."
+                    );
+                }
+
+                return;
+            }
+
+            toast.success(
+                "Message sent successfully! We'll get back to you soon."
+            );
+            reset();
+        } catch {
+            toast.error(
+                "Unable to send your message. Check your connection and try again."
+            );
+        }
     };
 
     return (
         <form onSubmit={handleSubmit(onSubmit)}>
+            <input
+                type="text"
+                hidden
+                tabIndex={-1}
+                autoComplete="off"
+                {...register("honeypot")}
+            />
+
             <h4 className="tp-contact-me-title tp-ff-sequel-semi-bold mb-25">
                 Connect with Me...
             </h4>
@@ -47,6 +93,8 @@ const ContactMeForm = () => {
                     type="text"
                     className="tp-input"
                     placeholder="Name"
+                    autoComplete="name"
+                    maxLength={100}
                     {...register("name", { required: "Name is required" })}
                 />
                 {errors.name && (
@@ -60,6 +108,8 @@ const ContactMeForm = () => {
                     type="email"
                     className="tp-input"
                     placeholder="Your Email"
+                    autoComplete="email"
+                    maxLength={254}
                     {...register("email", {
                         required: "Email is required",
                         pattern: {
@@ -77,6 +127,8 @@ const ContactMeForm = () => {
                     type="text"
                     className="tp-input"
                     placeholder="Company Name"
+                    autoComplete="organization"
+                    maxLength={120}
                     {...register("company")}
                 />
             </div>
@@ -85,6 +137,8 @@ const ContactMeForm = () => {
                     type="text"
                     className="tp-input"
                     placeholder="Company Website"
+                    autoComplete="url"
+                    maxLength={300}
                     {...register("website")}
                 />
             </div>
@@ -95,22 +149,15 @@ const ContactMeForm = () => {
             {/* Interests */}
             <div className="mb-45">
                 <div className="tp-contact-me-category mr-180">
-                    {[
-                        "Branding",
-                        "Design Concept",
-                        "App Design",
-                        "Android Development",
-                        "iOS Development",
-                        "Web Design",
-                        "Logo",
-                    ].map((item) => (
+                    {CONTACT_INTERESTS.map((item) => (
                         <label key={item}>
                             <input
                                 type="checkbox"
                                 value={item}
                                 {...register("interests", {
                                     validate: (v) =>
-                                        v.length > 0 || "Select at least one interest",
+                                        v.length > 0 ||
+                                        "Select at least one interest",
                                 })}
                             />
                             <span>{item}</span>
@@ -130,7 +177,7 @@ const ContactMeForm = () => {
             {/* Budget */}
             <div className="mb-50">
                 <div className="tp-contact-me-category tp-contact-me-budget">
-                    {["<2k", "2-5k", "5-10k", "10-15k", "15-20k"].map((item) => (
+                    {CONTACT_BUDGETS.map((item) => (
                         <label key={item}>
                             <input
                                 type="radio"
@@ -152,6 +199,7 @@ const ContactMeForm = () => {
                 type="text"
                 className="tp-input mb-15"
                 placeholder="Do you have an exact budget?"
+                maxLength={100}
                 {...register("exact")}
             />
 
@@ -159,30 +207,44 @@ const ContactMeForm = () => {
                 type="text"
                 className="tp-input mb-15"
                 placeholder="What is your timeline ?"
+                maxLength={100}
                 {...register("timeline")}
             />
 
             {/* Message */}
             <div className="mb-30">
-            <textarea
-                className="tp-input tp-textarea"
-                placeholder="Message"
-                {...register("message", {
-                    required: "Message is required",
-                })}
-            />
-            {errors.message && (
-                <span className="form-error">{errors.message.message}</span>
+                <textarea
+                    className="tp-input tp-textarea"
+                    placeholder="Message"
+                    maxLength={5000}
+                    {...register("message", {
+                        required: "Message is required",
+                        minLength: {
+                            value: 10,
+                            message: "Message must be at least 10 characters",
+                        },
+                    })}
+                />
+                {errors.message && (
+                    <span className="form-error">
+                        {errors.message.message}
+                    </span>
                 )}
             </div>
 
             <button
                 type="submit"
+                disabled={isSubmitting}
+                aria-busy={isSubmitting}
                 className="tp-btn tp-btn-red tp-btn-xl tp-ff-inter d-inline-block"
             >
                 <span>
-                    <span className="text-1">Submit Message</span>
-                    <span className="text-2">Submit Message</span>
+                    <span className="text-1">
+                        {isSubmitting ? "Sending..." : "Submit Message"}
+                    </span>
+                    <span className="text-2">
+                        {isSubmitting ? "Sending..." : "Submit Message"}
+                    </span>
                 </span>
                 <i>
                     <ButtonArrowIcon />

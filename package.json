@@ -12,6 +12,7 @@
   "dependencies": {
     "@gsap/react": "^2.1.2",
     "@popperjs/core": "^2.11.8",
+    "@vercel/analytics": "^2.0.1",
     "bootstrap": "^5.3.8",
     "framer-motion": "^12.24.11",
     "gsap": "^3.14.2",
@@ -23,6 +24,7 @@
     "react-photo-view": "^1.2.7",
     "react-toastify": "^11.0.5",
     "react-use": "^17.6.0",
+    "resend": "^6.42.0",
     "sass": "^1.97.2",
     "swiper": "^12.0.3"
   },

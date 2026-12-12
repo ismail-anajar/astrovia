@@ -9,12 +9,12 @@ const ContactMeArea = () => {
                 <div className="row">
                     <div className="col-xl-6">
                         <div className="tp-contact-me-title-wrap mb-30">
-                            <h3
+                            <h1
                                 className="tp-section-title tp-ff-sequel-semi-bold fs-72 tp_fade_anim mb-20"
                                 data-delay=".3"
                             >
-                                Contact Me for Your <br /> Next Project.
-                            </h3>
+                                Contact Astrovia for<br /> Your Next Project.
+                            </h1>
                             <div className="tp-pd-2-categories tp_fade_anim" data-delay=".5">
                                 <span>
                                     <Link href="/">Website</Link>
