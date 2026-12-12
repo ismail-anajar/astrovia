@@ -14,13 +14,14 @@ enum InquiryStatus {
 }
 
 model AdminUser {
-  id           String         @id @default(cuid())
-  email        String         @unique
+  id           String           @id @default(cuid())
+  email        String           @unique
   name         String
   passwordHash String
-  createdAt    DateTime       @default(now())
-  updatedAt    DateTime       @updatedAt
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
   sessions     AdminSession[]
+  loginCodes   AdminLoginCode[]
 }
 
 model AdminSession {
@@ -32,6 +33,20 @@ model AdminSession {
   createdAt DateTime  @default(now())
 
   @@index([userId])
+  @@index([expiresAt])
+}
+
+model AdminLoginCode {
+  id        String    @id @default(cuid())
+  tokenHash String    @unique
+  codeHash  String
+  userId    String
+  user      AdminUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+  attempts  Int       @default(0)
+  expiresAt DateTime
+  createdAt DateTime  @default(now())
+
+  @@index([userId, createdAt])
   @@index([expiresAt])
 }
 

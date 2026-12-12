@@ -1,6 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { ArrowLeftIcon } from "lucide-react";
+
+import PageHeader from "@/components/admin/PageHeader";
+import { Button } from "@/components/admin/ui/button";
+import { Card, CardContent } from "@/components/admin/ui/card";
 import TeamForm from "@/components/admin/TeamForm";
 import { getAdminTeamMember } from "@/lib/admin-data";
 
@@ -18,35 +23,37 @@ export default async function EditTeamMemberPage({
 
   return (
     <>
-      <div className="admin-page-head">
-        <div>
-          <h1>Edit team member</h1>
-          <p>Changes appear on /team and the member detail page.</p>
-        </div>
-        <Link href="/admin/team" className="admin-btn-secondary">
+      <PageHeader
+        title="Edit team member"
+        description="Changes appear on /team and the member detail page."
+      >
+        <Button variant="outline" render={<Link href="/admin/team" />}>
+          <ArrowLeftIcon />
           Back to team
-        </Link>
-      </div>
-      <div className="admin-card">
-        <TeamForm
-          defaultValues={{
-            id: member.id,
-            name: member.name,
-            slug: member.slug,
-            role: member.role,
-            image: member.image,
-            imageKey: member.imageKey,
-            phone: member.phone,
-            email: member.email,
-            description: member.description,
-            details: member.details,
-            experience: member.experience,
-            skills: member.skills,
-            sortOrder: member.sortOrder,
-            published: member.published,
-          }}
-        />
-      </div>
+        </Button>
+      </PageHeader>
+      <Card>
+        <CardContent>
+          <TeamForm
+            defaultValues={{
+              id: member.id,
+              name: member.name,
+              slug: member.slug,
+              role: member.role,
+              image: member.image,
+              imageKey: member.imageKey,
+              phone: member.phone,
+              email: member.email,
+              description: member.description,
+              details: member.details,
+              experience: member.experience,
+              skills: member.skills,
+              sortOrder: member.sortOrder,
+              published: member.published,
+            }}
+          />
+        </CardContent>
+      </Card>
     </>
   );
 }

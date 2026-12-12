@@ -6,6 +6,24 @@ const nextConfig: NextConfig = {
         formats: ["image/avif", "image/webp"],
         minimumCacheTTL: 60 * 60 * 24 * 30,
     },
+    experimental: {
+        globalNotFound: true,
+    },
+    turbopack: {
+        rules: {
+            // Tailwind is scoped to the admin stylesheet only. The condition
+            // keeps every other CSS file on Next's built-in pipeline.
+            "*.css": {
+                condition: {
+                    all: [
+                        { not: "foreign" },
+                        { path: /^src[\\/]styles[\\/]admin\.css$/ },
+                    ],
+                },
+                loaders: ["@tailwindcss/turbopack"],
+            },
+        },
+    },
     async redirects() {
         return [
             // Common legacy and template URLs still linked from old pages,

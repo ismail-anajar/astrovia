@@ -8,6 +8,11 @@ import {
   type AdminFormState,
 } from "@/app/(admin)/admin/actions/content";
 import ImageUploadField from "@/components/admin/ImageUploadField";
+import { FormError, FormField } from "@/components/admin/FormBits";
+import { Button } from "@/components/admin/ui/button";
+import { Checkbox } from "@/components/admin/ui/checkbox";
+import { Input } from "@/components/admin/ui/input";
+import { Label } from "@/components/admin/ui/label";
 
 const initialState: AdminFormState = { status: "idle", message: "" };
 
@@ -43,62 +48,77 @@ export default function PortfolioForm({ defaultValues }: PortfolioFormProps) {
   );
 
   return (
-    <form action={formAction} className="admin-form">
-      {defaultValues?.id && (
+    <form action={formAction} className="grid max-w-3xl gap-6">
+      {defaultValues?.id ? (
         <input type="hidden" name="id" value={defaultValues.id} />
-      )}
+      ) : null}
 
-      {state.status === "error" && (
-        <p className="admin-alert admin-alert-error" role="alert">
-          {state.message}
-        </p>
-      )}
+      {state.status === "error" ? (
+        <FormError message={state.message} />
+      ) : null}
 
-      <div className="admin-grid-2">
-        <label className="admin-field">
-          <span>Title</span>
-          <input
+      <div className="grid gap-6 sm:grid-cols-2">
+        <FormField
+          label="Title"
+          htmlFor="title"
+          error={state.fieldErrors?.title?.[0]}
+        >
+          <Input
+            id="title"
             name="title"
             defaultValue={defaultValues?.title}
             maxLength={140}
             required
+            aria-invalid={Boolean(state.fieldErrors?.title) || undefined}
           />
-          {state.fieldErrors?.title && (
-            <small className="form-error">{state.fieldErrors.title[0]}</small>
-          )}
-        </label>
+        </FormField>
 
-        <label className="admin-field">
-          <span>Slug</span>
-          <input
+        <FormField
+          label="Slug"
+          htmlFor="slug"
+          error={state.fieldErrors?.slug?.[0]}
+          hint="Generated from the title when empty."
+        >
+          <Input
+            id="slug"
             name="slug"
             defaultValue={defaultValues?.slug}
             maxLength={140}
-            placeholder="Generated from the title when empty"
+            aria-invalid={Boolean(state.fieldErrors?.slug) || undefined}
           />
-        </label>
+        </FormField>
       </div>
 
-      <div className="admin-grid-2">
-        <label className="admin-field">
-          <span>Subtitle</span>
-          <input
+      <div className="grid gap-6 sm:grid-cols-2">
+        <FormField
+          label="Subtitle"
+          htmlFor="subtitle"
+          error={state.fieldErrors?.subtitle?.[0]}
+        >
+          <Input
+            id="subtitle"
             name="subtitle"
             defaultValue={defaultValues?.subtitle ?? ""}
             maxLength={200}
             placeholder="Branding 2019"
+            aria-invalid={Boolean(state.fieldErrors?.subtitle) || undefined}
           />
-        </label>
+        </FormField>
 
-        <label className="admin-field">
-          <span>Year</span>
-          <input
+        <FormField
+          label="Year"
+          htmlFor="year"
+          error={state.fieldErrors?.year?.[0]}
+        >
+          <Input
+            id="year"
             name="year"
             defaultValue={defaultValues?.year ?? ""}
             maxLength={20}
             placeholder="2025"
+            aria-invalid={Boolean(state.fieldErrors?.year) || undefined}
           />
-        </label>
+        </FormField>
       </div>
 
       <ImageUploadField
@@ -106,36 +126,48 @@ export default function PortfolioForm({ defaultValues }: PortfolioFormProps) {
         defaultImageKey={defaultValues?.imageKey}
       />
 
-      <div className="admin-grid-2">
-        <label className="admin-field">
-          <span>Tags</span>
-          <input
+      <div className="grid gap-6 sm:grid-cols-2">
+        <FormField
+          label="Tags"
+          htmlFor="tagsText"
+          error={state.fieldErrors?.tagsText?.[0]}
+          hint="Comma-separated, shown on portfolio cards."
+        >
+          <Input
+            id="tagsText"
             name="tagsText"
             defaultValue={defaultValues?.tags.join(", ")}
             maxLength={1000}
             placeholder="Branding, Web Design"
+            aria-invalid={Boolean(state.fieldErrors?.tagsText) || undefined}
           />
-          <small>Comma-separated, shown on portfolio cards.</small>
-        </label>
+        </FormField>
 
-        <label className="admin-field">
-          <span>Category label</span>
-          <input
+        <FormField
+          label="Category label"
+          htmlFor="category"
+          error={state.fieldErrors?.category?.[0]}
+        >
+          <Input
+            id="category"
             name="category"
             defaultValue={defaultValues?.category ?? ""}
             maxLength={100}
             placeholder="Photography"
+            aria-invalid={Boolean(state.fieldErrors?.category) || undefined}
           />
-        </label>
+        </FormField>
       </div>
 
-      <div className="admin-field">
-        <span>Filter categories</span>
-        <div className="admin-checks">
+      <div className="grid gap-2">
+        <Label>Filter categories</Label>
+        <div className="flex flex-wrap gap-x-5 gap-y-3 pt-1">
           {categories.map((category) => (
-            <label key={category.key} className="admin-check">
-              <input
-                type="checkbox"
+            <Label
+              key={category.key}
+              className="flex items-center gap-2 font-normal"
+            >
+              <Checkbox
                 name="filterCategory"
                 value={category.key}
                 defaultChecked={defaultValues?.filterCategory.includes(
@@ -143,53 +175,72 @@ export default function PortfolioForm({ defaultValues }: PortfolioFormProps) {
                 )}
               />
               {category.label}
-            </label>
+            </Label>
           ))}
         </div>
+        {state.fieldErrors?.filterCategory ? (
+          <p className="text-xs font-medium text-destructive" role="alert">
+            {state.fieldErrors.filterCategory[0]}
+          </p>
+        ) : null}
       </div>
 
-      <div className="admin-grid-2">
-        <label className="admin-field">
-          <span>Home order</span>
-          <input
+      <div className="grid gap-6 sm:grid-cols-2">
+        <FormField
+          label="Home order"
+          htmlFor="homeOrder"
+          error={state.fieldErrors?.homeOrder?.[0]}
+          hint="Leave empty to hide it from the home page."
+        >
+          <Input
+            id="homeOrder"
             type="number"
             name="homeOrder"
             defaultValue={defaultValues?.homeOrder ?? ""}
             min={1}
             max={1000}
-            placeholder="Empty hides it from the home page"
+            aria-invalid={Boolean(state.fieldErrors?.homeOrder) || undefined}
           />
-        </label>
+        </FormField>
 
-        <label className="admin-field">
-          <span>Grid order</span>
-          <input
+        <FormField
+          label="Grid order"
+          htmlFor="gridOrder"
+          error={state.fieldErrors?.gridOrder?.[0]}
+          hint="Leave empty to hide it from /portfolio."
+        >
+          <Input
+            id="gridOrder"
             type="number"
             name="gridOrder"
             defaultValue={defaultValues?.gridOrder ?? ""}
             min={1}
             max={1000}
-            placeholder="Empty hides it from /portfolio"
+            aria-invalid={Boolean(state.fieldErrors?.gridOrder) || undefined}
           />
-        </label>
+        </FormField>
       </div>
 
-      <label className="admin-check">
-        <input
-          type="checkbox"
+      <Label className="flex w-fit items-center gap-2 font-normal">
+        <Checkbox
+          id="published"
           name="published"
           defaultChecked={defaultValues?.published ?? true}
         />
         Published
-      </label>
+      </Label>
 
-      <div className="admin-form-actions">
-        <button type="submit" className="admin-btn" disabled={isPending}>
+      <div className="flex flex-wrap items-center gap-2 border-t pt-6">
+        <Button type="submit" disabled={isPending}>
           {isPending ? "Saving..." : "Save project"}
-        </button>
-        <Link href="/admin/portfolio" className="admin-btn-secondary">
+        </Button>
+        <Button
+          type="button"
+          variant="outline"
+          render={<Link href="/admin/portfolio" />}
+        >
           Cancel
-        </Link>
+        </Button>
       </div>
     </form>
   );

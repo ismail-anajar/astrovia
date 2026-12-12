@@ -23,6 +23,7 @@ Astrovia is a responsive, animation-rich marketing site for a creative agency. I
 - [Available Scripts](#available-scripts)
 - [Project Structure](#project-structure)
 - [Routes](#routes)
+- [Admin area](#admin-area)
 - [Customization](#customization)
 - [Deployment](#deployment)
 - [Built by](#built-by)
@@ -35,6 +36,7 @@ Astrovia is a responsive, animation-rich marketing site for a creative agency. I
 - Service, team, and portfolio detail pages
 - Off-canvas navigation and search panel
 - Client-side validated contact form that sends inquiries through Resend
+- Hidden admin area for services, team, portfolio, FAQs, and inquiries with two-step authentication
 - Per-page metadata, canonical URLs, Open Graph/Twitter cards, JSON-LD structured data, `sitemap.xml`, `robots.txt`, and a generated social image
 - `llms.txt` and `llms-full.txt` knowledge files for AI search and assistant crawlers
 
@@ -70,6 +72,10 @@ The contact form sends email through [Resend](https://resend.com). Create a `.en
 
 | Variable | Purpose |
 | --- | --- |
+| `DATABASE_URL` | Neon PostgreSQL pooled connection used by Prisma at runtime. |
+| `UPLOADTHING_TOKEN` | Server-side UploadThing token used by the admin image uploads. |
+| `SEED_ADMIN_EMAIL` | Email for the single admin account created by `npx prisma db seed`. |
+| `SEED_ADMIN_PASSWORD` | Password for the admin account (at least 12 characters). |
 | `RESEND_API_KEY` | Server-side API key from [Resend API keys](https://resend.com/api-keys). |
 | `CONTACT_TO_EMAIL` | Inbox that receives contact-form submissions (for example `astroviaagency@gmail.com`). |
 | `CONTACT_FROM_EMAIL` | Sender, for example `Astrovia Website <noreply@astrovia.agency>`. The domain must be verified in Resend. |
@@ -130,6 +136,27 @@ public/
 | `/llms-full.txt` | Expanded AI-readable company brief |
 | `/og` | Generated 1200×630 social image |
 
+## Admin area
+
+The admin is never linked from the public site. Its entry point is `/admin-access`:
+
+| Route | Purpose |
+| --- | --- |
+| `/admin-access` | First step: email and password. |
+| `/admin-access/verify` | Second step: the 6-digit code sent by email. |
+| `/admin/*` | Dashboard, services, team, portfolio, FAQs, and inquiries. |
+
+Sign-in uses two factors. The password is verified first; then Resend emails a one-time 6-digit code that expires after 10 minutes, can be used once, allows five attempts, and is rate-limited per account. Without a valid session, every `/admin/*` URL returns a real 404 instead of redirecting, so the panel stays invisible to visitors. Sessions are `httpOnly` cookies backed by the `AdminSession` table.
+
+Before using the admin:
+
+```bash
+npx prisma migrate deploy
+npx prisma db seed
+```
+
+`SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD`, `RESEND_API_KEY`, and `CONTACT_FROM_EMAIL` must be set. The Resend sender domain must be verified; while testing, `onboarding@resend.dev` can only send to the email address on the Resend account.
+
 ## Customization
 
 - **Content** — update the files in `src/data/` and the page sections in `src/components/`.
@@ -164,7 +191,7 @@ Technical SEO gets a site indexed; it cannot guarantee the #1 result. To compete
 
 ## Deployment
 
-The project is ready for [Vercel](https://vercel.com/new). Import the repository, keep the default Next.js settings, and deploy. Add `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, and `CONTACT_FROM_EMAIL` to the project's environment variables. Also set `NEXT_PUBLIC_SITE_URL` to the production domain.
+The project is ready for [Vercel](https://vercel.com/new). Import the repository, keep the default Next.js settings, and deploy. Add `DATABASE_URL`, `UPLOADTHING_TOKEN`, `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`, `SEED_ADMIN_EMAIL`, and `SEED_ADMIN_PASSWORD` to the project's environment variables. Also set `NEXT_PUBLIC_SITE_URL` to the production domain, then run `npx prisma migrate deploy` and `npx prisma db seed` once against the production database.
 
 For a Node.js host:
 

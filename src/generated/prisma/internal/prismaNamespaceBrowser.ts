@@ -53,6 +53,7 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   AdminUser: 'AdminUser',
   AdminSession: 'AdminSession',
+  AdminLoginCode: 'AdminLoginCode',
   Service: 'Service',
   TeamMember: 'TeamMember',
   PortfolioProject: 'PortfolioProject',
@@ -97,6 +98,19 @@ export const AdminSessionScalarFieldEnum = {
 } as const
 
 export type AdminSessionScalarFieldEnum = (typeof AdminSessionScalarFieldEnum)[keyof typeof AdminSessionScalarFieldEnum]
+
+
+export const AdminLoginCodeScalarFieldEnum = {
+  id: 'id',
+  tokenHash: 'tokenHash',
+  codeHash: 'codeHash',
+  userId: 'userId',
+  attempts: 'attempts',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt'
+} as const
+
+export type AdminLoginCodeScalarFieldEnum = (typeof AdminLoginCodeScalarFieldEnum)[keyof typeof AdminLoginCodeScalarFieldEnum]
 
 
 export const ServiceScalarFieldEnum = {

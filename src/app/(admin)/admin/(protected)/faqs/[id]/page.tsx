@@ -1,7 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { ArrowLeftIcon } from "lucide-react";
+
 import FaqForm from "@/components/admin/FaqForm";
+import PageHeader from "@/components/admin/PageHeader";
+import { Button } from "@/components/admin/ui/button";
+import { Card, CardContent } from "@/components/admin/ui/card";
 import { getAdminFaq } from "@/lib/admin-data";
 
 export const metadata = { title: "Edit FAQ" };
@@ -18,27 +23,29 @@ export default async function EditFaqPage({
 
   return (
     <>
-      <div className="admin-page-head">
-        <div>
-          <h1>Edit FAQ</h1>
-          <p>Changes appear on /faq immediately.</p>
-        </div>
-        <Link href="/admin/faqs" className="admin-btn-secondary">
+      <PageHeader
+        title="Edit FAQ"
+        description="Changes appear on /faq immediately."
+      >
+        <Button variant="outline" render={<Link href="/admin/faqs" />}>
+          <ArrowLeftIcon />
           Back to FAQs
-        </Link>
-      </div>
-      <div className="admin-card">
-        <FaqForm
-          defaultValues={{
-            id: faq.id,
-            question: faq.question,
-            answer: faq.answer,
-            slug: faq.slug,
-            sortOrder: faq.sortOrder,
-            published: faq.published,
-          }}
-        />
-      </div>
+        </Button>
+      </PageHeader>
+      <Card>
+        <CardContent>
+          <FaqForm
+            defaultValues={{
+              id: faq.id,
+              question: faq.question,
+              answer: faq.answer,
+              slug: faq.slug,
+              sortOrder: faq.sortOrder,
+              published: faq.published,
+            }}
+          />
+        </CardContent>
+      </Card>
     </>
   );
 }

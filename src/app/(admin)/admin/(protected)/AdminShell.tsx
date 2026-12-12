@@ -1,36 +1,26 @@
-import { logoutAction } from "../actions/auth";
-import type { AdminSessionUser } from "@/lib/auth";
+import { SidebarInset, SidebarProvider } from "@/components/admin/ui/sidebar";
 
-import AdminNav from "./AdminNav";
+import AdminHeader from "@/components/admin/AdminHeader";
+import AdminSidebar from "@/components/admin/AdminSidebar";
 
 export default function AdminShell({
   user,
+  newInquiryCount,
   children,
 }: {
-  user: AdminSessionUser;
+  user: { name: string; email: string };
+  newInquiryCount: number;
   children: React.ReactNode;
 }) {
   return (
-    <div className="admin-shell">
-      <aside className="admin-sidebar">
-        <div className="admin-brand">
-          <span>A</span>
-          <div>
-            <strong>Astrovia Admin</strong>
-            <small>Content management</small>
-          </div>
+    <SidebarProvider>
+      <AdminSidebar user={user} newInquiryCount={newInquiryCount} />
+      <SidebarInset className="bg-muted/30">
+        <AdminHeader />
+        <div className="flex flex-1 flex-col gap-6 p-4 md:p-6 lg:p-8">
+          {children}
         </div>
-        <AdminNav />
-        <div className="admin-sidebar-footer">
-          <span>{user.email}</span>
-          <form action={logoutAction}>
-            <button type="submit" className="admin-logout">
-              Sign out
-            </button>
-          </form>
-        </div>
-      </aside>
-      <div className="admin-main">{children}</div>
-    </div>
+      </SidebarInset>
+    </SidebarProvider>
   );
 }

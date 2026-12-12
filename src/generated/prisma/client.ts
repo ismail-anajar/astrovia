@@ -52,6 +52,11 @@ export type AdminUser = Prisma.AdminUserModel
  */
 export type AdminSession = Prisma.AdminSessionModel
 /**
+ * Model AdminLoginCode
+ * 
+ */
+export type AdminLoginCode = Prisma.AdminLoginCodeModel
+/**
  * Model Service
  * 
  */

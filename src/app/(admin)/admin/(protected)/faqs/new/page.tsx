@@ -1,24 +1,31 @@
 import Link from "next/link";
 
+import { ArrowLeftIcon } from "lucide-react";
+
 import FaqForm from "@/components/admin/FaqForm";
+import PageHeader from "@/components/admin/PageHeader";
+import { Button } from "@/components/admin/ui/button";
+import { Card, CardContent } from "@/components/admin/ui/card";
 
 export const metadata = { title: "New FAQ" };
 
 export default function NewFaqPage() {
   return (
     <>
-      <div className="admin-page-head">
-        <div>
-          <h1>New FAQ</h1>
-          <p>Write the question and answer exactly as they should appear.</p>
-        </div>
-        <Link href="/admin/faqs" className="admin-btn-secondary">
+      <PageHeader
+        title="New FAQ"
+        description="Write the question and answer exactly as they should appear."
+      >
+        <Button variant="outline" render={<Link href="/admin/faqs" />}>
+          <ArrowLeftIcon />
           Back to FAQs
-        </Link>
-      </div>
-      <div className="admin-card">
-        <FaqForm />
-      </div>
+        </Button>
+      </PageHeader>
+      <Card>
+        <CardContent>
+          <FaqForm />
+        </CardContent>
+      </Card>
     </>
   );
 }

@@ -1,7 +1,24 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { BriefcaseBusinessIcon, PlusIcon } from "lucide-react";
+
+import EmptyState from "@/components/admin/EmptyState";
+import PageHeader from "@/components/admin/PageHeader";
+import RowActions from "@/components/admin/RowActions";
+import { PublishBadge } from "@/components/admin/StatusBadge";
 import { deleteService } from "@/app/(admin)/admin/actions/content";
+import { Button } from "@/components/admin/ui/button";
+import { Card, CardContent } from "@/components/admin/ui/card";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/admin/ui/table";
+import { SuccessNotice } from "@/components/admin/FormBits";
 import { getAdminServices } from "@/lib/admin-data";
 
 export const metadata = { title: "Services" };
@@ -18,92 +35,103 @@ export default async function AdminServicesPage({
 
   return (
     <>
-      <div className="admin-page-head">
-        <div>
-          <h1>Services</h1>
-          <p>These entries power the home page and /services.</p>
-        </div>
-        <Link href="/admin/services/new" className="admin-btn">
+      <PageHeader
+        title="Services"
+        description="These entries power the home page and /services."
+      >
+        <Button render={<Link href="/admin/services/new" />}>
+          <PlusIcon />
           Add service
-        </Link>
-      </div>
+        </Button>
+      </PageHeader>
 
-      {params.saved && (
-        <p className="admin-alert admin-alert-success">Service saved.</p>
-      )}
-      {params.deleted && (
-        <p className="admin-alert admin-alert-success">Service deleted.</p>
-      )}
+      {params.saved ? <SuccessNotice>Service saved.</SuccessNotice> : null}
+      {params.deleted ? (
+        <SuccessNotice>Service deleted.</SuccessNotice>
+      ) : null}
 
-      <div className="admin-card">
-        {services.length === 0 ? (
-          <p className="admin-empty">No services yet.</p>
-        ) : (
-          <div className="admin-table-wrap">
-            <table className="admin-table">
-              <thead>
-                <tr>
-                  <th>Image</th>
-                  <th>Title</th>
-                  <th>Sort</th>
-                  <th>Status</th>
-                  <th />
-                </tr>
-              </thead>
-              <tbody>
+      <Card>
+        <CardContent>
+          {services.length === 0 ? (
+            <EmptyState
+              icon={BriefcaseBusinessIcon}
+              title="No services yet"
+              description="Add your first service to feature it on the public site."
+              action={
+                <Button
+                  variant="outline"
+                  render={<Link href="/admin/services/new" />}
+                >
+                  <PlusIcon />
+                  Add service
+                </Button>
+              }
+            />
+          ) : (
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Service</TableHead>
+                  <TableHead>Sort</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead className="text-right">Actions</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
                 {services.map((service) => (
-                  <tr key={service.id}>
-                    <td>
-                      {service.image ? (
-                        <Image
-                          className="admin-table-thumb"
-                          src={service.image}
-                          alt=""
-                          width={56}
-                          height={44}
-                          unoptimized
-                        />
-                      ) : (
-                        <span className="admin-badge is-off">None</span>
-                      )}
-                    </td>
-                    <td>
-                      <Link href={`/admin/services/${service.id}`}>
-                        {service.title}
-                      </Link>
-                      <div className="admin-preview-meta">{service.slug}</div>
-                    </td>
-                    <td>{service.sortOrder}</td>
-                    <td>
-                      <span
-                        className={`admin-badge ${service.published ? "is-on" : "is-off"}`}
-                      >
-                        {service.published ? "Published" : "Draft"}
-                      </span>
-                    </td>
-                    <td>
-                      <div className="admin-row-actions">
-                        <Link
-                          href={`/admin/services/${service.id}`}
-                          className="admin-btn-link"
-                        >
-                          Edit
-                        </Link>
-                        <form action={deleteService}>
-                          <input type="hidden" name="id" value={service.id} />
-                          <button type="submit" className="admin-btn-link">
-                            Delete
-                          </button>
-                        </form>
+                  <TableRow key={service.id}>
+                    <TableCell>
+                      <div className="flex items-center gap-3">
+                        {service.image ? (
+                          <Image
+                            className="h-11 w-14 rounded-lg object-cover ring-1 ring-foreground/5"
+                            src={service.image}
+                            alt=""
+                            width={56}
+                            height={44}
+                            unoptimized
+                          />
+                        ) : (
+                          <div className="flex h-11 w-14 items-center justify-center rounded-lg bg-muted text-muted-foreground">
+                            <BriefcaseBusinessIcon className="size-4" />
+                          </div>
+                        )}
+                        <div className="grid gap-0.5">
+                          <Link
+                            href={`/admin/services/${service.id}`}
+                            className="font-medium hover:underline"
+                          >
+                            {service.title}
+                          </Link>
+                          <span className="text-xs text-muted-foreground">
+                            {service.slug}
+                          </span>
+                        </div>
                       </div>
-                    </td>
-                  </tr>
+                    </TableCell>
+                    <TableCell className="text-muted-foreground">
+                      {service.sortOrder}
+                    </TableCell>
+                    <TableCell>
+                      <PublishBadge published={service.published} />
+                    </TableCell>
+                    <TableCell>
+                      <div className="flex justify-end">
+                        <RowActions
+                          editHref={`/admin/services/${service.id}`}
+                          id={service.id}
+                          itemLabel={`service “${service.title}”`}
+                          action={deleteService}
+                        />
+                      </div>
+                    </TableCell>
+                  </TableRow>
                 ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </div>
+              </TableBody>
+            </Table>
+          )}
+        </CardContent>
+      </Card>
     </>
   );
 }

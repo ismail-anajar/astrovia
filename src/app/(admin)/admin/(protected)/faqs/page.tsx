@@ -1,6 +1,23 @@
 import Link from "next/link";
 
+import { CircleHelpIcon, PlusIcon } from "lucide-react";
+
 import { deleteFaq } from "@/app/(admin)/admin/actions/content";
+import EmptyState from "@/components/admin/EmptyState";
+import { SuccessNotice } from "@/components/admin/FormBits";
+import PageHeader from "@/components/admin/PageHeader";
+import RowActions from "@/components/admin/RowActions";
+import { PublishBadge } from "@/components/admin/StatusBadge";
+import { Button } from "@/components/admin/ui/button";
+import { Card, CardContent } from "@/components/admin/ui/card";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/admin/ui/table";
 import { getAdminFaqs } from "@/lib/admin-data";
 
 export const metadata = { title: "FAQs" };
@@ -14,75 +31,85 @@ export default async function AdminFaqsPage({
 
   return (
     <>
-      <div className="admin-page-head">
-        <div>
-          <h1>FAQs</h1>
-          <p>Shown in order on /faq.</p>
-        </div>
-        <Link href="/admin/faqs/new" className="admin-btn">
+      <PageHeader
+        title="FAQs"
+        description="Shown in order on /faq."
+      >
+        <Button render={<Link href="/admin/faqs/new" />}>
+          <PlusIcon />
           Add FAQ
-        </Link>
-      </div>
+        </Button>
+      </PageHeader>
 
-      {params.saved && (
-        <p className="admin-alert admin-alert-success">FAQ saved.</p>
-      )}
-      {params.deleted && (
-        <p className="admin-alert admin-alert-success">FAQ deleted.</p>
-      )}
+      {params.saved ? <SuccessNotice>FAQ saved.</SuccessNotice> : null}
+      {params.deleted ? <SuccessNotice>FAQ deleted.</SuccessNotice> : null}
 
-      <div className="admin-card">
-        {faqs.length === 0 ? (
-          <p className="admin-empty">No FAQs yet.</p>
-        ) : (
-          <div className="admin-table-wrap">
-            <table className="admin-table">
-              <thead>
-                <tr>
-                  <th>Question</th>
-                  <th>Sort</th>
-                  <th>Status</th>
-                  <th />
-                </tr>
-              </thead>
-              <tbody>
+      <Card>
+        <CardContent>
+          {faqs.length === 0 ? (
+            <EmptyState
+              icon={CircleHelpIcon}
+              title="No FAQs yet"
+              description="Add answers to the questions your clients ask most."
+              action={
+                <Button
+                  variant="outline"
+                  render={<Link href="/admin/faqs/new" />}
+                >
+                  <PlusIcon />
+                  Add FAQ
+                </Button>
+              }
+            />
+          ) : (
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Question</TableHead>
+                  <TableHead>Sort</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead className="text-right">Actions</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
                 {faqs.map((faq) => (
-                  <tr key={faq.id}>
-                    <td>
-                      <Link href={`/admin/faqs/${faq.id}`}>{faq.question}</Link>
-                      <div className="admin-preview-meta">{faq.slug}</div>
-                    </td>
-                    <td>{faq.sortOrder}</td>
-                    <td>
-                      <span
-                        className={`admin-badge ${faq.published ? "is-on" : "is-off"}`}
-                      >
-                        {faq.published ? "Published" : "Draft"}
-                      </span>
-                    </td>
-                    <td>
-                      <div className="admin-row-actions">
+                  <TableRow key={faq.id}>
+                    <TableCell>
+                      <div className="grid gap-0.5">
                         <Link
                           href={`/admin/faqs/${faq.id}`}
-                          className="admin-btn-link"
+                          className="font-medium hover:underline"
                         >
-                          Edit
+                          {faq.question}
                         </Link>
-                        <form action={deleteFaq}>
-                          <input type="hidden" name="id" value={faq.id} />
-                          <button type="submit" className="admin-btn-link">
-                            Delete
-                          </button>
-                        </form>
+                        <span className="text-xs text-muted-foreground">
+                          {faq.slug}
+                        </span>
                       </div>
-                    </td>
-                  </tr>
+                    </TableCell>
+                    <TableCell className="text-muted-foreground">
+                      {faq.sortOrder}
+                    </TableCell>
+                    <TableCell>
+                      <PublishBadge published={faq.published} />
+                    </TableCell>
+                    <TableCell>
+                      <div className="flex justify-end">
+                        <RowActions
+                          editHref={`/admin/faqs/${faq.id}`}
+                          id={faq.id}
+                          itemLabel={`FAQ “${faq.question}”`}
+                          action={deleteFaq}
+                        />
+                      </div>
+                    </TableCell>
+                  </TableRow>
                 ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </div>
+              </TableBody>
+            </Table>
+          )}
+        </CardContent>
+      </Card>
     </>
   );
 }

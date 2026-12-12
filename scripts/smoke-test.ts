@@ -1,7 +1,9 @@
+import { createHash, randomBytes } from "node:crypto";
 import { existsSync } from "node:fs";
 
 import { PrismaNeon } from "@prisma/adapter-neon";
 import { neonConfig } from "@neondatabase/serverless";
+import bcrypt from "bcryptjs";
 import { config } from "dotenv";
 import sharp from "sharp";
 import ws from "ws";
@@ -89,6 +91,7 @@ async function main() {
   const inquiryEmail = `smoke-test-${Date.now()}@astrovia.agency`;
   let adminCookie = "";
   let adminSessionHash = "";
+  let adminUserId = "";
   let createdFaqId: number | null = null;
   let createdInquiryId: number | null = null;
 
@@ -158,136 +161,214 @@ async function main() {
     // Admin protection
     const adminUnauth = await get("/admin");
     check(
-      "Unauthenticated /admin redirects to login",
-      adminUnauth.status >= 300 && adminUnauth.status < 400 &&
-        (adminUnauth.headers.get("location") ?? "").includes("/admin/login"),
+      "Unauthenticated /admin is hidden (404)",
+      adminUnauth.status === 404,
       `status ${adminUnauth.status}`,
     );
 
-    // Admin login via progressive-enhancement server action
+    const legacyLogin = await get("/admin/login");
+    check(
+      "Legacy /admin/login is hidden (404)",
+      legacyLogin.status === 404,
+      `status ${legacyLogin.status}`,
+    );
+
+    // Admin sign-in: password first, then a one-time email code.
     const email = process.env.SEED_ADMIN_EMAIL;
     const password = process.env.SEED_ADMIN_PASSWORD;
 
     if (!email || !password) {
       check("Admin credentials available in env", false);
     } else {
-      const loginPage = await get("/admin/login");
-      const loginHtml = await loginPage.text();
-      const loginForm = formContaining(loginHtml, 'name="password"');
+      const admin = await prisma.adminUser.findUnique({
+        where: { email: email.trim().toLowerCase() },
+        select: { id: true },
+      });
 
-      if (!loginForm) {
-        check("Admin login form rendered", false);
+      if (!admin) {
+        check("Admin user exists in DB", false);
       } else {
-        const body = new FormData();
-        for (const [name, value] of hiddenInputs(loginForm)) {
-          body.append(name, value);
-        }
-        appendFields(body, { email, password });
+        adminUserId = admin.id;
 
-        const loginResponse = await postForm("/admin/login", body);
-        const setCookie = loginResponse.headers.get("set-cookie") ?? "";
-        const cookieMatch = /astrovia_admin_session=([^;]+)/.exec(setCookie);
-        adminCookie = cookieMatch ? `astrovia_admin_session=${cookieMatch[1]}` : "";
-        adminSessionHash = cookieMatch
-          ? (await import("node:crypto")).createHash("sha256").update(cookieMatch[1]).digest("hex")
-          : "";
+        // Clear stale codes so the password step is not rate-limited.
+        await prisma.adminLoginCode.deleteMany({ where: { userId: admin.id } });
 
-        check(
-          "Admin login sets a session cookie and redirects",
-          loginResponse.status >= 300 && loginResponse.status < 400 && Boolean(adminCookie),
-          `status ${loginResponse.status}, cookie ${adminCookie ? "set" : "missing"}`,
-        );
+        const accessPage = await get("/admin-access");
+        const accessHtml = await accessPage.text();
+        const loginForm = formContaining(accessHtml, 'name="password"');
 
-        const dashboard = await get("/admin", adminCookie);
-        const dashboardHtml = await dashboard.text();
-        check(
-          "Authenticated /admin dashboard renders",
-          dashboard.status === 200 && dashboardHtml.includes("Dashboard"),
-          `status ${dashboard.status}`,
-        );
-
-        for (const path of ["/admin/services", "/admin/team", "/admin/portfolio", "/admin/faqs", "/admin/inquiries"]) {
-          const response = await get(path, adminCookie);
-          check(`GET ${path}`, response.status === 200, `status ${response.status}`);
-        }
-
-        // FAQ create -> public render -> delete
-        const newFaqPage = await get("/admin/faqs/new", adminCookie);
-        const newFaqHtml = await newFaqPage.text();
-        const faqForm = formContaining(newFaqHtml, 'name="question"');
-
-        if (!faqForm) {
-          check("New FAQ form rendered", false);
+        if (!loginForm) {
+          check("Admin access form rendered", false);
         } else {
           const body = new FormData();
-          for (const [name, value] of hiddenInputs(faqForm)) {
+          for (const [name, value] of hiddenInputs(loginForm)) {
             body.append(name, value);
           }
-          appendFields(body, {
-            question: faqQuestion,
-            answer: "This row is created by the smoke test and deleted immediately afterwards.",
-            slug: "",
-            sortOrder: "999",
-            published: "on",
+          appendFields(body, { email, password });
+
+          const loginResponse = await postForm("/admin-access", body);
+          const loginSetCookie = loginResponse.headers.get("set-cookie") ?? "";
+
+          check(
+            "Password step redirects to code verification",
+            loginResponse.status >= 300 && loginResponse.status < 400 &&
+              (loginResponse.headers.get("location") ?? "").includes("/admin-access/verify"),
+            `status ${loginResponse.status}, location ${loginResponse.headers.get("location")}`,
+          );
+          check(
+            "Password step sets challenge cookie",
+            /astrovia_admin_login=[^;]+/.test(loginSetCookie),
+          );
+
+          // The emailed code cannot be read programmatically, so replace the
+          // real challenge with a known one for the verification step.
+          await prisma.adminLoginCode.deleteMany({ where: { userId: admin.id } });
+
+          const challengeToken = randomBytes(32).toString("base64url");
+          const challengeCode = "123456";
+          await prisma.adminLoginCode.create({
+            data: {
+              tokenHash: createHash("sha256").update(challengeToken).digest("hex"),
+              codeHash: await bcrypt.hash(challengeCode, 10),
+              userId: admin.id,
+              expiresAt: new Date(Date.now() + 10 * 60 * 1000),
+            },
           });
 
-          const createResponse = await postForm("/admin/faqs/new", body, adminCookie);
+          const challengeCookie = `astrovia_admin_login=${challengeToken}`;
+          const verifyPage = await get("/admin-access/verify", challengeCookie);
+          const verifyHtml = await verifyPage.text();
+          const verifyForm = formContaining(verifyHtml, 'name="code"');
+
           check(
-            "Create FAQ server action redirects to list",
-            createResponse.status >= 300 && createResponse.status < 400 &&
-              (createResponse.headers.get("location") ?? "").includes("/admin/faqs"),
-            `status ${createResponse.status}, location ${createResponse.headers.get("location")}`,
+            "Code verification page renders",
+            verifyPage.status === 200 && Boolean(verifyForm),
+            `status ${verifyPage.status}`,
           );
 
-          const created = await prisma.faq.findFirst({
-            where: { question: faqQuestion },
-            select: { id: true, published: true },
-          });
-          createdFaqId = created?.id ?? null;
-          check("FAQ row created with DB-generated id", Boolean(created?.id), `id ${created?.id}`);
-
-          const listResponse = await get("/admin/faqs", adminCookie);
-          check(
-            "Created FAQ appears in admin list",
-            (await listResponse.text()).includes(faqQuestion),
-          );
-
-          const publicFaq = await get("/faq");
-          check(
-            "Created FAQ appears on public /faq (tag revalidation)",
-            (await publicFaq.text()).includes(faqQuestion),
-          );
-
-          if (createdFaqId) {
-            const listHtml = await (await get("/admin/faqs", adminCookie)).text();
-            const deleteForm = formContaining(listHtml, `name="id" value="${createdFaqId}"`);
-
-            if (!deleteForm) {
-              check("Delete form rendered for created FAQ", false);
-            } else {
-              const deleteBody = new FormData();
-              for (const [name, value] of hiddenInputs(deleteForm)) {
-                deleteBody.append(name, value);
-              }
-              appendFields(deleteBody, { id: String(createdFaqId) });
-
-              const deleteResponse = await postForm("/admin/faqs", deleteBody, adminCookie);
-              check(
-                "Delete FAQ server action redirects to list",
-                deleteResponse.status >= 300 && deleteResponse.status < 400,
-                `status ${deleteResponse.status}, location ${deleteResponse.headers.get("location")}`,
-              );
-
-              const remaining = await prisma.faq.count({ where: { id: createdFaqId } });
-              createdFaqId = null;
-              check("FAQ row deleted", remaining === 0);
-
-              const publicAfter = await get("/faq");
-              check(
-                "Deleted FAQ disappears from public /faq",
-                !(await publicAfter.text()).includes(faqQuestion),
-              );
+          if (verifyForm) {
+            const verifyBody = new FormData();
+            for (const [name, value] of hiddenInputs(verifyForm)) {
+              verifyBody.append(name, value);
             }
+            appendFields(verifyBody, { code: challengeCode });
+
+            const verifyResponse = await postForm(
+              "/admin-access/verify",
+              verifyBody,
+              challengeCookie,
+            );
+            const verifySetCookie = verifyResponse.headers.get("set-cookie") ?? "";
+            const sessionMatch = /astrovia_admin_session=([^;]+)/.exec(verifySetCookie);
+            adminCookie = sessionMatch ? `astrovia_admin_session=${sessionMatch[1]}` : "";
+            adminSessionHash = sessionMatch
+              ? createHash("sha256").update(sessionMatch[1]).digest("hex")
+              : "";
+
+            check(
+              "Code step redirects to /admin with a session cookie",
+              verifyResponse.status >= 300 && verifyResponse.status < 400 &&
+                (verifyResponse.headers.get("location") ?? "").endsWith("/admin") &&
+                Boolean(adminCookie),
+              `status ${verifyResponse.status}, location ${verifyResponse.headers.get("location")}`,
+            );
+          }
+
+          await prisma.adminLoginCode.deleteMany({ where: { userId: admin.id } });
+        }
+      }
+    }
+
+    if (adminCookie) {
+      const dashboard = await get("/admin", adminCookie);
+      const dashboardHtml = await dashboard.text();
+      check(
+        "Authenticated /admin dashboard renders",
+        dashboard.status === 200 && dashboardHtml.includes("Dashboard"),
+        `status ${dashboard.status}`,
+      );
+
+      for (const path of ["/admin/services", "/admin/team", "/admin/portfolio", "/admin/faqs", "/admin/inquiries"]) {
+        const response = await get(path, adminCookie);
+        check(`GET ${path}`, response.status === 200, `status ${response.status}`);
+      }
+
+      // FAQ create -> public render -> delete
+      const newFaqPage = await get("/admin/faqs/new", adminCookie);
+      const newFaqHtml = await newFaqPage.text();
+      const faqForm = formContaining(newFaqHtml, 'name="question"');
+
+      if (!faqForm) {
+        check("New FAQ form rendered", false);
+      } else {
+        const body = new FormData();
+        for (const [name, value] of hiddenInputs(faqForm)) {
+          body.append(name, value);
+        }
+        appendFields(body, {
+          question: faqQuestion,
+          answer: "This row is created by the smoke test and deleted immediately afterwards.",
+          slug: "",
+          sortOrder: "999",
+          published: "on",
+        });
+
+        const createResponse = await postForm("/admin/faqs/new", body, adminCookie);
+        check(
+          "Create FAQ server action redirects to list",
+          createResponse.status >= 300 && createResponse.status < 400 &&
+            (createResponse.headers.get("location") ?? "").includes("/admin/faqs"),
+          `status ${createResponse.status}, location ${createResponse.headers.get("location")}`,
+        );
+
+        const created = await prisma.faq.findFirst({
+          where: { question: faqQuestion },
+          select: { id: true, published: true },
+        });
+        createdFaqId = created?.id ?? null;
+        check("FAQ row created with DB-generated id", Boolean(created?.id), `id ${created?.id}`);
+
+        const listResponse = await get("/admin/faqs", adminCookie);
+        check(
+          "Created FAQ appears in admin list",
+          (await listResponse.text()).includes(faqQuestion),
+        );
+
+        const publicFaq = await get("/faq");
+        check(
+          "Created FAQ appears on public /faq (tag revalidation)",
+          (await publicFaq.text()).includes(faqQuestion),
+        );
+
+        if (createdFaqId) {
+          const listHtml = await (await get("/admin/faqs", adminCookie)).text();
+          const deleteForm = formContaining(listHtml, `name="id" value="${createdFaqId}"`);
+
+          if (!deleteForm) {
+            check("Delete form rendered for created FAQ", false);
+          } else {
+            const deleteBody = new FormData();
+            for (const [name, value] of hiddenInputs(deleteForm)) {
+              deleteBody.append(name, value);
+            }
+            appendFields(deleteBody, { id: String(createdFaqId) });
+
+            const deleteResponse = await postForm("/admin/faqs", deleteBody, adminCookie);
+            check(
+              "Delete FAQ server action redirects to list",
+              deleteResponse.status >= 300 && deleteResponse.status < 400,
+              `status ${deleteResponse.status}, location ${deleteResponse.headers.get("location")}`,
+            );
+
+            const remaining = await prisma.faq.count({ where: { id: createdFaqId } });
+            createdFaqId = null;
+            check("FAQ row deleted", remaining === 0);
+
+            const publicAfter = await get("/faq");
+            check(
+              "Deleted FAQ disappears from public /faq",
+              !(await publicAfter.text()).includes(faqQuestion),
+            );
           }
         }
       }
@@ -401,6 +482,9 @@ async function main() {
     await prisma.inquiry.deleteMany({ where: { email: inquiryEmail } }).catch(() => {});
     if (adminSessionHash) {
       await prisma.adminSession.deleteMany({ where: { tokenHash: adminSessionHash } }).catch(() => {});
+    }
+    if (adminUserId) {
+      await prisma.adminLoginCode.deleteMany({ where: { userId: adminUserId } }).catch(() => {});
     }
     await prisma.$disconnect();
   }

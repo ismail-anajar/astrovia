@@ -8,6 +8,12 @@ import {
   type AdminFormState,
 } from "@/app/(admin)/admin/actions/content";
 import ImageUploadField from "@/components/admin/ImageUploadField";
+import { FormError, FormField } from "@/components/admin/FormBits";
+import { Button } from "@/components/admin/ui/button";
+import { Checkbox } from "@/components/admin/ui/checkbox";
+import { Input } from "@/components/admin/ui/input";
+import { Label } from "@/components/admin/ui/label";
+import { Textarea } from "@/components/admin/ui/textarea";
 import type { TeamDetailItem, TeamSkill } from "@/types/team-dt";
 
 const initialState: AdminFormState = { status: "idle", message: "" };
@@ -46,167 +52,208 @@ export default function TeamForm({ defaultValues }: TeamFormProps) {
   );
 
   return (
-    <form action={formAction} className="admin-form">
-      {defaultValues?.id && (
+    <form action={formAction} className="grid max-w-3xl gap-6">
+      {defaultValues?.id ? (
         <input type="hidden" name="id" value={defaultValues.id} />
-      )}
+      ) : null}
 
-      {state.status === "error" && (
-        <p className="admin-alert admin-alert-error" role="alert">
-          {state.message}
-        </p>
-      )}
+      {state.status === "error" ? (
+        <FormError message={state.message} />
+      ) : null}
 
-      <div className="admin-grid-2">
-        <label className="admin-field">
-          <span>Name</span>
-          <input
+      <div className="grid gap-6 sm:grid-cols-2">
+        <FormField
+          label="Name"
+          htmlFor="name"
+          error={state.fieldErrors?.name?.[0]}
+        >
+          <Input
+            id="name"
             name="name"
             defaultValue={defaultValues?.name}
             maxLength={140}
             required
+            aria-invalid={Boolean(state.fieldErrors?.name) || undefined}
           />
-          {state.fieldErrors?.name && (
-            <small className="form-error">{state.fieldErrors.name[0]}</small>
-          )}
-        </label>
+        </FormField>
 
-        <label className="admin-field">
-          <span>Role</span>
-          <input
+        <FormField
+          label="Role"
+          htmlFor="role"
+          error={state.fieldErrors?.role?.[0]}
+        >
+          <Input
+            id="role"
             name="role"
             defaultValue={defaultValues?.role}
             maxLength={140}
             required
+            aria-invalid={Boolean(state.fieldErrors?.role) || undefined}
           />
-          {state.fieldErrors?.role && (
-            <small className="form-error">{state.fieldErrors.role[0]}</small>
-          )}
-        </label>
+        </FormField>
       </div>
 
-      <div className="admin-grid-2">
-        <label className="admin-field">
-          <span>Slug</span>
-          <input
+      <div className="grid gap-6 sm:grid-cols-2">
+        <FormField
+          label="Slug"
+          htmlFor="slug"
+          error={state.fieldErrors?.slug?.[0]}
+          hint="Generated from the name when empty."
+        >
+          <Input
+            id="slug"
             name="slug"
             defaultValue={defaultValues?.slug}
             maxLength={140}
-            placeholder="Generated from the name when empty"
+            aria-invalid={Boolean(state.fieldErrors?.slug) || undefined}
           />
-        </label>
+        </FormField>
 
-        <label className="admin-field">
-          <span>Sort order</span>
-          <input
+        <FormField
+          label="Sort order"
+          htmlFor="sortOrder"
+          error={state.fieldErrors?.sortOrder?.[0]}
+        >
+          <Input
+            id="sortOrder"
             type="number"
             name="sortOrder"
             defaultValue={defaultValues?.sortOrder ?? 0}
             min={0}
             max={100000}
+            aria-invalid={Boolean(state.fieldErrors?.sortOrder) || undefined}
           />
-        </label>
+        </FormField>
       </div>
 
-      <div className="admin-grid-2">
-        <label className="admin-field">
-          <span>Phone</span>
-          <input
+      <div className="grid gap-6 sm:grid-cols-2">
+        <FormField
+          label="Phone"
+          htmlFor="phone"
+          error={state.fieldErrors?.phone?.[0]}
+        >
+          <Input
+            id="phone"
             name="phone"
             defaultValue={defaultValues?.phone}
             maxLength={60}
             required
+            aria-invalid={Boolean(state.fieldErrors?.phone) || undefined}
           />
-          {state.fieldErrors?.phone && (
-            <small className="form-error">{state.fieldErrors.phone[0]}</small>
-          )}
-        </label>
+        </FormField>
 
-        <label className="admin-field">
-          <span>Email</span>
-          <input
+        <FormField
+          label="Email"
+          htmlFor="email"
+          error={state.fieldErrors?.email?.[0]}
+        >
+          <Input
+            id="email"
             type="email"
             name="email"
             defaultValue={defaultValues?.email}
             maxLength={200}
             required
+            aria-invalid={Boolean(state.fieldErrors?.email) || undefined}
           />
-          {state.fieldErrors?.email && (
-            <small className="form-error">{state.fieldErrors.email[0]}</small>
-          )}
-        </label>
+        </FormField>
       </div>
 
-      <label className="admin-field">
-        <span>Description</span>
-        <textarea
+      <FormField
+        label="Description"
+        htmlFor="description"
+        error={state.fieldErrors?.description?.[0]}
+      >
+        <Textarea
+          id="description"
           name="description"
           defaultValue={defaultValues?.description}
           maxLength={3000}
           required
+          className="min-h-32"
+          aria-invalid={Boolean(state.fieldErrors?.description) || undefined}
         />
-        {state.fieldErrors?.description && (
-          <small className="form-error">
-            {state.fieldErrors.description[0]}
-          </small>
-        )}
-      </label>
+      </FormField>
 
       <ImageUploadField
         defaultImage={defaultValues?.image}
         defaultImageKey={defaultValues?.imageKey}
       />
 
-      <label className="admin-field">
-        <span>Details</span>
-        <textarea
+      <FormField
+        label="Details"
+        htmlFor="detailsText"
+        error={state.fieldErrors?.detailsText?.[0]}
+        hint="One label: value pair per line."
+      >
+        <Textarea
+          id="detailsText"
           name="detailsText"
           defaultValue={
             defaultValues ? detailsText(defaultValues.details) : undefined
           }
           placeholder={"Location: Germany\nPosition: Founder & CEO"}
+          className="min-h-28"
+          aria-invalid={Boolean(state.fieldErrors?.detailsText) || undefined}
         />
-        <small>One label: value pair per line.</small>
-      </label>
+      </FormField>
 
-      <label className="admin-field">
-        <span>Experience</span>
-        <textarea
+      <FormField
+        label="Experience"
+        htmlFor="experienceText"
+        error={state.fieldErrors?.experienceText?.[0]}
+        hint="One item per line."
+      >
+        <Textarea
+          id="experienceText"
           name="experienceText"
           defaultValue={defaultValues?.experience.join("\n")}
-          placeholder={"Creative Director at Artify Studio (2020-2024)"}
+          placeholder="Creative Director at Artify Studio (2020-2024)"
+          className="min-h-28"
+          aria-invalid={
+            Boolean(state.fieldErrors?.experienceText) || undefined
+          }
         />
-        <small>One item per line.</small>
-      </label>
+      </FormField>
 
-      <label className="admin-field">
-        <span>Skills</span>
-        <textarea
+      <FormField
+        label="Skills"
+        htmlFor="skillsText"
+        error={state.fieldErrors?.skillsText?.[0]}
+        hint="One skill: percentage pair per line."
+      >
+        <Textarea
+          id="skillsText"
           name="skillsText"
           defaultValue={
             defaultValues ? skillsText(defaultValues.skills) : undefined
           }
           placeholder={"UX Design: 75\nAPI Development: 82"}
+          className="min-h-28"
+          aria-invalid={Boolean(state.fieldErrors?.skillsText) || undefined}
         />
-        <small>One skill: percentage pair per line.</small>
-      </label>
+      </FormField>
 
-      <label className="admin-check">
-        <input
-          type="checkbox"
+      <Label className="flex w-fit items-center gap-2 font-normal">
+        <Checkbox
+          id="published"
           name="published"
           defaultChecked={defaultValues?.published ?? true}
         />
         Published
-      </label>
+      </Label>
 
-      <div className="admin-form-actions">
-        <button type="submit" className="admin-btn" disabled={isPending}>
+      <div className="flex flex-wrap items-center gap-2 border-t pt-6">
+        <Button type="submit" disabled={isPending}>
           {isPending ? "Saving..." : "Save team member"}
-        </button>
-        <Link href="/admin/team" className="admin-btn-secondary">
+        </Button>
+        <Button
+          type="button"
+          variant="outline"
+          render={<Link href="/admin/team" />}
+        >
           Cancel
-        </Link>
+        </Button>
       </div>
     </form>
   );

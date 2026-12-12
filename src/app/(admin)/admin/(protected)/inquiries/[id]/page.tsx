@@ -1,10 +1,19 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { ArchiveIcon, ArrowLeftIcon, CheckIcon } from "lucide-react";
+
 import {
   deleteInquiry,
   setInquiryStatus,
 } from "@/app/(admin)/admin/actions/inquiries";
+import DeleteAction from "@/components/admin/DeleteAction";
+import PageHeader from "@/components/admin/PageHeader";
+import { InquiryStatusBadge } from "@/components/admin/StatusBadge";
+import { Badge } from "@/components/admin/ui/badge";
+import { Button } from "@/components/admin/ui/button";
+import { Card, CardContent } from "@/components/admin/ui/card";
+import { Separator } from "@/components/admin/ui/separator";
 import { getAdminInquiry } from "@/lib/admin-data";
 
 export const metadata = { title: "Inquiry" };
@@ -26,103 +35,111 @@ export default async function AdminInquiryPage({
 
   if (!inquiry) notFound();
 
+  const fields = [
+    { label: "Email", value: inquiry.email, href: `mailto:${inquiry.email}` },
+    { label: "Company", value: inquiry.company || "—" },
+    { label: "Website", value: inquiry.website || "—" },
+    { label: "Budget", value: inquiry.budget },
+    { label: "Exact budget", value: inquiry.exact || "—" },
+    { label: "Timeline", value: inquiry.timeline || "—" },
+  ];
+
   return (
     <>
-      <div className="admin-page-head">
-        <div>
-          <h1>{inquiry.name}</h1>
-          <p>
-            Received {formatDate(inquiry.createdAt)} · {inquiry.status}
-          </p>
-        </div>
-        <Link href="/admin/inquiries" className="admin-btn-secondary">
+      <PageHeader title={inquiry.name} description={formatDate(inquiry.createdAt)}>
+        <Button variant="outline" render={<Link href="/admin/inquiries" />}>
+          <ArrowLeftIcon />
           Back to inquiries
-        </Link>
-      </div>
+        </Button>
+      </PageHeader>
 
-      <div className="admin-card">
-        <div className="admin-grid-2">
-          <div className="admin-field">
-            <span>Email</span>
-            <a href={`mailto:${inquiry.email}`}>{inquiry.email}</a>
+      <Card>
+        <CardContent className="grid gap-6">
+          <div className="flex flex-wrap items-center gap-3">
+            <InquiryStatusBadge status={inquiry.status} />
+            <span className="text-sm text-muted-foreground">
+              Received {formatDate(inquiry.createdAt)}
+            </span>
           </div>
-          <div className="admin-field">
-            <span>Company</span>
-            <p>{inquiry.company || "—"}</p>
-          </div>
-          <div className="admin-field">
-            <span>Website</span>
-            <p>{inquiry.website || "—"}</p>
-          </div>
-          <div className="admin-field">
-            <span>Budget</span>
-            <p>{inquiry.budget}</p>
-          </div>
-          <div className="admin-field">
-            <span>Exact budget</span>
-            <p>{inquiry.exact || "—"}</p>
-          </div>
-          <div className="admin-field">
-            <span>Timeline</span>
-            <p>{inquiry.timeline || "—"}</p>
-          </div>
-        </div>
 
-        <div className="admin-field" style={{ marginTop: 18 }}>
-          <span>Interests</span>
-          <div className="admin-checks">
-            {inquiry.interests.length === 0 ? (
-              <p>—</p>
-            ) : (
-              inquiry.interests.map((interest) => (
-                <span key={interest} className="admin-badge is-off">
-                  {interest}
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {fields.map((field) => (
+              <div key={field.label} className="grid gap-1">
+                <span className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+                  {field.label}
                 </span>
-              ))
-            )}
+                {field.href ? (
+                  <a
+                    href={field.href}
+                    className="text-sm transition-colors hover:text-primary"
+                  >
+                    {field.value}
+                  </a>
+                ) : (
+                  <span className="text-sm">{field.value}</span>
+                )}
+              </div>
+            ))}
           </div>
-        </div>
 
-        <div className="admin-field" style={{ marginTop: 18 }}>
-          <span>Message</span>
-          <div
-            style={{
-              whiteSpace: "pre-wrap",
-              lineHeight: 1.7,
-              fontWeight: 400,
-            }}
-          >
-            {inquiry.message}
+          <div className="grid gap-2">
+            <span className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+              Interests
+            </span>
+            <div className="flex flex-wrap gap-2">
+              {inquiry.interests.length === 0 ? (
+                <span className="text-sm text-muted-foreground">—</span>
+              ) : (
+                inquiry.interests.map((interest) => (
+                  <Badge key={interest} variant="secondary">
+                    {interest}
+                  </Badge>
+                ))
+              )}
+            </div>
           </div>
-        </div>
 
-        <div className="admin-form-actions" style={{ marginTop: 24 }}>
-          {inquiry.status !== "READ" && (
-            <form action={setInquiryStatus}>
-              <input type="hidden" name="id" value={inquiry.id} />
-              <input type="hidden" name="status" value="READ" />
-              <button type="submit" className="admin-btn">
-                Mark as read
-              </button>
-            </form>
-          )}
-          {inquiry.status !== "ARCHIVED" && (
-            <form action={setInquiryStatus}>
-              <input type="hidden" name="id" value={inquiry.id} />
-              <input type="hidden" name="status" value="ARCHIVED" />
-              <button type="submit" className="admin-btn-secondary">
-                Archive
-              </button>
-            </form>
-          )}
-          <form action={deleteInquiry}>
-            <input type="hidden" name="id" value={inquiry.id} />
-            <button type="submit" className="admin-btn-danger">
-              Delete
-            </button>
-          </form>
-        </div>
-      </div>
+          <div className="grid gap-2">
+            <span className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+              Message
+            </span>
+            <div className="rounded-2xl bg-muted/40 p-4 text-sm leading-relaxed whitespace-pre-wrap">
+              {inquiry.message}
+            </div>
+          </div>
+
+          <Separator />
+
+          <div className="flex flex-wrap items-center gap-2">
+            {inquiry.status !== "READ" ? (
+              <form action={setInquiryStatus}>
+                <input type="hidden" name="id" value={inquiry.id} />
+                <input type="hidden" name="status" value="READ" />
+                <Button type="submit" variant="outline">
+                  <CheckIcon />
+                  Mark as read
+                </Button>
+              </form>
+            ) : null}
+            {inquiry.status !== "ARCHIVED" ? (
+              <form action={setInquiryStatus}>
+                <input type="hidden" name="id" value={inquiry.id} />
+                <input type="hidden" name="status" value="ARCHIVED" />
+                <Button type="submit" variant="outline">
+                  <ArchiveIcon />
+                  Archive
+                </Button>
+              </form>
+            ) : null}
+            <DeleteAction
+              id={inquiry.id}
+              itemLabel={`inquiry from ${inquiry.name}`}
+              action={deleteInquiry}
+              layout="button"
+            />
+          </div>
+        </CardContent>
+      </Card>
     </>
   );
 }

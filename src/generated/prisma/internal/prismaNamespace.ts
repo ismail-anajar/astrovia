@@ -399,6 +399,7 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   AdminUser: 'AdminUser',
   AdminSession: 'AdminSession',
+  AdminLoginCode: 'AdminLoginCode',
   Service: 'Service',
   TeamMember: 'TeamMember',
   PortfolioProject: 'PortfolioProject',
@@ -419,7 +420,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "adminUser" | "adminSession" | "service" | "teamMember" | "portfolioProject" | "faq" | "inquiry"
+    modelProps: "adminUser" | "adminSession" | "adminLoginCode" | "service" | "teamMember" | "portfolioProject" | "faq" | "inquiry"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -568,6 +569,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.AdminSessionCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.AdminSessionCountAggregateOutputType> | number
+        }
+      }
+    }
+    AdminLoginCode: {
+      payload: Prisma.$AdminLoginCodePayload<ExtArgs>
+      fields: Prisma.AdminLoginCodeFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AdminLoginCodeFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminLoginCodePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AdminLoginCodeFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminLoginCodePayload>
+        }
+        findFirst: {
+          args: Prisma.AdminLoginCodeFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminLoginCodePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AdminLoginCodeFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminLoginCodePayload>
+        }
+        findMany: {
+          args: Prisma.AdminLoginCodeFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminLoginCodePayload>[]
+        }
+        create: {
+          args: Prisma.AdminLoginCodeCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminLoginCodePayload>
+        }
+        createMany: {
+          args: Prisma.AdminLoginCodeCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AdminLoginCodeCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminLoginCodePayload>[]
+        }
+        delete: {
+          args: Prisma.AdminLoginCodeDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminLoginCodePayload>
+        }
+        update: {
+          args: Prisma.AdminLoginCodeUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminLoginCodePayload>
+        }
+        deleteMany: {
+          args: Prisma.AdminLoginCodeDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AdminLoginCodeUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AdminLoginCodeUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminLoginCodePayload>[]
+        }
+        upsert: {
+          args: Prisma.AdminLoginCodeUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminLoginCodePayload>
+        }
+        aggregate: {
+          args: Prisma.AdminLoginCodeAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAdminLoginCode>
+        }
+        groupBy: {
+          args: Prisma.AdminLoginCodeGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AdminLoginCodeGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AdminLoginCodeCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AdminLoginCodeCountAggregateOutputType> | number
         }
       }
     }
@@ -1003,6 +1078,19 @@ export const AdminSessionScalarFieldEnum = {
 export type AdminSessionScalarFieldEnum = (typeof AdminSessionScalarFieldEnum)[keyof typeof AdminSessionScalarFieldEnum]
 
 
+export const AdminLoginCodeScalarFieldEnum = {
+  id: 'id',
+  tokenHash: 'tokenHash',
+  codeHash: 'codeHash',
+  userId: 'userId',
+  attempts: 'attempts',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt'
+} as const
+
+export type AdminLoginCodeScalarFieldEnum = (typeof AdminLoginCodeScalarFieldEnum)[keyof typeof AdminLoginCodeScalarFieldEnum]
+
+
 export const ServiceScalarFieldEnum = {
   id: 'id',
   slug: 'slug',
@@ -1385,6 +1473,7 @@ export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaC
 export type GlobalOmitConfig = {
   adminUser?: Prisma.AdminUserOmit
   adminSession?: Prisma.AdminSessionOmit
+  adminLoginCode?: Prisma.AdminLoginCodeOmit
   service?: Prisma.ServiceOmit
   teamMember?: Prisma.TeamMemberOmit
   portfolioProject?: Prisma.PortfolioProjectOmit

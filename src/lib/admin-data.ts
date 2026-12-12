@@ -69,6 +69,10 @@ export async function getAdminInquiry(id: number) {
   return prisma.inquiry.findUnique({ where: { id } });
 }
 
+export async function getNewInquiryCount() {
+  return prisma.inquiry.count({ where: { status: "NEW" } });
+}
+
 export async function getAdminCounts() {
   const [services, team, portfolio, faqs, inquiries, newInquiries] =
     await Promise.all([

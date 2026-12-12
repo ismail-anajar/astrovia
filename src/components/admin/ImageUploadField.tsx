@@ -3,6 +3,11 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 
+import { ImageIcon } from "lucide-react";
+
+import { Button } from "@/components/admin/ui/button";
+import { Input } from "@/components/admin/ui/input";
+import { Label } from "@/components/admin/ui/label";
 import { convertImageToWebP } from "@/lib/image-webp";
 import { useUploadThing } from "@/lib/uploadthing-client";
 
@@ -66,60 +71,71 @@ export default function ImageUploadField({
     }
   }
 
+  const fileName = image ? image.split("/").pop() : "";
+
   return (
-    <div className="admin-field">
-      <span>{label}</span>
+    <div className="grid gap-2">
+      <Label htmlFor={`${name}-file`}>{label}</Label>
       <input type="hidden" name={name} value={image} />
       <input type="hidden" name={keyName} value={imageKey} />
 
       {image ? (
-        <div className="admin-preview">
+        <div className="flex items-center gap-4 rounded-2xl border bg-muted/30 p-3">
           <Image
             src={image}
             alt="Selected upload"
             width={120}
             height={90}
             unoptimized
+            className="h-[72px] w-24 rounded-xl object-cover ring-1 ring-foreground/5"
           />
-          <div className="admin-preview-meta">
-            <strong>{image.split("/").pop()}</strong>
-            <span>WebP, original dimensions preserved</span>
+          <div className="grid min-w-0 flex-1 gap-0.5">
+            <span className="truncate text-sm font-medium">{fileName}</span>
+            <span className="text-xs text-muted-foreground">
+              WebP, original dimensions preserved
+            </span>
           </div>
-        </div>
-      ) : (
-        <p className="admin-preview-meta">
-          No image selected. Uploads are converted to WebP in the browser.
-        </p>
-      )}
-
-      <div className="admin-upload-actions">
-        <input
-          ref={inputRef}
-          type="file"
-          accept="image/jpeg,image/png,image/webp"
-          onChange={(event) => handleFile(event.target.files?.[0])}
-          disabled={busy}
-        />
-        {image && (
-          <button
+          <Button
             type="button"
-            className="admin-btn-secondary"
+            variant="outline"
+            size="sm"
             onClick={() => {
               setImage("");
               setImageKey("");
             }}
           >
             Remove
-          </button>
-        )}
-        {busy && <span className="admin-preview-meta">Converting and uploading...</span>}
+          </Button>
+        </div>
+      ) : (
+        <div className="flex items-center gap-3 rounded-2xl border border-dashed px-4 py-6 text-sm text-muted-foreground">
+          <ImageIcon className="size-5 shrink-0" />
+          No image selected. Uploads are converted to WebP in the browser.
+        </div>
+      )}
+
+      <div className="flex flex-wrap items-center gap-3">
+        <Input
+          ref={inputRef}
+          id={`${name}-file`}
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          onChange={(event) => handleFile(event.target.files?.[0])}
+          disabled={busy}
+          className="max-w-xs cursor-pointer"
+        />
+        {busy ? (
+          <span className="text-xs text-muted-foreground">
+            Converting and uploading...
+          </span>
+        ) : null}
       </div>
 
-      {error && (
-        <small className="form-error" role="alert">
+      {error ? (
+        <p className="text-xs font-medium text-destructive" role="alert">
           {error}
-        </small>
-      )}
+        </p>
+      ) : null}
     </div>
   );
 }
