@@ -608,6 +608,30 @@ export async function savePortfolioProject(
   redirect("/admin/portfolio?saved=1");
 }
 
+export async function setPortfolioPublished(
+  id: number,
+  published: boolean,
+): Promise<{ status: "success" } | { status: "error"; message: string }> {
+  await requireAdmin();
+
+  if (!Number.isSafeInteger(id) || id <= 0) {
+    return { status: "error", message: "Project not found." };
+  }
+
+  try {
+    await prisma.portfolioProject.update({
+      where: { id },
+      data: { published },
+    });
+  } catch {
+    return { status: "error", message: "Could not update this project." };
+  }
+
+  revalidateContent(CACHE_TAGS.portfolio);
+  revalidatePath("/admin/portfolio");
+  return { status: "success" };
+}
+
 export async function deletePortfolioProject(formData: FormData): Promise<void> {
   await requireAdmin();
   const id = idFrom(formData);

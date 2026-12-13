@@ -1,14 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { ImagesIcon, PlusIcon } from "lucide-react";
+import { ExternalLinkIcon, ImagesIcon, PlusIcon } from "lucide-react";
 
 import { deletePortfolioProject } from "@/app/(admin)/admin/actions/content";
 import EmptyState from "@/components/admin/EmptyState";
 import { SuccessNotice } from "@/components/admin/FormBits";
 import PageHeader from "@/components/admin/PageHeader";
 import RowActions from "@/components/admin/RowActions";
-import { PublishBadge } from "@/components/admin/StatusBadge";
+import PortfolioPublishSwitch from "@/components/admin/PortfolioPublishSwitch";
 import { Button } from "@/components/admin/ui/button";
 import { Card, CardContent } from "@/components/admin/ui/card";
 import {
@@ -101,6 +101,15 @@ export default async function AdminPortfolioPage({
                           <span className="text-xs text-muted-foreground">
                             {project.slug}
                           </span>
+                          <Link
+                            href={`/portfolio/${project.slug}`}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="flex w-fit items-center gap-1 text-xs text-primary hover:underline"
+                          >
+                            View public page
+                            <ExternalLinkIcon className="size-3" />
+                          </Link>
                         </div>
                       </div>
                     </TableCell>
@@ -111,7 +120,11 @@ export default async function AdminPortfolioPage({
                       {project.gridOrder ?? "—"}
                     </TableCell>
                     <TableCell>
-                      <PublishBadge published={project.published} />
+                      <PortfolioPublishSwitch
+                        id={project.id}
+                        title={project.title}
+                        published={project.published}
+                      />
                     </TableCell>
                     <TableCell>
                       <div className="flex justify-end">
