@@ -1,9 +1,9 @@
-import { PortfolioProject } from "@/types/portfolio-project-dt";
+import type { PublicPortfolioProject } from "@/types/content";
 import Image from "next/image";
 import Link from "next/link";
 
 interface ProjectCardProps {
-    project: PortfolioProject;
+    project: PublicPortfolioProject;
     index: number;
 }
 
@@ -18,8 +18,8 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
                 <div className="tp-portfolio-thumb astro-work-card-media">
                     <Image
                         className="astro-work-card-image"
-                        src={project.cover.src}
-                        alt={project.cover.alt}
+                        src={project.image}
+                        alt={project.title}
                         fill
                         sizes="(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 45vw"
                     />
@@ -36,11 +36,13 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
                         <span className="tp-title-text">{project.title}</span>
                     </h2>
                     <span className="tp-portfolio-subtitle tp-ff-sequel-roman mb-20">
-                        {project.category}
-                        <span className="astro-work-card-year">
-                            {" "}
-                            / {project.year}
-                        </span>
+                        {project.category ?? ""}
+                        {project.year ? (
+                            <span className="astro-work-card-year">
+                                {" "}
+                                / {project.year}
+                            </span>
+                        ) : null}
                     </span>
                 </div>
             </Link>

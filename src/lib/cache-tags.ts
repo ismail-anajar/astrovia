@@ -6,7 +6,7 @@ export const CACHE_TAGS = {
 } as const;
 
 export const CACHE_KEYS = {
-  services: "public-services",
+  services: "public-services-v2",
   team: "public-team",
   portfolio: "public-portfolio",
   faqs: "public-faqs",

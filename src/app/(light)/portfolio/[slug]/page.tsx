@@ -48,7 +48,7 @@ export async function generateMetadata({
             project.location,
             ...project.services,
         ],
-        image: `/assets/img/og/projects/${project.slug}.jpg`,
+        image: project.cover.src,
         imageAlt: project.cover.alt,
         imageWidth: 1200,
         imageHeight: 630,

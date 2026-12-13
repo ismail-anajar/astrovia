@@ -1,6 +1,5 @@
 import { z } from "zod";
 
-import { serviceDetailsData } from "@/data/service-details-data";
 import type { ServiceDetailContent } from "@/types/service-detail-dt";
 
 const text = (max: number) => z.string().trim().max(max).default("");
@@ -149,16 +148,9 @@ export function defaultServiceDetailContent(input: {
   });
 }
 
-function staticServiceDetailContent(
-  slug: string,
-): ServiceDetailContent | null {
-  const detail = serviceDetailsData.find((item) => item.slug === slug);
-  return detail ? parseServiceDetailContent(detail) : null;
-}
-
 /**
- * Resolution order: saved admin content, then the original static content for
- * the six seeded services, then content derived from the service row.
+ * Resolution order: saved database content, then content derived from the
+ * service row for newly created services.
  */
 export function resolveServiceDetailContent(input: {
   slug: string;
@@ -169,10 +161,8 @@ export function resolveServiceDetailContent(input: {
   index?: string;
 }): ServiceDetailContent {
   const saved = parseServiceDetailContent(input.detailContent);
-  const staticContent = saved ? null : staticServiceDetailContent(input.slug);
   const content =
     saved ??
-    staticContent ??
     defaultServiceDetailContent({
       title: input.title,
       description: input.description,

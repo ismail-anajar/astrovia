@@ -104,12 +104,23 @@ export default function PortfolioForm({ defaultValues }: PortfolioFormProps) {
     gallery: galleryImages
       .map((src) => src.trim())
       .filter(Boolean)
-      .map((src, index) => ({
-        src,
-        width: 1600,
-        height: 1000,
-        alt: `${defaultValues?.title ?? "Portfolio"} image ${index + 1}`,
-      })),
+      .map((src, index) => {
+        const existingImage = detail?.gallery.find(
+          (image) => image.src === src,
+        );
+
+        return {
+          src,
+          width: existingImage?.width ?? 1600,
+          height: existingImage?.height ?? 1000,
+          alt:
+            existingImage?.alt ??
+            `${defaultValues?.title ?? "Portfolio"} image ${index + 1}`,
+          ...(existingImage?.caption
+            ? { caption: existingImage.caption }
+            : {}),
+        };
+      }),
   });
 
   return (

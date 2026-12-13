@@ -107,7 +107,7 @@ src/
 ├── app/          App Router pages, layouts, API routes, and global styles
 ├── components/   Page sections, admin UI, and reusable components
 ├── layouts/      Headers, footers, and shell components
-├── data/         Static fallback content: portfolio, team, services, FAQ, etc.
+├── data/         Seed-source content and data for unused template sections
 ├── emails/       HTML email templates
 ├── generated/    Generated Prisma client (do not edit by hand)
 ├── hooks/        GSAP, cursor, menu, and scroll hooks
@@ -154,7 +154,7 @@ The admin is never linked from the public site. Its entry point is `/admin-acces
 
 Sign-in uses two factors. The password is verified first; then Resend emails a one-time 6-digit code that expires after 10 minutes, can be used once, allows five attempts, and is rate-limited per account. Without a valid session, every `/admin/*` URL returns a real 404 instead of redirecting, so the panel stays invisible to visitors. Sessions are `httpOnly` cookies backed by the `AdminSession` table.
 
-The admin manages the public site's content. Services have a two-column editor: basics, cover image, publish state, and a structured detail-page editor with hero, banner, process, offerings, FAQ, closing CTA, and SEO sections. The services table also has an inline publish switch for taking a service live or back to draft without opening the editor. Detail sections are stored as JSON in `Service.detailContent`. Sections with no content are hidden on the public page. The original six services keep their static copy from `src/data/service-details-data.ts` until an admin saves them; new services derive fallback copy from their title, description, and cover image. Uploads are compressed to WebP in the browser and stored through UploadThing.
+The admin manages the public site's content. Services have a two-column editor: basics, cover image, publish state, and a structured detail-page editor with hero, banner, process, offerings, FAQ, closing CTA, and SEO sections. The services table also has an inline publish switch for taking a service live or back to draft without opening the editor. Detail sections are stored as JSON in `Service.detailContent`; public service pages read that database content and its uploaded image URLs. Missing or invalid detail content is reported rather than replaced with static copy. Uploads are compressed to WebP in the browser and stored through UploadThing.
 
 Before using the admin:
 
@@ -167,9 +167,13 @@ This database has no Prisma migration history, so `npx prisma migrate deploy` is
 
 `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD`, `RESEND_API_KEY`, and `CONTACT_FROM_EMAIL` must be set. The Resend sender domain must be verified; while testing, `onboarding@resend.dev` can only send to the email address on the Resend account.
 
+To seed or refresh only the five portfolio case studies without rerunning the other seed data, run `npm run db:seed:portfolio`. It uploads their cover and gallery images to UploadThing and stores the uploaded URLs with each project's details. This command requires `DATABASE_URL` and `UPLOADTHING_TOKEN`; repeated runs reuse matching uploads.
+
+To seed the six service detail pages without rerunning the other seed data, run `npm run db:seed:services`. It fills missing detail content from the service seed data, preserves details already saved in the database, uploads local service cover/detail images to UploadThing, and stores their URLs and keys in the database. It requires `DATABASE_URL` and `UPLOADTHING_TOKEN`; repeated runs reuse matching uploads.
+
 ## Customization
 
-- **Content** — manage services, team, portfolio projects, FAQs, and inquiries in `/admin`. Static files in `src/data/` remain as fallbacks for the seeded services and as template copy. Public pages read through `src/lib/content.ts`.
+- **Content** — manage services, team, portfolio projects, FAQs, and inquiries in `/admin`. Public service details come from the database through `src/lib/content.ts`; `src/data/service-details-data.ts` is used as seed input for missing service records.
 - **Navigation** — edit `src/data/MenuRenderer/menu-light.ts`.
 - **Styles** — global styles live in `src/app/globals.scss`; theme, component, and layout partials live in `public/assets/scss/`.
 - **Metadata** — page titles and descriptions are defined in each `page.tsx` or `layout.tsx` with the `pageMetadata` helper in `src/lib/seo.ts`. Business details live in `src/config/site.ts`; structured data builders live in `src/lib/schema.ts`.
@@ -180,7 +184,7 @@ This database has no Prisma migration history, so `npx prisma migrate deploy` is
 The site ships with the technical foundation search engines and LLM products need:
 
 - **Canonical metadata** — every route has a unique title, description, canonical URL, Open Graph image, and Twitter card. Shared defaults live in `src/lib/seo.ts`.
-- **Structured data** — Organization, ProfessionalService, WebSite, WebPage, Service, FAQPage, CreativeWork, Person, ItemList, and BreadcrumbList JSON-LD are generated from the shared content layer (database records with static fallbacks). See `src/lib/schema.ts`.
+- **Structured data** — Organization, ProfessionalService, WebSite, WebPage, Service, FAQPage, CreativeWork, Person, ItemList, and BreadcrumbList JSON-LD are generated from the shared content layer and database-backed page records. See `src/lib/schema.ts`.
 - **Crawl files** — `src/app/sitemap.ts` and `src/app/robots.ts` generate `/sitemap.xml` and `/robots.txt`. The robots policy explicitly allows major AI crawlers (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, and others).
 - **LLM knowledge files** — `/llms.txt` is a short, link-rich brief; `/llms-full.txt` contains expanded service, process, FAQ, and case-study details. Both are generated from the shared content layer by `src/lib/llms.ts`.
 - **Social image** — `/og` generates a branded 1200×630 card with `next/og`. Service pages use their own cover in `public/assets/img/og/services/`, and project pages use their project cover in `public/assets/img/og/projects/`, so shared links never fall back to the generic card. Regenerate those files if the source image changes.

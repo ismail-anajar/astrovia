@@ -1,12 +1,20 @@
+import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
+import { readFile } from "node:fs/promises";
+import { isAbsolute, relative, resolve } from "node:path";
 
 import { PrismaNeon } from "@prisma/adapter-neon";
 import { neonConfig } from "@neondatabase/serverless";
 import bcrypt from "bcryptjs";
 import { config } from "dotenv";
+import sharp from "sharp";
+import { UTApi, UTFile } from "uploadthing/server";
 import ws from "ws";
 
 import { Prisma, PrismaClient } from "../src/generated/prisma/client";
+import portfolioDetails from "../src/data/portfolio-projects";
+import { serviceDetailsData } from "../src/data/service-details-data";
+import { parseServiceDetailContent } from "../src/lib/service-detail-content";
 
 if (existsSync(".env.local")) {
   config({ path: ".env.local", override: false, quiet: true });
@@ -18,14 +26,19 @@ if (existsSync(".env")) {
 const connectionString = process.env.DATABASE_URL;
 const seedEmail = process.env.SEED_ADMIN_EMAIL;
 const seedPassword = process.env.SEED_ADMIN_PASSWORD;
+const portfolioOnly = process.argv.includes("--portfolio-only");
+const servicesOnly = process.argv.includes("--services-only");
 
 if (!connectionString) {
   throw new Error("DATABASE_URL is not set.");
 }
-if (!seedEmail || !seedPassword) {
+if (portfolioOnly && servicesOnly) {
+  throw new Error("Choose either --portfolio-only or --services-only.");
+}
+if (!portfolioOnly && !servicesOnly && (!seedEmail || !seedPassword)) {
   throw new Error("SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD must be set.");
 }
-if (seedPassword.length < 12) {
+if (!portfolioOnly && !servicesOnly && seedPassword && seedPassword.length < 12) {
   throw new Error("SEED_ADMIN_PASSWORD must be at least 12 characters.");
 }
 
@@ -419,6 +432,236 @@ const portfolio = [
   },
 ];
 
+const PORTFOLIO_UPLOAD_PREFIX = "astrovia-portfolio-";
+const SERVICE_UPLOAD_PREFIX = "astrovia-service-";
+const SEED_IMAGE_MAX_BYTES = 4 * 1024 * 1024;
+const SEED_IMAGE_QUALITIES = [82, 75, 65, 55];
+
+type UploadedSeedImage = {
+  key: string;
+  url: string;
+};
+
+type SeedImageInput = {
+  role: string;
+  src: string;
+  customIdPrefix: string;
+  fileName: string;
+  key?: string | null;
+};
+
+type SeedImageResult = {
+  key: string | null;
+  url: string;
+};
+
+async function getExistingUploads(
+  utapi: UTApi,
+  prefix: string,
+): Promise<Map<string, UploadedSeedImage>> {
+  const files: Array<{ customId: string; key: string }> = [];
+  let offset = 0;
+
+  while (true) {
+    const page = await utapi.listFiles({ limit: 100, offset });
+    files.push(
+      ...page.files.flatMap((file) =>
+        file.customId?.startsWith(prefix)
+          ? [{ customId: file.customId, key: file.key }]
+          : [],
+      ),
+    );
+
+    if (!page.hasMore) break;
+    if (page.files.length === 0) {
+      throw new Error("UploadThing returned an incomplete file listing.");
+    }
+    offset += page.files.length;
+  }
+
+  const uploaded = new Map<string, UploadedSeedImage>();
+  const urls = files.length
+    ? await utapi.getFileUrls(files.map((file) => file.key))
+    : { data: [] };
+  const urlsByKey = new Map(urls.data.map((file) => [file.key, file.url]));
+
+  for (const file of files) {
+    const url = urlsByKey.get(file.key);
+    if (!url) {
+      throw new Error(`Could not resolve the uploaded file ${file.key}.`);
+    }
+    uploaded.set(file.customId, { key: file.key, url });
+  }
+
+  return uploaded;
+}
+
+async function encodeSeedImage(source: Buffer, label: string) {
+  let maxDimension = 12000;
+
+  while (maxDimension >= 1600) {
+    for (const quality of SEED_IMAGE_QUALITIES) {
+      const buffer = await sharp(source)
+        .rotate()
+        .resize({
+          width: maxDimension,
+          height: maxDimension,
+          fit: "inside",
+          withoutEnlargement: true,
+        })
+        .webp({ quality, effort: 4 })
+        .toBuffer();
+
+      if (buffer.length <= SEED_IMAGE_MAX_BYTES) return buffer;
+    }
+
+    maxDimension = Math.floor(maxDimension * 0.8);
+  }
+
+  throw new Error(`Could not compress image "${label}" below 4 MB.`);
+}
+
+function isUploadThingUrl(src: string): boolean {
+  try {
+    const url = new URL(src);
+    return (
+      url.protocol === "https:" &&
+      (url.hostname === "ufs.sh" ||
+        url.hostname.endsWith(".ufs.sh") ||
+        url.hostname === "utfs.io")
+    );
+  } catch {
+    return false;
+  }
+}
+
+function publicAssetPath(src: string): string {
+  if (!src.startsWith("/assets/")) {
+    throw new Error(
+      `Seed image must be an UploadThing URL or public asset: ${src}`,
+    );
+  }
+
+  const publicRoot = resolve(process.cwd(), "public");
+  const sourcePath = resolve(publicRoot, src.slice(1));
+  const pathFromPublic = relative(publicRoot, sourcePath);
+  if (pathFromPublic.startsWith("..") || isAbsolute(pathFromPublic)) {
+    throw new Error(`Seed image path escapes the public directory: ${src}`);
+  }
+
+  return sourcePath;
+}
+
+async function uploadSeedImages(
+  images: SeedImageInput[],
+  utapi: UTApi,
+  existingUploads: Map<string, UploadedSeedImage>,
+): Promise<SeedImageResult[]> {
+  const pending = new Map<
+    string,
+    { customId: string; roles: string[]; file: UTFile }
+  >();
+  const resolved = new Map<string, SeedImageResult>();
+
+  for (const image of images) {
+    if (!image.src) {
+      throw new Error(`Missing source for seed image "${image.role}".`);
+    }
+
+    if (isUploadThingUrl(image.src)) {
+      resolved.set(image.role, { key: image.key ?? null, url: image.src });
+      continue;
+    }
+    if (/^https?:\/\//i.test(image.src) || image.src.startsWith("//")) {
+      throw new Error(
+        `Service image must be hosted by UploadThing before seeding: ${image.src}`,
+      );
+    }
+
+    const sourcePath = publicAssetPath(image.src);
+    const source = await readFile(sourcePath);
+    const digest = createHash("sha256")
+      .update(source)
+      .digest("hex")
+      .slice(0, 16);
+    const customId = `${image.customIdPrefix}${digest}`;
+    const existing = existingUploads.get(customId);
+
+    if (existing) {
+      resolved.set(image.role, existing);
+      continue;
+    }
+
+    const queued = pending.get(customId);
+    if (queued) {
+      queued.roles.push(image.role);
+      continue;
+    }
+
+    const buffer = await encodeSeedImage(source, image.src);
+    pending.set(customId, {
+      customId,
+      roles: [image.role],
+      file: new UTFile(
+        [buffer],
+        image.fileName,
+        { type: "image/webp", customId },
+      ),
+    });
+  }
+
+  const pendingImages = Array.from(pending.values());
+  if (pendingImages.length > 0) {
+    const results = await utapi.uploadFiles(
+      pendingImages.map((item) => item.file),
+      { concurrency: 3 },
+    );
+
+    for (const [index, result] of results.entries()) {
+      if (!result.data) {
+        throw new Error(
+          `UploadThing could not upload ${pendingImages[index].customId}: ${result.error.message}`,
+        );
+      }
+
+      const uploaded = {
+        key: result.data.key,
+        url: result.data.ufsUrl,
+      };
+      existingUploads.set(pendingImages[index].customId, uploaded);
+      for (const role of pendingImages[index].roles) {
+        resolved.set(role, uploaded);
+      }
+    }
+  }
+
+  return images.map(({ role }) => {
+    const image = resolved.get(role);
+    if (!image) {
+      throw new Error(`Missing uploaded image for ${role}.`);
+    }
+    return image;
+  });
+}
+
+async function uploadPortfolioImages(
+  projectSlug: string,
+  images: Array<{ role: string; image: (typeof portfolioDetails)[number]["cover"] }>,
+  utapi: UTApi,
+  existingUploads: Map<string, UploadedSeedImage>,
+) {
+  return uploadSeedImages(
+    images.map(({ role, image }) => ({
+      role,
+      src: image.src,
+      customIdPrefix: `${PORTFOLIO_UPLOAD_PREFIX}${projectSlug}-${role}-`,
+      fileName: `${projectSlug}-${role}.webp`,
+    })),
+    utapi,
+    existingUploads,
+  );
+}
+
 const faqs = [
   {
     slug: "what-industries-do-you-serve",
@@ -474,13 +717,141 @@ async function seedAdmin() {
 }
 
 async function seedServices() {
+  if (!process.env.UPLOADTHING_TOKEN) {
+    throw new Error("UPLOADTHING_TOKEN is not set.");
+  }
+
+  const utapi = new UTApi();
+  const existingUploads = new Map<string, UploadedSeedImage>();
+  const existingServices = await prisma.service.findMany({
+    where: { slug: { in: services.map(({ slug }) => slug) } },
+    select: {
+      slug: true,
+      image: true,
+      imageKey: true,
+      detailContent: true,
+    },
+  });
+  const existingBySlug = new Map(
+    existingServices.map((service) => [service.slug, service]),
+  );
+  const detailsBySlug = new Map(
+    serviceDetailsData.map((detail) => [detail.slug, detail]),
+  );
+
   for (const service of services) {
+    const seedDetail = detailsBySlug.get(service.slug);
+    if (!seedDetail) {
+      throw new Error(`Missing service details for "${service.slug}".`);
+    }
+
+    const existing = existingBySlug.get(service.slug);
+    const detail =
+      parseServiceDetailContent(existing?.detailContent) ??
+      parseServiceDetailContent(seedDetail);
+    if (!detail) {
+      throw new Error(`Invalid service details for "${service.slug}".`);
+    }
+
+    const uploadedImages = await uploadSeedImages(
+      [
+        {
+          role: "cover",
+          src: existing?.image || service.image,
+          customIdPrefix: SERVICE_UPLOAD_PREFIX,
+          fileName: `${service.slug}-cover.webp`,
+          key: existing?.imageKey,
+        },
+        {
+          role: "hero",
+          src: detail.hero.image.src || seedDetail.hero.image.src,
+          customIdPrefix: SERVICE_UPLOAD_PREFIX,
+          fileName: `${service.slug}-hero.webp`,
+          key: detail.hero.image.key,
+        },
+        {
+          role: "banner",
+          src: detail.banner.src || seedDetail.banner.src,
+          customIdPrefix: SERVICE_UPLOAD_PREFIX,
+          fileName: `${service.slug}-banner.webp`,
+          key: detail.banner.key,
+        },
+        {
+          role: "message",
+          src: detail.message.image.src || seedDetail.message.image.src,
+          customIdPrefix: SERVICE_UPLOAD_PREFIX,
+          fileName: `${service.slug}-message.webp`,
+          key: detail.message.image.key,
+        },
+      ],
+      utapi,
+      existingUploads,
+    );
+    const [coverImage, heroImage, bannerImage, messageImage] = uploadedImages;
+    const detailContent = {
+      ...detail,
+      hero: {
+        ...detail.hero,
+        image: {
+          ...detail.hero.image,
+          src: heroImage.url,
+          ...(heroImage.key ? { key: heroImage.key } : {}),
+        },
+      },
+      banner: {
+        ...detail.banner,
+        src: bannerImage.url,
+        ...(bannerImage.key ? { key: bannerImage.key } : {}),
+      },
+      message: {
+        ...detail.message,
+        image: {
+          ...detail.message.image,
+          src: messageImage.url,
+          ...(messageImage.key ? { key: messageImage.key } : {}),
+        },
+      },
+    };
+
     await prisma.service.upsert({
       where: { slug: service.slug },
-      create: { ...service, published: true },
-      update: { ...service, published: true },
+      create: {
+        ...service,
+        image: coverImage.url,
+        imageKey: coverImage.key,
+        detailContent: detailContent as unknown as Prisma.InputJsonValue,
+        published: true,
+      },
+      update: {
+        ...service,
+        image: coverImage.url,
+        imageKey: coverImage.key,
+        detailContent: detailContent as unknown as Prisma.InputJsonValue,
+        published: true,
+      },
     });
+    console.log(`Seeded service details: ${service.title}`);
   }
+
+  const existingPageContent = await prisma.servicesPageContent.findUnique({
+    where: { id: 1 },
+    select: { bannerImage: true, bannerImageKey: true },
+  });
+  const [servicesBanner] = await uploadSeedImages(
+    [
+      {
+        role: "services-page-banner",
+        src:
+          existingPageContent?.bannerImage ||
+          "/assets/img/banner/services-banner.png",
+        customIdPrefix: SERVICE_UPLOAD_PREFIX,
+        fileName: "services-page-banner.webp",
+        key: existingPageContent?.bannerImageKey,
+      },
+    ],
+    utapi,
+    existingUploads,
+  );
 
   await prisma.servicesPageContent.upsert({
     where: { id: 1 },
@@ -489,7 +860,8 @@ async function seedServices() {
       introTitle:
         "We bring ideas to life through design, technology, and content",
       scrollLabel: "scroll to explore",
-      bannerImage: "/assets/img/banner/services-banner.png",
+      bannerImage: servicesBanner.url,
+      bannerImageKey: servicesBanner.key,
       bannerAlt: "BMD branded delivery van wrapped in the new identity",
       sectionTitle:
         "Not just websites. Not just campaigns.\nAt Astrovia, we craft digital journeys\nwith purpose in every pixel.",
@@ -498,7 +870,10 @@ async function seedServices() {
       galleryLinkLabel: "Discover Now",
       galleryImages: [],
     },
-    update: {},
+    update: {
+      bannerImage: servicesBanner.url,
+      bannerImageKey: servicesBanner.key,
+    },
   });
 }
 
@@ -606,12 +981,65 @@ async function seedTeam() {
 }
 
 async function seedPortfolio() {
+  if (!process.env.UPLOADTHING_TOKEN) {
+    throw new Error("UPLOADTHING_TOKEN is not set.");
+  }
+
+  const utapi = new UTApi();
+  const existingUploads = await getExistingUploads(
+    utapi,
+    PORTFOLIO_UPLOAD_PREFIX,
+  );
+
   for (const project of portfolio) {
+    const detail = portfolioDetails.find(
+      (item) => item.slug === project.slug,
+    );
+    if (!detail) {
+      throw new Error(`Missing case-study details for "${project.slug}".`);
+    }
+
+    const images = [
+      { role: "cover", image: detail.cover },
+      ...detail.gallery.map((image, index) => ({
+        role: `gallery-${String(index + 1).padStart(2, "0")}`,
+        image,
+      })),
+    ];
+    const uploadedImages = await uploadPortfolioImages(
+      project.slug,
+      images,
+      utapi,
+      existingUploads,
+    );
+    const [coverUpload, ...galleryUploads] = uploadedImages;
+    const detailContent = {
+      ...detail,
+      cover: { ...detail.cover, src: coverUpload.url },
+      gallery: detail.gallery.map((image, index) => ({
+        ...image,
+        src: galleryUploads[index].url,
+      })),
+    };
+
     await prisma.portfolioProject.upsert({
       where: { slug: project.slug },
-      create: { ...project, published: true },
-      update: { ...project, published: true },
+      create: {
+        ...project,
+        image: coverUpload.url,
+        imageKey: coverUpload.key,
+        detailContent: detailContent as unknown as Prisma.InputJsonValue,
+        published: true,
+      },
+      update: {
+        ...project,
+        image: coverUpload.url,
+        imageKey: coverUpload.key,
+        detailContent: detailContent as unknown as Prisma.InputJsonValue,
+        published: true,
+      },
     });
+    console.log(`Seeded case study: ${project.title}`);
   }
 }
 
@@ -626,6 +1054,22 @@ async function seedFaqs() {
 }
 
 async function main() {
+  if (portfolioOnly) {
+    await seedPortfolio();
+    console.log(
+      `Portfolio seed complete: ${portfolio.length} projects with uploaded case-study images.`,
+    );
+    return;
+  }
+
+  if (servicesOnly) {
+    await seedServices();
+    console.log(
+      `Service seed complete: ${services.length} service details with uploaded images.`,
+    );
+    return;
+  }
+
   await seedAdmin();
   await seedServices();
   await seedTeam();
@@ -637,9 +1081,25 @@ async function main() {
   );
 }
 
+function safeSeedErrorMessage(error: unknown): string {
+  const message =
+    error instanceof Error ? error.message : "Unknown seed failure.";
+  const secrets = [
+    process.env.DATABASE_URL,
+    process.env.UPLOADTHING_TOKEN,
+    process.env.SEED_ADMIN_EMAIL,
+    process.env.SEED_ADMIN_PASSWORD,
+  ].filter((secret): secret is string => Boolean(secret));
+
+  return secrets.reduce(
+    (safeMessage, secret) => safeMessage.split(secret).join("<REDACTED>"),
+    message,
+  );
+}
+
 main()
   .catch((error) => {
-    console.error(error);
+    console.error(`Seed failed: ${safeSeedErrorMessage(error)}`);
     process.exitCode = 1;
   })
   .finally(async () => {

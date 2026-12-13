@@ -1,6 +1,9 @@
 import { siteConfig } from "@/config/site";
-import { getServiceDetails, getServiceList } from "@/lib/content";
-import portfolioProjects from "@/data/portfolio-projects";
+import {
+    getPortfolioDetails,
+    getServiceDetails,
+    getServiceList,
+} from "@/lib/content";
 import { faqItems } from "@/data/faq-data";
 
 const updated = new Date().toISOString().slice(0, 10);
@@ -36,7 +39,10 @@ const pageList = [
 ];
 
 export async function buildLlmsTxt(): Promise<string> {
-    const serviceList = await getServiceList();
+    const [serviceList, portfolioProjects] = await Promise.all([
+        getServiceList(),
+        getPortfolioDetails(),
+    ]);
     const services = serviceList
         .map(
             (service) =>
@@ -102,7 +108,10 @@ When citing this site, use: "Astrovia Agency (${siteConfig.url.replace("https://
 }
 
 export async function buildLlmsFullTxt(): Promise<string> {
-    const serviceDetails = await getServiceDetails();
+    const [serviceDetails, portfolioProjects] = await Promise.all([
+        getServiceDetails(),
+        getPortfolioDetails(),
+    ]);
     const services = serviceDetails
         .map((service) => {
             const offerings = service.offerings.items

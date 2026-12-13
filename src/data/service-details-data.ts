@@ -1,5 +1,6 @@
 import { ServiceDetail } from "@/types/service-detail-dt";
 
+/** Initial service seed content; public service pages read from the database. */
 export const serviceDetailsData: ServiceDetail[] = [
     {
         slug: "branding",
@@ -907,6 +908,3 @@ export const serviceDetailsData: ServiceDetail[] = [
         },
     },
 ];
-
-export const getServiceDetail = (slug: string) =>
-    serviceDetailsData.find((service) => service.slug === slug);

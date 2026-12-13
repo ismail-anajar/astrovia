@@ -2,8 +2,7 @@ import type { MetadataRoute } from "next";
 
 import { absoluteUrl } from "@/lib/seo";
 import { siteConfig } from "@/config/site";
-import { getServiceDetails } from "@/lib/content";
-import portfolioProjects from "@/data/portfolio-projects";
+import { getPortfolioDetails, getServiceDetails } from "@/lib/content";
 import { teamData } from "@/data/team-data";
 
 const lastModified = new Date();
@@ -54,7 +53,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         },
     ];
 
-    const services = await getServiceDetails();
+    const [services, portfolioProjects] = await Promise.all([
+        getServiceDetails(),
+        getPortfolioDetails(),
+    ]);
 
     const serviceRoutes: MetadataRoute.Sitemap = services.map(
         (service) => ({

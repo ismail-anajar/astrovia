@@ -6,6 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "db:seed:portfolio": "tsx prisma/seed.ts --portfolio-only",
+    "db:seed:services": "tsx prisma/seed.ts --services-only",
     "clean": "rm -rf node_modules .next yarn.lock package-lock.json",
     "lint": "eslint"
   },

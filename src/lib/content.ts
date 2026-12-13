@@ -3,10 +3,9 @@ import "server-only";
 import { unstable_cache } from "next/cache";
 
 import { Prisma } from "@/generated/prisma/client";
-import servicesData from "@/data/service-data";
 import { CACHE_KEYS, CACHE_TAGS } from "@/lib/cache-tags";
 import { prisma } from "@/lib/prisma";
-import { resolveServiceDetailContent } from "@/lib/service-detail-content";
+import { parseServiceDetailContent } from "@/lib/service-detail-content";
 import type {
   PublicFaq,
   PublicPortfolioProject,
@@ -15,7 +14,6 @@ import type {
 import type { ServiceDetail } from "@/types/service-detail-dt";
 import type { serviceDT } from "@/types/service-dt";
 import type { TeamDetailItem, TeamSkill } from "@/types/team-dt";
-import portfolioProjects, { getPortfolioProject } from "@/data/portfolio-projects";
 import type { PortfolioProject } from "@/types/portfolio-project-dt";
 
 type ServiceRecord = {
@@ -39,52 +37,35 @@ export type ServicesPageContent = {
   galleryImages: string[];
 };
 
-export const defaultServicesPageContent: ServicesPageContent = {
-  introTitle:
-    "We bring ideas to life through design, technology, and content",
-  scrollLabel: "scroll to explore",
-  bannerImage: "/assets/img/banner/services-banner.png",
-  bannerAlt: "BMD branded delivery van wrapped in the new identity",
-  sectionTitle:
-    "Not just websites. Not just campaigns.\nAt Astrovia, we craft digital journeys\nwith purpose in every pixel.",
-  galleryTitle: "Explore\nThe Portfolio",
-  galleryLink: "/portfolio",
-  galleryLinkLabel: "Discover Now",
-  galleryImages: [],
-};
-
 const getCachedServicesPageContent = unstable_cache(
   async (): Promise<ServicesPageContent> => {
-    try {
-      const row = await prisma.servicesPageContent.findUnique({
-        where: { id: 1 },
-      });
-      if (!row) return defaultServicesPageContent;
-
-      const galleryImages = Array.isArray(row.galleryImages)
-        ? row.galleryImages.filter(
-            (image): image is string => typeof image === "string",
-          )
-        : [];
-
-      return {
-        introTitle: row.introTitle,
-        scrollLabel: row.scrollLabel,
-        bannerImage: row.bannerImage ?? defaultServicesPageContent.bannerImage,
-        bannerAlt: row.bannerAlt,
-        sectionTitle: row.sectionTitle,
-        galleryTitle: row.galleryTitle,
-        galleryLink: row.galleryLink,
-        galleryLinkLabel: row.galleryLinkLabel,
-        galleryImages,
-      };
-    } catch (error) {
-      console.warn(
-        "Could not load services page content from the database; using defaults.",
-        error,
-      );
-      return defaultServicesPageContent;
+    const row = await prisma.servicesPageContent.findUnique({
+      where: { id: 1 },
+    });
+    if (!row) {
+      throw new Error("Services page content has not been seeded.");
     }
+    if (!row.bannerImage) {
+      throw new Error("Services page banner image is missing.");
+    }
+
+    const galleryImages = Array.isArray(row.galleryImages)
+      ? row.galleryImages.filter(
+          (image): image is string => typeof image === "string",
+        )
+      : [];
+
+    return {
+      introTitle: row.introTitle,
+      scrollLabel: row.scrollLabel,
+      bannerImage: row.bannerImage,
+      bannerAlt: row.bannerAlt,
+      sectionTitle: row.sectionTitle,
+      galleryTitle: row.galleryTitle,
+      galleryLink: row.galleryLink,
+      galleryLinkLabel: row.galleryLinkLabel,
+      galleryImages,
+    };
   },
   [CACHE_KEYS.services],
   { tags: [CACHE_TAGS.services], revalidate: 3600 },
@@ -92,35 +73,18 @@ const getCachedServicesPageContent = unstable_cache(
 
 const getCachedServiceRecords = unstable_cache(
   async (): Promise<ServiceRecord[]> => {
-    try {
-      return await prisma.service.findMany({
-        where: { published: true },
-        orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
-        select: {
-          id: true,
-          slug: true,
-          title: true,
-          description: true,
-          image: true,
-          detailContent: true,
-        },
-      });
-    } catch (error) {
-      // Keep builds and previews working if the database is unreachable.
-      console.warn(
-        "Could not load services from the database; using static data.",
-        error,
-      );
-
-      return servicesData.map((service) => ({
-        id: service.id,
-        slug: service.slug,
-        title: service.title,
-        description: service.description,
-        image: service.image ?? null,
-        detailContent: null,
-      }));
-    }
+    return prisma.service.findMany({
+      where: { published: true },
+      orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
+      select: {
+        id: true,
+        slug: true,
+        title: true,
+        description: true,
+        image: true,
+        detailContent: true,
+      },
+    });
   },
   [CACHE_KEYS.services],
   { tags: [CACHE_TAGS.services], revalidate: 3600 },
@@ -183,87 +147,49 @@ const getCachedPortfolio = unstable_cache(
 
 const getCachedPortfolioDetails = unstable_cache(
   async (): Promise<PortfolioProject[]> => {
-    try {
-      const rows = await prisma.portfolioProject.findMany({
-        where: { published: true },
-        orderBy: { gridOrder: "asc" },
-        select: {
-          slug: true,
-          title: true,
-          subtitle: true,
-          year: true,
-          image: true,
-          category: true,
-          tags: true,
-          detailContent: true,
+    const rows = await prisma.portfolioProject.findMany({
+      where: { published: true },
+      orderBy: { gridOrder: "asc" },
+      select: {
+        slug: true,
+        title: true,
+        subtitle: true,
+        year: true,
+        image: true,
+        category: true,
+        tags: true,
+        filterCategory: true,
+        detailContent: true,
+      },
+    });
+
+    return rows.map((row) => {
+      const detail = isPortfolioDetail(row.detailContent)
+        ? (row.detailContent as unknown as Partial<PortfolioProject>)
+        : null;
+
+      return {
+        slug: row.slug,
+        title: detail?.title || row.title,
+        client: detail?.client || row.title,
+        category: detail?.category || row.category || "",
+        filters: detail?.filters || row.filterCategory,
+        year: detail?.year || row.year || "",
+        location: detail?.location || "",
+        accent: detail?.accent || "#ff3b3b",
+        summary: detail?.summary || row.subtitle || "",
+        description: detail?.description || [],
+        services: detail?.services || row.tags,
+        deliverables: detail?.deliverables || [],
+        cover: {
+          src: row.image,
+          width: detail?.cover?.width || 1600,
+          height: detail?.cover?.height || 1000,
+          alt: detail?.cover?.alt || row.title,
         },
-      });
-
-      return rows.map((row) => {
-        const fallback = getPortfolioProject(row.slug);
-        const detail = isPortfolioDetail(row.detailContent)
-          ? (row.detailContent as unknown as Partial<PortfolioProject>)
-          : null;
-
-        if (detail) {
-          return {
-            slug: row.slug,
-            title: detail.title || row.title,
-            client: detail.client || row.title,
-            category: detail.category || row.category || "",
-            filters: detail.filters || [],
-            year: detail.year || row.year || "",
-            location: detail.location || "",
-            accent: detail.accent || "#ff3b3b",
-            summary: detail.summary || row.subtitle || "",
-            description: detail.description?.length
-              ? detail.description
-              : fallback?.description || [],
-            services: detail.services?.length
-              ? detail.services
-              : row.tags,
-            deliverables: detail.deliverables || fallback?.deliverables || [],
-            cover: {
-              src: row.image,
-              width: detail.cover?.width || 1600,
-              height: detail.cover?.height || 1000,
-              alt: detail.cover?.alt || row.title,
-            },
-            gallery: detail.gallery || fallback?.gallery || [],
-          };
-        }
-
-        return (
-          fallback || {
-            slug: row.slug,
-            title: row.title,
-            client: row.title,
-            category: row.category || "",
-            filters: [],
-            year: row.year || "",
-            location: "",
-            accent: "#ff3b3b",
-            summary: row.subtitle || "",
-            description: [],
-            services: row.tags,
-            deliverables: [],
-            cover: {
-              src: row.image,
-              width: 1600,
-              height: 1000,
-              alt: row.title,
-            },
-            gallery: [],
-          }
-        );
-      });
-    } catch (error) {
-      console.warn(
-        "Could not load portfolio details from the database; using static data.",
-        error,
-      );
-      return portfolioProjects;
-    }
+        gallery: detail?.gallery || [],
+      };
+    });
   },
   [CACHE_KEYS.portfolio],
   { tags: [CACHE_TAGS.portfolio], revalidate: 3600 },
@@ -282,12 +208,19 @@ const getCachedFaqs = unstable_cache(
 );
 
 function toServiceDetail(record: ServiceRecord, position: number): ServiceDetail {
-  const content = resolveServiceDetailContent({
-    ...record,
-    index: String(position + 1).padStart(2, "0"),
-  });
+  const content = parseServiceDetailContent(record.detailContent);
+  if (!content) {
+    throw new Error(
+      `Missing or invalid database detail content for service "${record.slug}".`,
+    );
+  }
 
-  return { ...content, slug: record.slug, name: record.title };
+  return {
+    ...content,
+    index: content.index || String(position + 1).padStart(2, "0"),
+    slug: record.slug,
+    name: record.title,
+  };
 }
 
 export async function getServiceList(): Promise<serviceDT[]> {

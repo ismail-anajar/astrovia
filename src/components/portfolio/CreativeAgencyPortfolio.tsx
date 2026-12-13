@@ -1,11 +1,10 @@
 import ProjectCard from "./ProjectCard";
-import portfolioProjects from "@/data/portfolio-projects";
+import { getHomePortfolio } from "@/lib/content";
 import SmartLink from "../common/SmartLink";
 import { ButtonArrowIcon } from "@/svg";
 
-const CreativeAgencyPortfolio = () => {
-  //display portfolio data
-  const portfolio = portfolioProjects.slice(0, 4);
+const CreativeAgencyPortfolio = async () => {
+  const portfolio = await getHomePortfolio();
 
   return (
     <div
