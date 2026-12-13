@@ -6,7 +6,7 @@ import { BriefcaseBusinessIcon, PlusIcon } from "lucide-react";
 import EmptyState from "@/components/admin/EmptyState";
 import PageHeader from "@/components/admin/PageHeader";
 import RowActions from "@/components/admin/RowActions";
-import { PublishBadge } from "@/components/admin/StatusBadge";
+import ServicePublishSwitch from "@/components/admin/ServicePublishSwitch";
 import { deleteService } from "@/app/(admin)/admin/actions/content";
 import { Button } from "@/components/admin/ui/button";
 import { Card, CardContent } from "@/components/admin/ui/card";
@@ -37,9 +37,12 @@ export default async function AdminServicesPage({
     <>
       <PageHeader
         title="Services"
-        description="These entries power the home page and /services."
+        description="These entries power the home page, /services, and their detail pages."
       >
-        <Button render={<Link href="/admin/services/new" />}>
+        <Button
+          nativeButton={false}
+          render={<Link href="/admin/services/new" />}
+        >
           <PlusIcon />
           Add service
         </Button>
@@ -60,6 +63,7 @@ export default async function AdminServicesPage({
               action={
                 <Button
                   variant="outline"
+                  nativeButton={false}
                   render={<Link href="/admin/services/new" />}
                 >
                   <PlusIcon />
@@ -113,7 +117,11 @@ export default async function AdminServicesPage({
                       {service.sortOrder}
                     </TableCell>
                     <TableCell>
-                      <PublishBadge published={service.published} />
+                      <ServicePublishSwitch
+                        id={service.id}
+                        title={service.title}
+                        published={service.published}
+                      />
                     </TableCell>
                     <TableCell>
                       <div className="flex justify-end">

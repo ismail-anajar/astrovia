@@ -1,15 +1,21 @@
 "use client";
-import { ButtonArrowIcon, ServiceArrowIcon } from "@/svg";
+import { ServiceArrowIcon } from "@/svg";
 import { useEffect, useRef, useState } from "react";
 import servicesData from "@/data/service-data";
+import type { serviceDT } from "@/types/service-dt";
 import SmartLink from "../common/SmartLink";
 import Image from "next/image";
 import gsap from "gsap";
 
-const ServiceArea = () => {
+type ServiceAreaProps = {
+  services?: serviceDT[];
+};
+
+const ServiceArea = ({ services = servicesData }: ServiceAreaProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const imageRefs = useRef<HTMLDivElement[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
+  const visibleServices = services.slice(0, 6);
 
   // initial + hover animation
   useEffect(() => {
@@ -82,7 +88,7 @@ const ServiceArea = () => {
               <div className="tp-service-content mr-60 mt-20">
                 <div className="tp-service-sales-wrap tp-panel-pin fix p-relative">
                   <div className="tp-service-img-wrapper image-container">
-                    {servicesData.slice(0, 6).map((service, index) => (
+                    {visibleServices.map((service, index) => (
                       <div
                         key={index}
                         className="hover-image"
@@ -110,7 +116,7 @@ const ServiceArea = () => {
             {/* RIGHT LIST */}
             <div className="col-lg-8 mb-40">
               <div className="tp-service-list-wrap ml-60">
-                {servicesData.slice(0, 6).map((service, index) => (
+                {visibleServices.map((service, index) => (
                   <div
                     key={index}
                     className={`tp-service-item service-item mb-5 ${

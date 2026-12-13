@@ -8,6 +8,12 @@ import { prisma } from "@/lib/prisma";
 import { CACHE_TAGS } from "@/lib/cache-tags";
 import { requireAdmin } from "@/lib/auth";
 import { deleteUploadedFile } from "@/lib/uploadthing-server";
+import {
+  parseServiceDetailContent,
+  serviceDetailImageKeys,
+} from "@/lib/service-detail-content";
+import { Prisma } from "@/generated/prisma/client";
+import type { ServiceDetailContent } from "@/types/service-detail-dt";
 
 export type AdminFormState = {
   status: "idle" | "error";
@@ -78,6 +84,16 @@ function text(formData: FormData, key: string): string {
 function optionalText(formData: FormData, key: string): string | undefined {
   const value = text(formData, key);
   return value || undefined;
+}
+
+function parseDetailPayload(raw: string): ServiceDetailContent | null {
+  if (!raw) return null;
+
+  try {
+    return parseServiceDetailContent(JSON.parse(raw));
+  } catch {
+    return null;
+  }
 }
 
 function idFrom(formData: FormData): number | null {
@@ -218,6 +234,17 @@ export async function saveService(
     };
   }
 
+  const detail = parseDetailPayload(text(formData, "detail"));
+
+  if (!detail) {
+    return {
+      status: "error",
+      message:
+        "The service detail content could not be read. Reload the page and try again.",
+      fieldErrors: { detail: ["Invalid detail content."] },
+    };
+  }
+
   const id = idFrom(formData);
   const slug = await uniqueServiceSlug(parsed.data.slug || parsed.data.title, id ?? undefined);
 
@@ -227,6 +254,7 @@ export async function saveService(
     description: parsed.data.description,
     image: parsed.data.image || null,
     imageKey: parsed.data.imageKey || null,
+    detailContent: detail as unknown as Prisma.InputJsonValue,
     sortOrder: parsed.data.sortOrder,
     published: parsed.data.published,
   };
@@ -234,7 +262,7 @@ export async function saveService(
   if (id) {
     const existing = await prisma.service.findUnique({
       where: { id },
-      select: { imageKey: true },
+      select: { imageKey: true, detailContent: true },
     });
 
     if (!existing) {
@@ -246,12 +274,45 @@ export async function saveService(
     }
 
     await prisma.service.update({ where: { id }, data });
+
+    const nextKeys = new Set(serviceDetailImageKeys(detail));
+    const removedKeys = serviceDetailImageKeys(existing.detailContent).filter(
+      (key) => !nextKeys.has(key),
+    );
+
+    await Promise.allSettled(
+      removedKeys.map((key) => deleteUploadedFile(key)),
+    );
   } else {
     await prisma.service.create({ data });
   }
 
   revalidateContent(CACHE_TAGS.services);
   redirect("/admin/services?saved=1");
+}
+
+export async function setServicePublished(
+  id: number,
+  published: boolean,
+): Promise<{ status: "success" } | { status: "error"; message: string }> {
+  await requireAdmin();
+
+  if (!Number.isSafeInteger(id) || id <= 0) {
+    return { status: "error", message: "Service not found." };
+  }
+
+  try {
+    await prisma.service.update({
+      where: { id },
+      data: { published },
+    });
+  } catch {
+    return { status: "error", message: "Could not update this service." };
+  }
+
+  revalidateContent(CACHE_TAGS.services);
+  revalidatePath("/admin/services");
+  return { status: "success" };
 }
 
 export async function deleteService(formData: FormData): Promise<void> {
@@ -261,13 +322,18 @@ export async function deleteService(formData: FormData): Promise<void> {
 
   const existing = await prisma.service.findUnique({
     where: { id },
-    select: { imageKey: true },
+    select: { imageKey: true, detailContent: true },
   });
 
   if (!existing) redirect("/admin/services");
 
   await prisma.service.delete({ where: { id } });
   await deleteUploadedFile(existing.imageKey);
+  await Promise.allSettled(
+    serviceDetailImageKeys(existing.detailContent).map((key) =>
+      deleteUploadedFile(key),
+    ),
+  );
   revalidateContent(CACHE_TAGS.services);
   redirect("/admin/services?deleted=1");
 }

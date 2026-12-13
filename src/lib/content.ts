@@ -3,29 +3,59 @@ import "server-only";
 import { unstable_cache } from "next/cache";
 
 import { Prisma } from "@/generated/prisma/client";
+import servicesData from "@/data/service-data";
 import { CACHE_KEYS, CACHE_TAGS } from "@/lib/cache-tags";
 import { prisma } from "@/lib/prisma";
+import { resolveServiceDetailContent } from "@/lib/service-detail-content";
 import type {
   PublicFaq,
   PublicPortfolioProject,
-  PublicService,
   PublicTeamMember,
 } from "@/types/content";
+import type { ServiceDetail } from "@/types/service-detail-dt";
+import type { serviceDT } from "@/types/service-dt";
 import type { TeamDetailItem, TeamSkill } from "@/types/team-dt";
 
-const getCachedServices = unstable_cache(
-  async (): Promise<PublicService[]> => {
-    return prisma.service.findMany({
-      where: { published: true },
-      orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
-      select: {
-        id: true,
-        slug: true,
-        title: true,
-        description: true,
-        image: true,
-      },
-    });
+type ServiceRecord = {
+  id: number;
+  slug: string;
+  title: string;
+  description: string;
+  image: string | null;
+  detailContent: Prisma.JsonValue | null;
+};
+
+const getCachedServiceRecords = unstable_cache(
+  async (): Promise<ServiceRecord[]> => {
+    try {
+      return await prisma.service.findMany({
+        where: { published: true },
+        orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
+        select: {
+          id: true,
+          slug: true,
+          title: true,
+          description: true,
+          image: true,
+          detailContent: true,
+        },
+      });
+    } catch (error) {
+      // Keep builds and previews working if the database is unreachable.
+      console.warn(
+        "Could not load services from the database; using static data.",
+        error,
+      );
+
+      return servicesData.map((service) => ({
+        id: service.id,
+        slug: service.slug,
+        title: service.title,
+        description: service.description,
+        image: service.image ?? null,
+        detailContent: null,
+      }));
+    }
   },
   [CACHE_KEYS.services],
   { tags: [CACHE_TAGS.services], revalidate: 3600 },
@@ -98,16 +128,37 @@ const getCachedFaqs = unstable_cache(
   { tags: [CACHE_TAGS.faqs], revalidate: 3600 },
 );
 
-export async function getServices(): Promise<PublicService[]> {
-  return getCachedServices();
+function toServiceDetail(record: ServiceRecord, position: number): ServiceDetail {
+  const content = resolveServiceDetailContent({
+    ...record,
+    index: String(position + 1).padStart(2, "0"),
+  });
+
+  return { ...content, slug: record.slug, name: record.title };
 }
 
-export async function getServiceById(
-  id: number,
-): Promise<PublicService | null> {
-  if (!Number.isSafeInteger(id)) return null;
-  const services = await getCachedServices();
-  return services.find((service) => service.id === id) ?? null;
+export async function getServiceList(): Promise<serviceDT[]> {
+  const records = await getCachedServiceRecords();
+
+  return records.map((record) => ({
+    id: record.id,
+    slug: record.slug,
+    title: record.title,
+    description: record.description,
+    image: record.image ?? undefined,
+  }));
+}
+
+export async function getServiceDetails(): Promise<ServiceDetail[]> {
+  const records = await getCachedServiceRecords();
+  return records.map(toServiceDetail);
+}
+
+export async function getServiceDetailBySlug(
+  slug: string,
+): Promise<ServiceDetail | null> {
+  const services = await getServiceDetails();
+  return services.find((service) => service.slug === slug) ?? null;
 }
 
 export async function getTeamMembers(): Promise<PublicTeamMember[]> {

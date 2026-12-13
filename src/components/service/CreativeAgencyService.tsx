@@ -3,16 +3,23 @@
 import { ButtonArrowIcon, ServiceArrowIcon } from "@/svg";
 import { useEffect, useRef, useState } from "react";
 import servicesData from "@/data/service-data";
+import type { serviceDT } from "@/types/service-dt";
 import SmartLink from "../common/SmartLink";
 import Image from "next/image";
 import gsap from "gsap";
 
-const CreativeAgencyService = () => {
+type CreativeAgencyServiceProps = {
+  services?: serviceDT[];
+};
+
+const CreativeAgencyService = ({
+  services = servicesData,
+}: CreativeAgencyServiceProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const imageRefs = useRef<HTMLDivElement[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const displayServiceData = servicesData.slice(0, 6);
+  const displayServiceData = services.slice(0, 6);
 
   // initial + hover animation
   useEffect(() => {

@@ -30,12 +30,14 @@ export type PortfolioProjectAvgAggregateOutputType = {
   id: number | null
   homeOrder: number | null
   gridOrder: number | null
+  detailOrder: number | null
 }
 
 export type PortfolioProjectSumAggregateOutputType = {
   id: number | null
   homeOrder: number | null
   gridOrder: number | null
+  detailOrder: number | null
 }
 
 export type PortfolioProjectMinAggregateOutputType = {
@@ -49,6 +51,7 @@ export type PortfolioProjectMinAggregateOutputType = {
   category: string | null
   homeOrder: number | null
   gridOrder: number | null
+  detailOrder: number | null
   published: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -65,6 +68,7 @@ export type PortfolioProjectMaxAggregateOutputType = {
   category: string | null
   homeOrder: number | null
   gridOrder: number | null
+  detailOrder: number | null
   published: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -81,8 +85,10 @@ export type PortfolioProjectCountAggregateOutputType = {
   tags: number
   filterCategory: number
   category: number
+  detailContent: number
   homeOrder: number
   gridOrder: number
+  detailOrder: number
   published: number
   createdAt: number
   updatedAt: number
@@ -94,12 +100,14 @@ export type PortfolioProjectAvgAggregateInputType = {
   id?: true
   homeOrder?: true
   gridOrder?: true
+  detailOrder?: true
 }
 
 export type PortfolioProjectSumAggregateInputType = {
   id?: true
   homeOrder?: true
   gridOrder?: true
+  detailOrder?: true
 }
 
 export type PortfolioProjectMinAggregateInputType = {
@@ -113,6 +121,7 @@ export type PortfolioProjectMinAggregateInputType = {
   category?: true
   homeOrder?: true
   gridOrder?: true
+  detailOrder?: true
   published?: true
   createdAt?: true
   updatedAt?: true
@@ -129,6 +138,7 @@ export type PortfolioProjectMaxAggregateInputType = {
   category?: true
   homeOrder?: true
   gridOrder?: true
+  detailOrder?: true
   published?: true
   createdAt?: true
   updatedAt?: true
@@ -145,8 +155,10 @@ export type PortfolioProjectCountAggregateInputType = {
   tags?: true
   filterCategory?: true
   category?: true
+  detailContent?: true
   homeOrder?: true
   gridOrder?: true
+  detailOrder?: true
   published?: true
   createdAt?: true
   updatedAt?: true
@@ -250,8 +262,10 @@ export type PortfolioProjectGroupByOutputType = {
   tags: string[]
   filterCategory: string[]
   category: string | null
+  detailContent: runtime.JsonValue | null
   homeOrder: number | null
   gridOrder: number | null
+  detailOrder: number | null
   published: boolean
   createdAt: Date
   updatedAt: Date
@@ -291,8 +305,10 @@ export type PortfolioProjectWhereInput = {
   tags?: Prisma.StringNullableListFilter<"PortfolioProject">
   filterCategory?: Prisma.StringNullableListFilter<"PortfolioProject">
   category?: Prisma.StringNullableFilter<"PortfolioProject"> | string | null
+  detailContent?: Prisma.JsonNullableFilter<"PortfolioProject">
   homeOrder?: Prisma.IntNullableFilter<"PortfolioProject"> | number | null
   gridOrder?: Prisma.IntNullableFilter<"PortfolioProject"> | number | null
+  detailOrder?: Prisma.IntNullableFilter<"PortfolioProject"> | number | null
   published?: Prisma.BoolFilter<"PortfolioProject"> | boolean
   createdAt?: Prisma.DateTimeFilter<"PortfolioProject"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PortfolioProject"> | Date | string
@@ -309,8 +325,10 @@ export type PortfolioProjectOrderByWithRelationInput = {
   tags?: Prisma.SortOrder
   filterCategory?: Prisma.SortOrder
   category?: Prisma.SortOrderInput | Prisma.SortOrder
+  detailContent?: Prisma.SortOrderInput | Prisma.SortOrder
   homeOrder?: Prisma.SortOrderInput | Prisma.SortOrder
   gridOrder?: Prisma.SortOrderInput | Prisma.SortOrder
+  detailOrder?: Prisma.SortOrderInput | Prisma.SortOrder
   published?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -330,8 +348,10 @@ export type PortfolioProjectWhereUniqueInput = Prisma.AtLeast<{
   tags?: Prisma.StringNullableListFilter<"PortfolioProject">
   filterCategory?: Prisma.StringNullableListFilter<"PortfolioProject">
   category?: Prisma.StringNullableFilter<"PortfolioProject"> | string | null
+  detailContent?: Prisma.JsonNullableFilter<"PortfolioProject">
   homeOrder?: Prisma.IntNullableFilter<"PortfolioProject"> | number | null
   gridOrder?: Prisma.IntNullableFilter<"PortfolioProject"> | number | null
+  detailOrder?: Prisma.IntNullableFilter<"PortfolioProject"> | number | null
   published?: Prisma.BoolFilter<"PortfolioProject"> | boolean
   createdAt?: Prisma.DateTimeFilter<"PortfolioProject"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PortfolioProject"> | Date | string
@@ -348,8 +368,10 @@ export type PortfolioProjectOrderByWithAggregationInput = {
   tags?: Prisma.SortOrder
   filterCategory?: Prisma.SortOrder
   category?: Prisma.SortOrderInput | Prisma.SortOrder
+  detailContent?: Prisma.SortOrderInput | Prisma.SortOrder
   homeOrder?: Prisma.SortOrderInput | Prisma.SortOrder
   gridOrder?: Prisma.SortOrderInput | Prisma.SortOrder
+  detailOrder?: Prisma.SortOrderInput | Prisma.SortOrder
   published?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -374,8 +396,10 @@ export type PortfolioProjectScalarWhereWithAggregatesInput = {
   tags?: Prisma.StringNullableListFilter<"PortfolioProject">
   filterCategory?: Prisma.StringNullableListFilter<"PortfolioProject">
   category?: Prisma.StringNullableWithAggregatesFilter<"PortfolioProject"> | string | null
+  detailContent?: Prisma.JsonNullableWithAggregatesFilter<"PortfolioProject">
   homeOrder?: Prisma.IntNullableWithAggregatesFilter<"PortfolioProject"> | number | null
   gridOrder?: Prisma.IntNullableWithAggregatesFilter<"PortfolioProject"> | number | null
+  detailOrder?: Prisma.IntNullableWithAggregatesFilter<"PortfolioProject"> | number | null
   published?: Prisma.BoolWithAggregatesFilter<"PortfolioProject"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"PortfolioProject"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"PortfolioProject"> | Date | string
@@ -391,8 +415,10 @@ export type PortfolioProjectCreateInput = {
   tags?: Prisma.PortfolioProjectCreatetagsInput | string[]
   filterCategory?: Prisma.PortfolioProjectCreatefilterCategoryInput | string[]
   category?: string | null
+  detailContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   homeOrder?: number | null
   gridOrder?: number | null
+  detailOrder?: number | null
   published?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -409,8 +435,10 @@ export type PortfolioProjectUncheckedCreateInput = {
   tags?: Prisma.PortfolioProjectCreatetagsInput | string[]
   filterCategory?: Prisma.PortfolioProjectCreatefilterCategoryInput | string[]
   category?: string | null
+  detailContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   homeOrder?: number | null
   gridOrder?: number | null
+  detailOrder?: number | null
   published?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -426,8 +454,10 @@ export type PortfolioProjectUpdateInput = {
   tags?: Prisma.PortfolioProjectUpdatetagsInput | string[]
   filterCategory?: Prisma.PortfolioProjectUpdatefilterCategoryInput | string[]
   category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   homeOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   gridOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  detailOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -444,8 +474,10 @@ export type PortfolioProjectUncheckedUpdateInput = {
   tags?: Prisma.PortfolioProjectUpdatetagsInput | string[]
   filterCategory?: Prisma.PortfolioProjectUpdatefilterCategoryInput | string[]
   category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   homeOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   gridOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  detailOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -462,8 +494,10 @@ export type PortfolioProjectCreateManyInput = {
   tags?: Prisma.PortfolioProjectCreatetagsInput | string[]
   filterCategory?: Prisma.PortfolioProjectCreatefilterCategoryInput | string[]
   category?: string | null
+  detailContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   homeOrder?: number | null
   gridOrder?: number | null
+  detailOrder?: number | null
   published?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -479,8 +513,10 @@ export type PortfolioProjectUpdateManyMutationInput = {
   tags?: Prisma.PortfolioProjectUpdatetagsInput | string[]
   filterCategory?: Prisma.PortfolioProjectUpdatefilterCategoryInput | string[]
   category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   homeOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   gridOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  detailOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -497,8 +533,10 @@ export type PortfolioProjectUncheckedUpdateManyInput = {
   tags?: Prisma.PortfolioProjectUpdatetagsInput | string[]
   filterCategory?: Prisma.PortfolioProjectUpdatefilterCategoryInput | string[]
   category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   homeOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   gridOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  detailOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -523,8 +561,10 @@ export type PortfolioProjectCountOrderByAggregateInput = {
   tags?: Prisma.SortOrder
   filterCategory?: Prisma.SortOrder
   category?: Prisma.SortOrder
+  detailContent?: Prisma.SortOrder
   homeOrder?: Prisma.SortOrder
   gridOrder?: Prisma.SortOrder
+  detailOrder?: Prisma.SortOrder
   published?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -534,6 +574,7 @@ export type PortfolioProjectAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   homeOrder?: Prisma.SortOrder
   gridOrder?: Prisma.SortOrder
+  detailOrder?: Prisma.SortOrder
 }
 
 export type PortfolioProjectMaxOrderByAggregateInput = {
@@ -547,6 +588,7 @@ export type PortfolioProjectMaxOrderByAggregateInput = {
   category?: Prisma.SortOrder
   homeOrder?: Prisma.SortOrder
   gridOrder?: Prisma.SortOrder
+  detailOrder?: Prisma.SortOrder
   published?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -563,6 +605,7 @@ export type PortfolioProjectMinOrderByAggregateInput = {
   category?: Prisma.SortOrder
   homeOrder?: Prisma.SortOrder
   gridOrder?: Prisma.SortOrder
+  detailOrder?: Prisma.SortOrder
   published?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -572,6 +615,7 @@ export type PortfolioProjectSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   homeOrder?: Prisma.SortOrder
   gridOrder?: Prisma.SortOrder
+  detailOrder?: Prisma.SortOrder
 }
 
 export type PortfolioProjectCreatetagsInput = {
@@ -613,8 +657,10 @@ export type PortfolioProjectSelect<ExtArgs extends runtime.Types.Extensions.Inte
   tags?: boolean
   filterCategory?: boolean
   category?: boolean
+  detailContent?: boolean
   homeOrder?: boolean
   gridOrder?: boolean
+  detailOrder?: boolean
   published?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -631,8 +677,10 @@ export type PortfolioProjectSelectCreateManyAndReturn<ExtArgs extends runtime.Ty
   tags?: boolean
   filterCategory?: boolean
   category?: boolean
+  detailContent?: boolean
   homeOrder?: boolean
   gridOrder?: boolean
+  detailOrder?: boolean
   published?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -649,8 +697,10 @@ export type PortfolioProjectSelectUpdateManyAndReturn<ExtArgs extends runtime.Ty
   tags?: boolean
   filterCategory?: boolean
   category?: boolean
+  detailContent?: boolean
   homeOrder?: boolean
   gridOrder?: boolean
+  detailOrder?: boolean
   published?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -667,14 +717,16 @@ export type PortfolioProjectSelectScalar = {
   tags?: boolean
   filterCategory?: boolean
   category?: boolean
+  detailContent?: boolean
   homeOrder?: boolean
   gridOrder?: boolean
+  detailOrder?: boolean
   published?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type PortfolioProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "title" | "subtitle" | "year" | "image" | "imageKey" | "tags" | "filterCategory" | "category" | "homeOrder" | "gridOrder" | "published" | "createdAt" | "updatedAt", ExtArgs["result"]["portfolioProject"]>
+export type PortfolioProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "title" | "subtitle" | "year" | "image" | "imageKey" | "tags" | "filterCategory" | "category" | "detailContent" | "homeOrder" | "gridOrder" | "detailOrder" | "published" | "createdAt" | "updatedAt", ExtArgs["result"]["portfolioProject"]>
 
 export type $PortfolioProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "PortfolioProject"
@@ -690,8 +742,10 @@ export type $PortfolioProjectPayload<ExtArgs extends runtime.Types.Extensions.In
     tags: string[]
     filterCategory: string[]
     category: string | null
+    detailContent: runtime.JsonValue | null
     homeOrder: number | null
     gridOrder: number | null
+    detailOrder: number | null
     published: boolean
     createdAt: Date
     updatedAt: Date
@@ -1128,8 +1182,10 @@ export interface PortfolioProjectFieldRefs {
   readonly tags: Prisma.FieldRef<"PortfolioProject", 'String[]'>
   readonly filterCategory: Prisma.FieldRef<"PortfolioProject", 'String[]'>
   readonly category: Prisma.FieldRef<"PortfolioProject", 'String'>
+  readonly detailContent: Prisma.FieldRef<"PortfolioProject", 'Json'>
   readonly homeOrder: Prisma.FieldRef<"PortfolioProject", 'Int'>
   readonly gridOrder: Prisma.FieldRef<"PortfolioProject", 'Int'>
+  readonly detailOrder: Prisma.FieldRef<"PortfolioProject", 'Int'>
   readonly published: Prisma.FieldRef<"PortfolioProject", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"PortfolioProject", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"PortfolioProject", 'DateTime'>

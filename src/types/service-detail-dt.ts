@@ -1,14 +1,8 @@
-export type ServiceSlug =
-    | "branding"
-    | "ui-ux-design"
-    | "development"
-    | "social-media"
-    | "ai-solutions"
-    | "video-editing";
-
 export interface ServiceDetailImage {
     src: string;
     alt: string;
+    /** UploadThing key, present only for images uploaded through the admin. */
+    key?: string;
 }
 
 export interface ServiceProcessStep {
@@ -26,10 +20,12 @@ export interface ServiceFaq {
     answer: string;
 }
 
-export interface ServiceDetail {
-    slug: ServiceSlug;
+/**
+ * The portion of a service detail page that is edited in the admin.
+ * Slug and name live on the `Service` row itself.
+ */
+export interface ServiceDetailContent {
     index: string;
-    name: string;
     metaTitle: string;
     metaDescription: string;
     keywords: string[];
@@ -71,4 +67,9 @@ export interface ServiceDetail {
         description: string;
         buttonLabel: string;
     };
+}
+
+export interface ServiceDetail extends ServiceDetailContent {
+    slug: string;
+    name: string;
 }

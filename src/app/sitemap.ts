@@ -2,13 +2,13 @@ import type { MetadataRoute } from "next";
 
 import { absoluteUrl } from "@/lib/seo";
 import { siteConfig } from "@/config/site";
-import { serviceDetailsData } from "@/data/service-details-data";
+import { getServiceDetails } from "@/lib/content";
 import portfolioProjects from "@/data/portfolio-projects";
 import { teamData } from "@/data/team-data";
 
 const lastModified = new Date();
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const staticRoutes: MetadataRoute.Sitemap = [
         {
             url: siteConfig.url,
@@ -54,16 +54,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
     ];
 
-    const serviceRoutes: MetadataRoute.Sitemap = serviceDetailsData.map(
+    const services = await getServiceDetails();
+
+    const serviceRoutes: MetadataRoute.Sitemap = services.map(
         (service) => ({
             url: absoluteUrl(`/services/${service.slug}`),
             lastModified,
             changeFrequency: "monthly",
             priority: 0.8,
             images: [
-                absoluteUrl(service.hero.image.src),
-                absoluteUrl(service.banner.src),
-            ],
+                service.hero.image.src,
+                service.banner.src,
+            ].filter((src): src is string => Boolean(src)).map(absoluteUrl),
         })
     );
 

@@ -69,6 +69,7 @@ export type ServiceCountAggregateOutputType = {
   description: number
   image: number
   imageKey: number
+  detailContent: number
   sortOrder: number
   published: number
   createdAt: number
@@ -120,6 +121,7 @@ export type ServiceCountAggregateInputType = {
   description?: true
   image?: true
   imageKey?: true
+  detailContent?: true
   sortOrder?: true
   published?: true
   createdAt?: true
@@ -220,6 +222,7 @@ export type ServiceGroupByOutputType = {
   description: string
   image: string | null
   imageKey: string | null
+  detailContent: runtime.JsonValue | null
   sortOrder: number
   published: boolean
   createdAt: Date
@@ -256,6 +259,7 @@ export type ServiceWhereInput = {
   description?: Prisma.StringFilter<"Service"> | string
   image?: Prisma.StringNullableFilter<"Service"> | string | null
   imageKey?: Prisma.StringNullableFilter<"Service"> | string | null
+  detailContent?: Prisma.JsonNullableFilter<"Service">
   sortOrder?: Prisma.IntFilter<"Service"> | number
   published?: Prisma.BoolFilter<"Service"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Service"> | Date | string
@@ -269,6 +273,7 @@ export type ServiceOrderByWithRelationInput = {
   description?: Prisma.SortOrder
   image?: Prisma.SortOrderInput | Prisma.SortOrder
   imageKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  detailContent?: Prisma.SortOrderInput | Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   published?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -285,6 +290,7 @@ export type ServiceWhereUniqueInput = Prisma.AtLeast<{
   description?: Prisma.StringFilter<"Service"> | string
   image?: Prisma.StringNullableFilter<"Service"> | string | null
   imageKey?: Prisma.StringNullableFilter<"Service"> | string | null
+  detailContent?: Prisma.JsonNullableFilter<"Service">
   sortOrder?: Prisma.IntFilter<"Service"> | number
   published?: Prisma.BoolFilter<"Service"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Service"> | Date | string
@@ -298,6 +304,7 @@ export type ServiceOrderByWithAggregationInput = {
   description?: Prisma.SortOrder
   image?: Prisma.SortOrderInput | Prisma.SortOrder
   imageKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  detailContent?: Prisma.SortOrderInput | Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   published?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -319,6 +326,7 @@ export type ServiceScalarWhereWithAggregatesInput = {
   description?: Prisma.StringWithAggregatesFilter<"Service"> | string
   image?: Prisma.StringNullableWithAggregatesFilter<"Service"> | string | null
   imageKey?: Prisma.StringNullableWithAggregatesFilter<"Service"> | string | null
+  detailContent?: Prisma.JsonNullableWithAggregatesFilter<"Service">
   sortOrder?: Prisma.IntWithAggregatesFilter<"Service"> | number
   published?: Prisma.BoolWithAggregatesFilter<"Service"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Service"> | Date | string
@@ -331,6 +339,7 @@ export type ServiceCreateInput = {
   description: string
   image?: string | null
   imageKey?: string | null
+  detailContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   sortOrder?: number
   published?: boolean
   createdAt?: Date | string
@@ -344,6 +353,7 @@ export type ServiceUncheckedCreateInput = {
   description: string
   image?: string | null
   imageKey?: string | null
+  detailContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   sortOrder?: number
   published?: boolean
   createdAt?: Date | string
@@ -356,6 +366,7 @@ export type ServiceUpdateInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -369,6 +380,7 @@ export type ServiceUncheckedUpdateInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -382,6 +394,7 @@ export type ServiceCreateManyInput = {
   description: string
   image?: string | null
   imageKey?: string | null
+  detailContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   sortOrder?: number
   published?: boolean
   createdAt?: Date | string
@@ -394,6 +407,7 @@ export type ServiceUpdateManyMutationInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -407,6 +421,7 @@ export type ServiceUncheckedUpdateManyInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -420,6 +435,7 @@ export type ServiceCountOrderByAggregateInput = {
   description?: Prisma.SortOrder
   image?: Prisma.SortOrder
   imageKey?: Prisma.SortOrder
+  detailContent?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   published?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -479,6 +495,7 @@ export type ServiceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   description?: boolean
   image?: boolean
   imageKey?: boolean
+  detailContent?: boolean
   sortOrder?: boolean
   published?: boolean
   createdAt?: boolean
@@ -492,6 +509,7 @@ export type ServiceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   description?: boolean
   image?: boolean
   imageKey?: boolean
+  detailContent?: boolean
   sortOrder?: boolean
   published?: boolean
   createdAt?: boolean
@@ -505,6 +523,7 @@ export type ServiceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   description?: boolean
   image?: boolean
   imageKey?: boolean
+  detailContent?: boolean
   sortOrder?: boolean
   published?: boolean
   createdAt?: boolean
@@ -518,13 +537,14 @@ export type ServiceSelectScalar = {
   description?: boolean
   image?: boolean
   imageKey?: boolean
+  detailContent?: boolean
   sortOrder?: boolean
   published?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ServiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "title" | "description" | "image" | "imageKey" | "sortOrder" | "published" | "createdAt" | "updatedAt", ExtArgs["result"]["service"]>
+export type ServiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "title" | "description" | "image" | "imageKey" | "detailContent" | "sortOrder" | "published" | "createdAt" | "updatedAt", ExtArgs["result"]["service"]>
 
 export type $ServicePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Service"
@@ -536,6 +556,7 @@ export type $ServicePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     description: string
     image: string | null
     imageKey: string | null
+    detailContent: runtime.JsonValue | null
     sortOrder: number
     published: boolean
     createdAt: Date
@@ -969,6 +990,7 @@ export interface ServiceFieldRefs {
   readonly description: Prisma.FieldRef<"Service", 'String'>
   readonly image: Prisma.FieldRef<"Service", 'String'>
   readonly imageKey: Prisma.FieldRef<"Service", 'String'>
+  readonly detailContent: Prisma.FieldRef<"Service", 'Json'>
   readonly sortOrder: Prisma.FieldRef<"Service", 'Int'>
   readonly published: Prisma.FieldRef<"Service", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Service", 'DateTime'>

@@ -5,6 +5,12 @@ const nextConfig: NextConfig = {
     images: {
         formats: ["image/avif", "image/webp"],
         minimumCacheTTL: 60 * 60 * 24 * 30,
+        remotePatterns: [
+            // UploadThing serves uploaded admin images from these hosts.
+            { protocol: "https", hostname: "**.ufs.sh" },
+            { protocol: "https", hostname: "ufs.sh" },
+            { protocol: "https", hostname: "utfs.io" },
+        ],
     },
     experimental: {
         globalNotFound: true,

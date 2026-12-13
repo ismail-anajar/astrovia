@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { ArrowLeftIcon } from "lucide-react";
+import { ArrowLeftIcon, ExternalLinkIcon, SaveIcon } from "lucide-react";
 
 import PageHeader from "@/components/admin/PageHeader";
 import { Button } from "@/components/admin/ui/button";
-import { Card, CardContent } from "@/components/admin/ui/card";
 import ServiceForm from "@/components/admin/ServiceForm";
 import { getAdminService } from "@/lib/admin-data";
+import { resolveServiceDetailContent } from "@/lib/service-detail-content";
 
 export const metadata = { title: "Edit Service" };
 
@@ -21,36 +21,60 @@ export default async function EditServicePage({
 
   if (!service) notFound();
 
+  const detail = resolveServiceDetailContent({
+    slug: service.slug,
+    title: service.title,
+    description: service.description,
+    image: service.image,
+    detailContent: service.detailContent,
+  });
+
   return (
     <>
       <PageHeader
         title="Edit service"
-        description="Changes appear on the public site immediately."
+        description="Changes appear on the public site as soon as you save."
       >
         <Button
           variant="outline"
+          nativeButton={false}
           render={<Link href="/admin/services" />}
         >
           <ArrowLeftIcon />
-          Back to services
+          Back
+        </Button>
+        <Button
+          variant="outline"
+          nativeButton={false}
+          render={
+            <Link
+              href={`/services/${service.slug}`}
+              target="_blank"
+              rel="noreferrer"
+            />
+          }
+        >
+          <ExternalLinkIcon />
+          View page
+        </Button>
+        <Button type="submit" form="service-form">
+          <SaveIcon />
+          Save service
         </Button>
       </PageHeader>
-      <Card>
-        <CardContent>
-          <ServiceForm
-            defaultValues={{
-              id: service.id,
-              title: service.title,
-              slug: service.slug,
-              description: service.description,
-              image: service.image,
-              imageKey: service.imageKey,
-              sortOrder: service.sortOrder,
-              published: service.published,
-            }}
-          />
-        </CardContent>
-      </Card>
+      <ServiceForm
+        defaultValues={{
+          id: service.id,
+          title: service.title,
+          slug: service.slug,
+          description: service.description,
+          image: service.image,
+          imageKey: service.imageKey,
+          sortOrder: service.sortOrder,
+          published: service.published,
+          detail,
+        }}
+      />
     </>
   );
 }

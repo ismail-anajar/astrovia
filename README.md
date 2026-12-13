@@ -13,7 +13,7 @@
 
 ---
 
-Astrovia is a responsive, animation-rich marketing site for a creative agency. It includes a hero, services, portfolio, team, FAQ, and contact pages, with GSAP-powered motion, smooth scrolling, and a custom cursor.
+Astrovia is a responsive, animation-rich marketing site for a creative agency. It includes a hero, services, portfolio, team, FAQ, and contact pages, with GSAP-powered motion, smooth scrolling, and a custom cursor. Services replace the older static detail pages with structured, admin-editable detail content stored in PostgreSQL.
 
 ## Contents
 
@@ -34,9 +34,10 @@ Astrovia is a responsive, animation-rich marketing site for a creative agency. I
 - Animated hero, scroll effects, and smooth scrolling
 - Custom cursor and interactive portfolio gallery
 - Service, team, and portfolio detail pages
+- Structured service-page editor in the admin: hero, banner, process, offerings, FAQ, closing CTA, and SEO fields
 - Off-canvas navigation and search panel
 - Client-side validated contact form that sends inquiries through Resend
-- Hidden admin area for services, team, portfolio, FAQs, and inquiries with two-step authentication
+- Hidden admin area for services, team, portfolio, FAQs, and inquiries with two-step authentication and image uploads
 - Per-page metadata, canonical URLs, Open Graph/Twitter cards, JSON-LD structured data, `sitemap.xml`, `robots.txt`, and a generated social image
 - `llms.txt` and `llms-full.txt` knowledge files for AI search and assistant crawlers
 
@@ -46,9 +47,12 @@ Astrovia is a responsive, animation-rich marketing site for a creative agency. I
 | --- | --- |
 | Framework | Next.js 16 (App Router, Turbopack), React 19 |
 | Language | TypeScript 5 |
-| Styling | Sass/SCSS, Bootstrap 5, Font Awesome Pro |
+| Styling | Sass/SCSS, Bootstrap 5, Font Awesome Pro, Tailwind CSS in the admin |
+| Admin UI | Base UI, shadcn-style components, Lucide icons |
+| Data | Prisma 7 + Neon PostgreSQL |
 | Animation | GSAP + ScrollSmoother, Swiper, Framer Motion |
 | Forms | React Hook Form, React Toastify |
+| Uploads | UploadThing (admin images converted to WebP in the browser) |
 | Email | Resend |
 | Media | Next Image, React Photo View |
 | Fonts | Inter and Jost via `next/font`, Sequel Sans locally |
@@ -100,12 +104,14 @@ To test before verifying a domain, use `Astrovia Website <onboarding@resend.dev>
 
 ```text
 src/
-├── app/          App Router pages, layouts, and global styles
-├── components/   Page sections and reusable UI
+├── app/          App Router pages, layouts, API routes, and global styles
+├── components/   Page sections, admin UI, and reusable components
 ├── layouts/      Headers, footers, and shell components
-├── data/         Static content: portfolio, team, services, FAQ, etc.
+├── data/         Static fallback content: portfolio, team, services, FAQ, etc.
 ├── emails/       HTML email templates
+├── generated/    Generated Prisma client (do not edit by hand)
 ├── hooks/        GSAP, cursor, menu, and scroll hooks
+├── lib/          Content queries, auth, SEO/schema, and shared helpers
 ├── provider/     Client-side app providers
 ├── svg/          Icon components
 ├── types/        Shared TypeScript types
@@ -122,7 +128,7 @@ public/
 | `/` | Home |
 | `/about-us` | About |
 | `/services` | Services |
-| `/services/[slug]` | Service detail |
+| `/services/[slug]` | Service detail, rendered from admin-managed content |
 | `/portfolio` | Portfolio |
 | `/portfolio/[slug]` | Project detail |
 | `/team` | Team |
@@ -148,18 +154,22 @@ The admin is never linked from the public site. Its entry point is `/admin-acces
 
 Sign-in uses two factors. The password is verified first; then Resend emails a one-time 6-digit code that expires after 10 minutes, can be used once, allows five attempts, and is rate-limited per account. Without a valid session, every `/admin/*` URL returns a real 404 instead of redirecting, so the panel stays invisible to visitors. Sessions are `httpOnly` cookies backed by the `AdminSession` table.
 
+The admin manages the public site's content. Services have a two-column editor: basics, cover image, publish state, and a structured detail-page editor with hero, banner, process, offerings, FAQ, closing CTA, and SEO sections. The services table also has an inline publish switch for taking a service live or back to draft without opening the editor. Detail sections are stored as JSON in `Service.detailContent`. Sections with no content are hidden on the public page. The original six services keep their static copy from `src/data/service-details-data.ts` until an admin saves them; new services derive fallback copy from their title, description, and cover image. Uploads are compressed to WebP in the browser and stored through UploadThing.
+
 Before using the admin:
 
 ```bash
-npx prisma migrate deploy
+npx prisma db push
 npx prisma db seed
 ```
+
+This database has no Prisma migration history, so `npx prisma migrate deploy` is not the workflow here. The SQL file under `prisma/migrations/` records the detail-content columns for reference.
 
 `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD`, `RESEND_API_KEY`, and `CONTACT_FROM_EMAIL` must be set. The Resend sender domain must be verified; while testing, `onboarding@resend.dev` can only send to the email address on the Resend account.
 
 ## Customization
 
-- **Content** — update the files in `src/data/` and the page sections in `src/components/`.
+- **Content** — manage services, team, portfolio projects, FAQs, and inquiries in `/admin`. Static files in `src/data/` remain as fallbacks for the seeded services and as template copy. Public pages read through `src/lib/content.ts`.
 - **Navigation** — edit `src/data/MenuRenderer/menu-light.ts`.
 - **Styles** — global styles live in `src/app/globals.scss`; theme, component, and layout partials live in `public/assets/scss/`.
 - **Metadata** — page titles and descriptions are defined in each `page.tsx` or `layout.tsx` with the `pageMetadata` helper in `src/lib/seo.ts`. Business details live in `src/config/site.ts`; structured data builders live in `src/lib/schema.ts`.
@@ -170,9 +180,9 @@ npx prisma db seed
 The site ships with the technical foundation search engines and LLM products need:
 
 - **Canonical metadata** — every route has a unique title, description, canonical URL, Open Graph image, and Twitter card. Shared defaults live in `src/lib/seo.ts`.
-- **Structured data** — Organization, ProfessionalService, WebSite, WebPage, Service, FAQPage, CreativeWork, Person, ItemList, and BreadcrumbList JSON-LD are generated from the same static data as the pages. See `src/lib/schema.ts`.
+- **Structured data** — Organization, ProfessionalService, WebSite, WebPage, Service, FAQPage, CreativeWork, Person, ItemList, and BreadcrumbList JSON-LD are generated from the shared content layer (database records with static fallbacks). See `src/lib/schema.ts`.
 - **Crawl files** — `src/app/sitemap.ts` and `src/app/robots.ts` generate `/sitemap.xml` and `/robots.txt`. The robots policy explicitly allows major AI crawlers (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, and others).
-- **LLM knowledge files** — `/llms.txt` is a short, link-rich brief; `/llms-full.txt` contains expanded service, process, FAQ, and case-study details. Both are generated from local data by `src/lib/llms.ts`.
+- **LLM knowledge files** — `/llms.txt` is a short, link-rich brief; `/llms-full.txt` contains expanded service, process, FAQ, and case-study details. Both are generated from the shared content layer by `src/lib/llms.ts`.
 - **Social image** — `/og` generates a branded 1200×630 card with `next/og`. Service pages use their own cover in `public/assets/img/og/services/`, and project pages use their project cover in `public/assets/img/og/projects/`, so shared links never fall back to the generic card. Regenerate those files if the source image changes.
 - **Entity consistency** — name, description, email, location, services, and social profiles come from `src/config/site.ts`. Update that file when business details change.
 - **Internal linking** — navigation and footer links point at canonical routes, and legacy template URLs permanently redirect in `next.config.ts`.
@@ -191,7 +201,7 @@ Technical SEO gets a site indexed; it cannot guarantee the #1 result. To compete
 
 ## Deployment
 
-The project is ready for [Vercel](https://vercel.com/new). Import the repository, keep the default Next.js settings, and deploy. Add `DATABASE_URL`, `UPLOADTHING_TOKEN`, `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`, `SEED_ADMIN_EMAIL`, and `SEED_ADMIN_PASSWORD` to the project's environment variables. Also set `NEXT_PUBLIC_SITE_URL` to the production domain, then run `npx prisma migrate deploy` and `npx prisma db seed` once against the production database.
+The project is ready for [Vercel](https://vercel.com/new). Import the repository, keep the default Next.js settings, and deploy. Add `DATABASE_URL`, `UPLOADTHING_TOKEN`, `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`, `SEED_ADMIN_EMAIL`, and `SEED_ADMIN_PASSWORD` to the project's environment variables. Also set `NEXT_PUBLIC_SITE_URL` to the production domain, then run `npx prisma db push` and `npx prisma db seed` once against the production database.
 
 For a Node.js host:
 

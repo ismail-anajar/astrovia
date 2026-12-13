@@ -13,7 +13,8 @@ Baseline before your changes: `npm run lint`, `npx tsc --noEmit`, and `npm run b
 
 ## Routes and layouts
 
-- Routes are in `src/app`; route-group names are not in URLs. Live routes: `/`, `/about-us`, `/contact`, `/services`, `/team`, `/team-details`, `/faq`, `/portfolio`, `/portfolio-details`, `/service-details`, `/404`, plus `[id]` variants under the details routes. Unknown URLs use `src/app/not-found.tsx`.
+- Routes are in `src/app`; route-group names are not in URLs. Live public routes: `/`, `/about-us`, `/contact`, `/services`, `/services/[slug]`, `/team`, `/team-details`, `/team-details/[slug]`, `/faq`, `/portfolio`, `/portfolio/[slug]`, `/portfolio-details`, `/service-details`, `/404`. Unknown URLs use `src/app/not-found.tsx`.
+- Admin routes live under `src/app/(admin)/admin`: `/admin-access`, `/admin-access/verify`, and protected `/admin/*` pages for dashboard, services, team, portfolio, FAQs, and inquiries. `/admin` is the dashboard when authenticated; unauthenticated requests redirect to `/admin-access` (public `/admin/*` URLs render a 404).
 - `src/app/layout.tsx` already renders the whole shell: providers, cursor, smooth-scroll wrapper, `PageHeader`, and `CreativeAgencyFooter`.
 - Most `(light)` section layouts (`about-us`, `contact`, `services`, `team`, `team-details`, `404`, `portfolio-details`, `service-details`) repeat that shell with `BrandingStudioFooter` and `BootstrapLoader`. Those pages currently render duplicate headers, footers, cursors, and smooth-scroll wrappers (verified on `/contact`). New routes should inherit the root shell; do not copy a nested layout unless you intend the duplication.
 - `/faq` and `/portfolio` have no nested layout and inherit the root shell only.
@@ -24,7 +25,7 @@ Baseline before your changes: `npm run lint`, `npx tsc --noEmit`, and `npm run b
 
 - `src/app/globals.scss` is the global style entrypoint. It forwards `public/assets/css/{bootstrap.min,spacing,font-awesome-pro}.css` and `public/assets/scss/main.scss`, which forwards `theme`, `components`, and `layout`.
 - Template SCSS lives under `public/assets/scss/**`, not `src/`. Add partials there and wire them into the relevant `index.scss`; there are no CSS modules.
-- Images are local under `public/assets/...` and referenced as `/assets/...`. `next.config.ts` has no `images.remotePatterns`, so remote `next/image` sources need config first.
+- Images are local under `public/assets/...` and referenced as `/assets/...`. `next.config.ts` allows UploadThing's remote hosts for admin-uploaded images; add other remote `next/image` sources to `images.remotePatterns` first.
 - Bootstrap JS is lazy-loaded only by `src/layouts/BootstrapLoader.tsx`; nested layouts use it, the root layout does not.
 
 ## Animation and client behavior
@@ -35,10 +36,20 @@ Baseline before your changes: `npm run lint`, `npx tsc --noEmit`, and `npm run b
 
 ## Content and state
 
-- Content is static in `src/data/*`; there is no CMS, API route, or database. The contact forms use `react-hook-form` and only show a success toast; no request is sent.
+- Public content is database-backed through Prisma + Neon and edited in `/admin`. `src/lib/content.ts` caches queries and falls back to `src/data/*` when the database is unreachable.
+- Service detail sections are stored as JSON in `Service.detailContent`; portfolio detail sections use `PortfolioProject.detailContent` and `detailOrder`. Parse/default helpers live in `src/lib/service-detail-content.ts`.
+- The six seeded services fall back to `src/data/service-details-data.ts` until an admin saves them. New services derive fallback hero/SEO copy from title, description, and cover image.
+- The contact form posts to `src/app/api/contact/route.ts`, which sends the inquiry through Resend. It does not only show a toast.
 - `src/data/MenuRenderer/menu-light.ts` points at non-existent template routes (`/service`, `/about-me`, `/contact-us`, `/pricing`, ...); footer quick links are `#` placeholders. Use the live routes above when touching navigation.
 - Dark-theme logic (`darkMenu`, `SmartLink`'s `/dark` prefix, `useHeaderMenu`) and many shop/product/blog/career components are unused leftovers.
 - Branding, metadata titles, footer strings, and emails use Astrovia Agency.
+
+## Admin
+
+- Admin UI lives in `src/components/admin` and uses Tailwind + Base UI, not the public SCSS. `src/styles/admin.css` scopes Tailwind with `@source "../app/(admin)"` and `@source "../components/admin"`.
+- Auth is in `src/lib/auth.ts`: password first, then a 6-digit Resend code, then a database-backed `httpOnly` session. Unauthenticated `/admin/*` requests render a 404.
+- Content server actions are in `src/app/(admin)/admin/actions/content.ts`; after writes they call `revalidateTag`/`revalidatePath`. Image uploads go through UploadThing and are converted to WebP in the browser (`src/lib/image-webp.ts`).
+- Use `npx prisma db push` for schema changes. The existing database has no `_prisma_migrations` history, so do not run `npx prisma migrate deploy` against it. `prisma/migrations/` keeps a reference SQL file only.
 
 ## Do not trust
 

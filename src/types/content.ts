@@ -1,13 +1,5 @@
 import type { TeamDetailItem, TeamSkill } from "@/types/team-dt";
 
-export type PublicService = {
-  id: number;
-  slug: string;
-  title: string;
-  description: string;
-  image: string | null;
-};
-
 export type PublicTeamMember = {
   id: number;
   slug: string;

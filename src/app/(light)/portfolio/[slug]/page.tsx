@@ -7,7 +7,7 @@ import portfolioProjects, {
     getNextPortfolioProject,
     getPortfolioProject,
 } from "@/data/portfolio-projects";
-import { serviceDetailsData } from "@/data/service-details-data";
+import { getServiceDetails } from "@/lib/content";
 import JsonLd from "@/components/seo/JsonLd";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, creativeWorkSchema, webPageSchema } from "@/lib/schema";
@@ -75,7 +75,8 @@ const ProjectPage = async ({ params }: ProjectPageProps) => {
     const nextNumber = String(nextIndex + 1).padStart(2, "0");
 
     const relatedServiceSlugs = new Set(project.filters);
-    const relatedServices = serviceDetailsData.filter((service) =>
+    const services = await getServiceDetails();
+    const relatedServices = services.filter((service) =>
         relatedServiceSlugs.has(service.slug)
     );
 

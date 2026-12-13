@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Fragment } from "react";
 
 import { ExternalLinkIcon } from "lucide-react";
 
@@ -52,21 +53,23 @@ export default function AdminHeader() {
             const last = index === crumbs.length - 1;
 
             return (
-              <BreadcrumbItem key={crumb.href}>
-                {last ? (
-                  <BreadcrumbPage className="truncate">
-                    {crumb.label}
-                  </BreadcrumbPage>
-                ) : (
-                  <BreadcrumbLink
-                    render={<Link href={crumb.href} />}
-                    className="truncate"
-                  >
-                    {crumb.label}
-                  </BreadcrumbLink>
-                )}
+              <Fragment key={crumb.href}>
+                <BreadcrumbItem>
+                  {last ? (
+                    <BreadcrumbPage className="truncate">
+                      {crumb.label}
+                    </BreadcrumbPage>
+                  ) : (
+                    <BreadcrumbLink
+                      render={<Link href={crumb.href} />}
+                      className="truncate"
+                    >
+                      {crumb.label}
+                    </BreadcrumbLink>
+                  )}
+                </BreadcrumbItem>
                 {last ? null : <BreadcrumbSeparator />}
-              </BreadcrumbItem>
+              </Fragment>
             );
           })}
         </BreadcrumbList>
@@ -75,6 +78,7 @@ export default function AdminHeader() {
         <Button
           variant="outline"
           size="sm"
+          nativeButton={false}
           render={<Link href="/" target="_blank" rel="noreferrer" />}
         >
           <ExternalLinkIcon />

@@ -13,7 +13,7 @@ export default function AdminShell({
   children: React.ReactNode;
 }) {
   return (
-    <SidebarProvider>
+    <SidebarProvider defaultOpen={false}>
       <AdminSidebar user={user} newInquiryCount={newInquiryCount} />
       <SidebarInset className="bg-muted/30">
         <AdminHeader />

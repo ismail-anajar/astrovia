@@ -4,7 +4,7 @@ import ServiceProcessSection from "@/components/service/details/ServiceProcessSe
 import ServiceDetailHero from "@/components/service/details/ServiceDetailHero";
 import ServiceFinalCta from "@/components/service/details/ServiceFinalCta";
 import ServiceFaqSection from "@/components/service/details/ServiceFaqSection";
-import { getServiceDetail, serviceDetailsData } from "@/data/service-details-data";
+import { getServiceDetailBySlug, getServiceDetails } from "@/lib/content";
 import PageBanner from "@/components/banner/PageBanner";
 import JsonLd from "@/components/seo/JsonLd";
 import { pageMetadata } from "@/lib/seo";
@@ -21,17 +21,18 @@ interface ServiceDetailPageProps {
     params: Promise<{ slug: string }>;
 }
 
-export const dynamicParams = false;
+export const dynamicParams = true;
 
-export function generateStaticParams() {
-    return serviceDetailsData.map((service) => ({ slug: service.slug }));
+export async function generateStaticParams() {
+    const services = await getServiceDetails();
+    return services.map((service) => ({ slug: service.slug }));
 }
 
 export async function generateMetadata({
     params,
 }: ServiceDetailPageProps): Promise<Metadata> {
     const { slug } = await params;
-    const service = getServiceDetail(slug);
+    const service = await getServiceDetailBySlug(slug);
 
     if (!service) {
         return pageMetadata({
@@ -42,46 +43,60 @@ export async function generateMetadata({
         });
     }
 
+    const image = service.hero.image.src;
+
     return pageMetadata({
-        title: service.metaTitle,
-        description: service.metaDescription,
+        title: service.metaTitle || `${service.name} Services`,
+        description:
+            service.metaDescription ||
+            service.hero.intro ||
+            `${service.name} services from Astrovia Agency.`,
         path: `/services/${service.slug}`,
         keywords: service.keywords,
-        image: `/assets/img/og/services/${service.slug}.jpg`,
-        imageAlt: service.hero.image.alt,
-        imageWidth: 1200,
-        imageHeight: 630,
+        ...(image
+            ? {
+                  image,
+                  imageAlt: service.hero.image.alt || service.name,
+                  imageWidth: 1200,
+                  imageHeight: 630,
+              }
+            : {}),
     });
 }
 
 export default async function ServiceDetailPage({ params }: ServiceDetailPageProps) {
     const { slug } = await params;
-    const service = getServiceDetail(slug);
+    const services = await getServiceDetails();
+    const service = services.find((item) => item.slug === slug);
 
     if (!service) {
         notFound();
     }
 
-    const serviceNavigation = serviceDetailsData.map(({ slug: serviceSlug, name }) => ({
+    const serviceNavigation = services.map(({ slug: serviceSlug, name }) => ({
         slug: serviceSlug,
         name,
     }));
 
     const servicePath = `/services/${service.slug}`;
-    const serviceTotal = String(serviceDetailsData.length).padStart(2, "0");
+    const serviceTotal = String(services.length).padStart(2, "0");
     const structuredData = [
         webPageSchema({
             type: "ItemPage",
             name: `${service.name} Services`,
-            description: service.metaDescription,
+            description: service.metaDescription || service.hero.intro,
             path: servicePath,
-            image: service.hero.image.src,
+            image: service.hero.image.src || undefined,
         }),
         serviceSchema(service),
-        faqSchema(service.faq.items, {
-            path: servicePath,
-            name: `${service.name} frequently asked questions`,
-        }),
+        ...(service.faq.items.length > 0
+            ? [
+                  faqSchema(service.faq.items, {
+                      path: servicePath,
+                      name: `${service.name} frequently asked questions`,
+                  }),
+              ]
+            : []),
         breadcrumbSchema([
             { name: "Home", path: "/" },
             { name: "Services", path: "/services" },
@@ -93,15 +108,25 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
         <main>
             <JsonLd data={structuredData} />
             <ServiceDetailHero service={service} total={serviceTotal} />
-            <PageBanner src={service.banner.src} alt={service.banner.alt} />
-            <ServiceProcessSection process={service.process} />
-            <ServiceOfferingsSection offerings={service.offerings} />
-            <ServiceFaqSection slug={service.slug} faq={service.faq} />
-            <ServiceMessageBanner
-                serviceName={service.name}
-                serviceIndex={service.index}
-                message={service.message}
-            />
+            {service.banner.src ? (
+                <PageBanner src={service.banner.src} alt={service.banner.alt} />
+            ) : null}
+            {service.process.steps.length > 0 ? (
+                <ServiceProcessSection process={service.process} />
+            ) : null}
+            {service.offerings.items.length > 0 ? (
+                <ServiceOfferingsSection offerings={service.offerings} />
+            ) : null}
+            {service.faq.items.length > 0 ? (
+                <ServiceFaqSection slug={service.slug} faq={service.faq} />
+            ) : null}
+            {service.message.image.src ? (
+                <ServiceMessageBanner
+                    serviceName={service.name}
+                    serviceIndex={service.index}
+                    message={service.message}
+                />
+            ) : null}
             <ServiceFinalCta
                 cta={service.cta}
                 currentSlug={service.slug}
