@@ -8,6 +8,7 @@ import {
   setInquiryStatus,
 } from "@/app/(admin)/admin/actions/inquiries";
 import DeleteAction from "@/components/admin/DeleteAction";
+import InquiryReplyForm from "@/components/admin/InquiryReplyForm";
 import PageHeader from "@/components/admin/PageHeader";
 import { InquiryStatusBadge } from "@/components/admin/StatusBadge";
 import { Badge } from "@/components/admin/ui/badge";
@@ -107,6 +108,16 @@ export default async function AdminInquiryPage({
               {inquiry.message}
             </div>
           </div>
+
+          <Card className="border-primary/15 bg-muted/10">
+            <CardContent>
+              <InquiryReplyForm
+                inquiryId={inquiry.id}
+                recipientName={inquiry.name}
+                recipientEmail={inquiry.email}
+              />
+            </CardContent>
+          </Card>
 
           <Separator />
 
