@@ -8,7 +8,7 @@ import EmptyState from "@/components/admin/EmptyState";
 import { SuccessNotice } from "@/components/admin/FormBits";
 import PageHeader from "@/components/admin/PageHeader";
 import RowActions from "@/components/admin/RowActions";
-import { PublishBadge } from "@/components/admin/StatusBadge";
+import TeamPublishSwitch from "@/components/admin/TeamPublishSwitch";
 import { Button } from "@/components/admin/ui/button";
 import { Card, CardContent } from "@/components/admin/ui/card";
 import {
@@ -113,7 +113,11 @@ export default async function AdminTeamPage({
                       {member.sortOrder}
                     </TableCell>
                     <TableCell>
-                      <PublishBadge published={member.published} />
+                      <TeamPublishSwitch
+                        id={member.id}
+                        title={member.name}
+                        published={member.published}
+                      />
                     </TableCell>
                     <TableCell>
                       <div className="flex justify-end">

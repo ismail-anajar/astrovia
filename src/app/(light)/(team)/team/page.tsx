@@ -1,7 +1,7 @@
 import TeamIntro from "@/components/team/TeamIntro";
 import TeamArea from "@/components/team/TeamArea";
 import JsonLd from "@/components/seo/JsonLd";
-import { teamData } from "@/data/team-data";
+import { getTeamMembers } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, itemListSchema, webPageSchema } from "@/lib/schema";
 
@@ -19,7 +19,7 @@ export const metadata = pageMetadata({
     ],
 });
 
-const structuredData = [
+const buildStructuredData = (members: Awaited<ReturnType<typeof getTeamMembers>>) => [
     webPageSchema({
         type: "CollectionPage",
         name: "Astrovia Agency team",
@@ -30,7 +30,7 @@ const structuredData = [
     itemListSchema(
         "Astrovia Agency team members",
         "/team",
-        teamData.map((member) => ({
+        members.map((member) => ({
             name: member.name,
             path: `/team-details/${member.slug}`,
             description: `${member.role} at Astrovia Agency`,
@@ -44,12 +44,14 @@ const structuredData = [
     ]),
 ];
 
-const page = () => {
+const page = async () => {
+    const members = await getTeamMembers();
+    const structuredData = buildStructuredData(members);
     return (
         <main>
             <JsonLd data={structuredData} />
             <TeamIntro />
-            <TeamArea />
+            <TeamArea members={members} />
         </main>
     );
 };

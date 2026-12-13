@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 
 import {
   saveTeamMember,
@@ -10,9 +10,9 @@ import {
 import ImageUploadField from "@/components/admin/ImageUploadField";
 import { FormError, FormField } from "@/components/admin/FormBits";
 import { Button } from "@/components/admin/ui/button";
-import { Checkbox } from "@/components/admin/ui/checkbox";
 import { Input } from "@/components/admin/ui/input";
 import { Label } from "@/components/admin/ui/label";
+import { Switch } from "@/components/admin/ui/switch";
 import { Textarea } from "@/components/admin/ui/textarea";
 import type { TeamDetailItem, TeamSkill } from "@/types/team-dt";
 
@@ -50,6 +50,7 @@ export default function TeamForm({ defaultValues }: TeamFormProps) {
     saveTeamMember,
     initialState,
   );
+  const [published, setPublished] = useState(defaultValues?.published ?? true);
 
   return (
     <form action={formAction} className="grid max-w-3xl gap-6">
@@ -234,11 +235,12 @@ export default function TeamForm({ defaultValues }: TeamFormProps) {
         />
       </FormField>
 
-      <Label className="flex w-fit items-center gap-2 font-normal">
-        <Checkbox
+      <Label className="flex w-fit items-center gap-3 font-normal">
+        <Switch
           id="published"
           name="published"
-          defaultChecked={defaultValues?.published ?? true}
+          checked={published}
+          onCheckedChange={setPublished}
         />
         Published
       </Label>

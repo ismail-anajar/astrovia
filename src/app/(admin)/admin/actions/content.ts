@@ -434,6 +434,30 @@ export async function deleteService(formData: FormData): Promise<void> {
   redirect("/admin/services?deleted=1");
 }
 
+export async function setTeamPublished(
+  id: number,
+  published: boolean,
+): Promise<{ status: "success" } | { status: "error"; message: string }> {
+  await requireAdmin();
+
+  if (!Number.isSafeInteger(id) || id <= 0) {
+    return { status: "error", message: "Team member not found." };
+  }
+
+  try {
+    await prisma.teamMember.update({
+      where: { id },
+      data: { published },
+    });
+  } catch {
+    return { status: "error", message: "Could not update this team member." };
+  }
+
+  revalidateContent(CACHE_TAGS.team);
+  revalidatePath("/admin/team");
+  return { status: "success" };
+}
+
 export async function saveTeamMember(
   _state: AdminFormState,
   formData: FormData,

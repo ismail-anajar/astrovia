@@ -503,6 +503,83 @@ async function seedServices() {
 }
 
 async function seedTeam() {
+  await prisma.teamMember.deleteMany();
+  await prisma.teamMember.upsert({
+    where: { slug: "ismail-anajar" },
+    create: {
+      slug: "ismail-anajar",
+      name: "Ismail Anajar",
+      role: "Full-Stack Developer",
+      image: "/assets/img/team/ismail-anajar.jpg",
+      phone: "+212 601107231",
+      email: "ismailanajar52@gmail.com",
+      description:
+        "Full-Stack Developer building high-performance, responsive, and maintainable web applications. Specializes in frontend development with React and Next.js, with backend experience in Node.js and NestJS across the full product lifecycle.",
+      details: [
+        { label: "Location", value: "Casablanca, Morocco" },
+        { label: "Position", value: "Full-Stack Developer" },
+        { label: "Email", value: "ismailanajar52@gmail.com" },
+        { label: "Experience", value: "9+ years" },
+        {
+          label: "Qualification",
+          value: "Bachelor of Physics Science, Ibn Zohr University",
+        },
+        {
+          label: "Languages",
+          value: "Arabic (Native), English (Conversational)",
+        },
+      ],
+      experience: [
+        "Full-Stack Developer at Awnup — built and owned a service marketplace and administration dashboard end to end.",
+        "Frontend Developer at Astrovia — developed web applications for e-commerce, loyalty, marketing, and internal business tools.",
+        "Freelance Full-Stack / Frontend Developer — delivered web projects across multiple industries.",
+      ],
+      skills: [
+        { title: "Frontend Development", value: 92 },
+        { title: "Full-Stack Applications", value: 88 },
+        { title: "Backend & API Integration", value: 84 },
+      ],
+      sortOrder: 1,
+      published: true,
+    },
+    update: {
+      name: "Ismail Anajar",
+      role: "Full-Stack Developer",
+      image: "/assets/img/team/ismail-anajar.jpg",
+      phone: "+212 601107231",
+      email: "ismailanajar52@gmail.com",
+      description:
+        "Full-Stack Developer building high-performance, responsive, and maintainable web applications. Specializes in frontend development with React and Next.js, with backend experience in Node.js and NestJS across the full product lifecycle.",
+      details: [
+        { label: "Location", value: "Casablanca, Morocco" },
+        { label: "Position", value: "Full-Stack Developer" },
+        { label: "Email", value: "ismailanajar52@gmail.com" },
+        { label: "Experience", value: "9+ years" },
+        {
+          label: "Qualification",
+          value: "Bachelor of Physics Science, Ibn Zohr University",
+        },
+        {
+          label: "Languages",
+          value: "Arabic (Native), English (Conversational)",
+        },
+      ],
+      experience: [
+        "Full-Stack Developer at Awnup — built and owned a service marketplace and administration dashboard end to end.",
+        "Frontend Developer at Astrovia — developed web applications for e-commerce, loyalty, marketing, and internal business tools.",
+        "Freelance Full-Stack / Frontend Developer — delivered web projects across multiple industries.",
+      ],
+      skills: [
+        { title: "Frontend Development", value: 92 },
+        { title: "Full-Stack Applications", value: 88 },
+        { title: "Backend & API Integration", value: 84 },
+      ],
+      sortOrder: 1,
+      published: true,
+    },
+  });
+  return;
+
   for (const member of team) {
     const details = member.details as unknown as Prisma.InputJsonValue;
     const experience = member.experience as unknown as Prisma.InputJsonValue;
@@ -556,7 +633,7 @@ async function main() {
   await seedFaqs();
 
   console.log(
-    "Seed complete: 1 admin, 6 services, 8 team members, 5 projects, 5 FAQs.",
+    "Seed complete: 1 admin, 6 services, 1 team member (Ismail Anajar), 5 projects, 5 FAQs.",
   );
 }
 

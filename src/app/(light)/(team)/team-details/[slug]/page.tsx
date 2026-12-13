@@ -1,6 +1,6 @@
 import TeamDetailsArea from "@/components/team/TeamDetailsArea";
 import JsonLd from "@/components/seo/JsonLd";
-import { teamData } from "@/data/team-data";
+import { getTeamMemberBySlug, getTeamMembers } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import {
     breadcrumbSchema,
@@ -8,28 +8,21 @@ import {
     webPageSchema,
 } from "@/lib/schema";
 import type { Metadata } from "next";
-import { notFound, permanentRedirect } from "next/navigation";
+import { notFound } from "next/navigation";
 
 type TeamDetailsPageProps = {
     params: Promise<{ slug: string }>;
 };
 
 export function generateStaticParams() {
-    return teamData.map((member) => ({ slug: member.slug }));
-}
-
-function getTeamMember(slug: string) {
-    return (
-        teamData.find((member) => member.slug === slug) ??
-        teamData.find((member) => String(member.id) === slug)
-    );
+    return [];
 }
 
 export async function generateMetadata({
     params,
 }: TeamDetailsPageProps): Promise<Metadata> {
     const { slug } = await params;
-    const member = getTeamMember(slug);
+    const member = await getTeamMemberBySlug(slug);
 
     if (!member) {
         return pageMetadata({
@@ -60,17 +53,19 @@ export async function generateMetadata({
 
 export default async function TeamDetails({ params }: TeamDetailsPageProps) {
     const { slug } = await params;
-    const member = getTeamMember(slug);
+    const member = await getTeamMemberBySlug(slug);
 
     if (!member) {
         notFound();
     }
 
-    if (slug !== member.slug) {
-        permanentRedirect(`/team-details/${member.slug}`);
-    }
-
     const memberPath = `/team-details/${member.slug}`;
+    const members = await getTeamMembers();
+    const memberIndex = members.findIndex((item) => item.slug === member.slug);
+    const nextMember =
+        members.length > 1
+            ? members[(memberIndex + 1) % members.length]
+            : null;
     const structuredData = [
         webPageSchema({
             type: "ProfilePage",
@@ -90,7 +85,7 @@ export default async function TeamDetails({ params }: TeamDetailsPageProps) {
     return (
         <main>
             <JsonLd data={structuredData} />
-            <TeamDetailsArea slug={member.slug} />
+            <TeamDetailsArea member={member} members={members} nextMember={nextMember} />
         </main>
     );
 }

@@ -330,6 +330,13 @@ export async function getTeamMemberById(
   return members.find((member) => member.id === id) ?? null;
 }
 
+export async function getTeamMemberBySlug(
+  slug: string,
+): Promise<PublicTeamMember | null> {
+  const members = await getCachedTeam();
+  return members.find((member) => member.slug === slug) ?? null;
+}
+
 export async function getHomePortfolio(): Promise<PublicPortfolioProject[]> {
   const projects = await getCachedPortfolio();
   return projects

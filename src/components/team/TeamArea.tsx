@@ -1,9 +1,13 @@
 import TeamCard from "./subComponents/TeamCard";
-import { teamData } from "@/data/team-data";
+import type { PublicTeamMember } from "@/types/content";
 
-const TeamArea = () => {
+type TeamAreaProps = {
+    members: PublicTeamMember[];
+};
+
+const TeamArea = ({ members }: TeamAreaProps) => {
     //display team data
-    const displayTeamItem = teamData;
+    const displayTeamItem = members;
 
     return (
         <div className="ca-team-area pb-115">

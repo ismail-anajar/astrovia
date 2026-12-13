@@ -1,4 +1,4 @@
-import { teamData } from "@/data/team-data";
+import type { PublicTeamMember } from "@/types/content";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -89,27 +89,24 @@ const getCapability = (label: string) => ({
 });
 
 interface TeamDetailsAreaProps {
-    slug: string;
+    member: PublicTeamMember;
+    members: PublicTeamMember[];
+    nextMember: PublicTeamMember | null;
 }
 
-const TeamDetailsArea = ({ slug }: TeamDetailsAreaProps) => {
-    const memberIndex = teamData.findIndex((team) => team.slug === slug);
-    const teamInfo = teamData[memberIndex];
-
-    if (!teamInfo) return null;
+const TeamDetailsArea = ({ member, members, nextMember }: TeamDetailsAreaProps) => {
+    const teamInfo = member;
+    const memberIndex = members.findIndex((team) => team.slug === member.slug);
 
     const firstName = teamInfo.name.split(" ")[0];
-    const nextMember = teamData[(memberIndex + 1) % teamData.length];
-    const strengths = teamInfo.expertise?.length
-        ? teamInfo.expertise
-        : teamInfo.skills.map((skill) => skill.title);
+    const strengths = teamInfo.skills.map((skill) => skill.title);
     const detailValue = (label: string) =>
         teamInfo.details.find((detail) => detail.label === label)?.value;
     const location = detailValue("Location");
     const qualification = detailValue("Qualification");
     const experience = detailValue("Experience");
     const indexLabel = String(memberIndex + 1).padStart(2, "0");
-    const totalLabel = String(teamData.length).padStart(2, "0");
+    const totalLabel = String(members.length).padStart(2, "0");
 
     return (
         <section className="tp-team-profile tp-team-details-ptb pb-110">
@@ -257,9 +254,8 @@ const TeamDetailsArea = ({ slug }: TeamDetailsAreaProps) => {
                     </div>
                 ) : null}
 
-                    {(teamInfo.experience.length || teamInfo.skills.length) ? (
+                    {teamInfo.experience.length ? (
                         <div className="tp-team-profile-story tp_fade_anim">
-                            {teamInfo.experience.length ? (
                                 <div className="tp-team-profile-experience">
                                     <div className="tp-team-profile-story-head">
                                         <span className="tp-team-profile-section-kicker">
@@ -283,45 +279,6 @@ const TeamDetailsArea = ({ slug }: TeamDetailsAreaProps) => {
                                         ))}
                                     </ol>
                                 </div>
-                            ) : null}
-
-                            {teamInfo.skills.length ? (
-                                <div className="tp-team-profile-skills">
-                                    <div className="tp-team-profile-story-head">
-                                        <span className="tp-team-profile-section-kicker">
-                                            Mastery
-                                        </span>
-                                        <h2 className="tp-team-profile-section-title">
-                                            Core skills
-                                        </h2>
-                                    </div>
-                                    <div className="tp-team-profile-skill-list">
-                                        {teamInfo.skills.map((skill) => (
-                                            <div
-                                                className="tp-team-profile-skill"
-                                                key={skill.title}
-                                            >
-                                                <div className="tp-team-profile-skill-head">
-                                                    <span>{skill.title}</span>
-                                                    <span>{skill.value}%</span>
-                                                </div>
-                                                <div
-                                                    className="tp-team-profile-skill-track"
-                                                    role="progressbar"
-                                                    aria-label={skill.title}
-                                                    aria-valuemin={0}
-                                                    aria-valuemax={100}
-                                                    aria-valuenow={skill.value}
-                                                >
-                                                    <span
-                                                        style={{ width: `${skill.value}%` }}
-                                                    />
-                                                </div>
-                                            </div>
-                                        ))}
-                                    </div>
-                                </div>
-                            ) : null}
                         </div>
                     ) : null}
 
@@ -344,6 +301,7 @@ const TeamDetailsArea = ({ slug }: TeamDetailsAreaProps) => {
                         </Link>
                     </div>
 
+                {nextMember ? (
                 <div className="tp-team-profile-next-wrap tp_fade_anim">
                     <Link
                         className="tp-team-profile-next"
@@ -365,6 +323,7 @@ const TeamDetailsArea = ({ slug }: TeamDetailsAreaProps) => {
                         </span>
                     </Link>
                 </div>
+                ) : null}
             </div>
         </section>
     );
