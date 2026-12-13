@@ -15,6 +15,8 @@ import type {
 import type { ServiceDetail } from "@/types/service-detail-dt";
 import type { serviceDT } from "@/types/service-dt";
 import type { TeamDetailItem, TeamSkill } from "@/types/team-dt";
+import portfolioProjects, { getPortfolioProject } from "@/data/portfolio-projects";
+import type { PortfolioProject } from "@/types/portfolio-project-dt";
 
 type ServiceRecord = {
   id: number;
@@ -179,6 +181,94 @@ const getCachedPortfolio = unstable_cache(
   { tags: [CACHE_TAGS.portfolio], revalidate: 3600 },
 );
 
+const getCachedPortfolioDetails = unstable_cache(
+  async (): Promise<PortfolioProject[]> => {
+    try {
+      const rows = await prisma.portfolioProject.findMany({
+        where: { published: true },
+        orderBy: { gridOrder: "asc" },
+        select: {
+          slug: true,
+          title: true,
+          subtitle: true,
+          year: true,
+          image: true,
+          category: true,
+          tags: true,
+          detailContent: true,
+        },
+      });
+
+      return rows.map((row) => {
+        const fallback = getPortfolioProject(row.slug);
+        const detail = isPortfolioDetail(row.detailContent)
+          ? (row.detailContent as unknown as Partial<PortfolioProject>)
+          : null;
+
+        if (detail) {
+          return {
+            slug: row.slug,
+            title: detail.title || row.title,
+            client: detail.client || row.title,
+            category: detail.category || row.category || "",
+            filters: detail.filters || [],
+            year: detail.year || row.year || "",
+            location: detail.location || "",
+            accent: detail.accent || "#ff3b3b",
+            summary: detail.summary || row.subtitle || "",
+            description: detail.description?.length
+              ? detail.description
+              : fallback?.description || [],
+            services: detail.services?.length
+              ? detail.services
+              : row.tags,
+            deliverables: detail.deliverables || fallback?.deliverables || [],
+            cover: {
+              src: row.image,
+              width: detail.cover?.width || 1600,
+              height: detail.cover?.height || 1000,
+              alt: detail.cover?.alt || row.title,
+            },
+            gallery: detail.gallery || fallback?.gallery || [],
+          };
+        }
+
+        return (
+          fallback || {
+            slug: row.slug,
+            title: row.title,
+            client: row.title,
+            category: row.category || "",
+            filters: [],
+            year: row.year || "",
+            location: "",
+            accent: "#ff3b3b",
+            summary: row.subtitle || "",
+            description: [],
+            services: row.tags,
+            deliverables: [],
+            cover: {
+              src: row.image,
+              width: 1600,
+              height: 1000,
+              alt: row.title,
+            },
+            gallery: [],
+          }
+        );
+      });
+    } catch (error) {
+      console.warn(
+        "Could not load portfolio details from the database; using static data.",
+        error,
+      );
+      return portfolioProjects;
+    }
+  },
+  [CACHE_KEYS.portfolio],
+  { tags: [CACHE_TAGS.portfolio], revalidate: 3600 },
+);
+
 const getCachedFaqs = unstable_cache(
   async (): Promise<PublicFaq[]> => {
     return prisma.faq.findMany({
@@ -263,8 +353,23 @@ export async function getPortfolioById(
   return projects.find((project) => project.id === id) ?? null;
 }
 
+export async function getPortfolioDetails(): Promise<PortfolioProject[]> {
+  return getCachedPortfolioDetails();
+}
+
+export async function getPortfolioDetailBySlug(
+  slug: string,
+): Promise<PortfolioProject | null> {
+  const projects = await getPortfolioDetails();
+  return projects.find((project) => project.slug === slug) ?? null;
+}
+
 export async function getFaqs(): Promise<PublicFaq[]> {
   return getCachedFaqs();
+}
+
+function isPortfolioDetail(value: Prisma.JsonValue): boolean {
+  return Boolean(value && typeof value === "object" && !Array.isArray(value));
 }
 
 function parseDetails(value: Prisma.JsonValue): TeamDetailItem[] {

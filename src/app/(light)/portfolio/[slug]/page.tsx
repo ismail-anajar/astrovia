@@ -3,11 +3,11 @@ import ProjectDetailHero from "@/components/portfolio/details/ProjectDetailHero"
 import ProjectGallerySection from "@/components/portfolio/details/ProjectGallerySection";
 import ProjectNextSection from "@/components/portfolio/details/ProjectNextSection";
 import ProjectStorySection from "@/components/portfolio/details/ProjectStorySection";
-import portfolioProjects, {
-    getNextPortfolioProject,
-    getPortfolioProject,
-} from "@/data/portfolio-projects";
-import { getServiceDetails } from "@/lib/content";
+import {
+    getPortfolioDetailBySlug,
+    getPortfolioDetails,
+    getServiceDetails,
+} from "@/lib/content";
 import JsonLd from "@/components/seo/JsonLd";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, creativeWorkSchema, webPageSchema } from "@/lib/schema";
@@ -18,14 +18,16 @@ type ProjectPageProps = {
     params: Promise<{ slug: string }>;
 };
 
-export const generateStaticParams = () =>
-    portfolioProjects.map((project) => ({ slug: project.slug }));
+export const generateStaticParams = async () => {
+    const projects = await getPortfolioDetails();
+    return projects.map((project) => ({ slug: project.slug }));
+};
 
 export async function generateMetadata({
     params,
 }: ProjectPageProps): Promise<Metadata> {
     const { slug } = await params;
-    const project = getPortfolioProject(slug);
+    const project = await getPortfolioDetailBySlug(slug);
 
     if (!project) {
         return pageMetadata({
@@ -56,19 +58,22 @@ export async function generateMetadata({
 
 const ProjectPage = async ({ params }: ProjectPageProps) => {
     const { slug } = await params;
-    const project = getPortfolioProject(slug);
+    const project = await getPortfolioDetailBySlug(slug);
 
     if (!project) {
         notFound();
     }
 
+    const portfolioProjects = await getPortfolioDetails();
     const projectIndex = portfolioProjects.findIndex(
         (item) => item.slug === project.slug
     );
     const projectNumber = String(projectIndex + 1).padStart(2, "0");
     const projectTotal = String(portfolioProjects.length).padStart(2, "0");
 
-    const nextProject = getNextPortfolioProject(project.slug);
+    const nextProject =
+        portfolioProjects[(projectIndex + 1) % portfolioProjects.length] ??
+        project;
     const nextIndex = portfolioProjects.findIndex(
         (item) => item.slug === nextProject.slug
     );

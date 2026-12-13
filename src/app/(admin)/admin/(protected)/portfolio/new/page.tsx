@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { ArrowLeftIcon } from "lucide-react";
+import { ArrowLeftIcon, SaveIcon } from "lucide-react";
 
 import PageHeader from "@/components/admin/PageHeader";
 import PortfolioForm from "@/components/admin/PortfolioForm";
@@ -22,6 +22,10 @@ export default function NewPortfolioProjectPage() {
         >
           <ArrowLeftIcon />
           Back to portfolio
+        </Button>
+        <Button type="submit" form="portfolio-form">
+          <SaveIcon />
+          Save project
         </Button>
       </PageHeader>
       <Card>

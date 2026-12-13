@@ -61,6 +61,7 @@ const portfolioSchema = z.object({
   year: z.string().trim().max(20).optional(),
   image: z.string().trim().min(1, "Upload an image").max(600),
   imageKey: z.string().trim().max(600).optional(),
+  detail: z.string().max(50000),
   tagsText: z.string().max(1000),
   filterCategory: z.array(z.enum(["design", "motion", "web", "ai"])).max(4),
   category: z.string().trim().max(100).optional(),
@@ -104,6 +105,18 @@ function parseDetailPayload(raw: string): ServiceDetailContent | null {
 
   try {
     return parseServiceDetailContent(JSON.parse(raw));
+  } catch {
+    return null;
+  }
+}
+
+function parsePortfolioDetailPayload(raw: string): Prisma.InputJsonValue | null {
+  if (!raw) return null;
+  try {
+    const value = JSON.parse(raw);
+    return value && typeof value === "object" && !Array.isArray(value)
+      ? (value as Prisma.InputJsonValue)
+      : null;
   } catch {
     return null;
   }
@@ -524,6 +537,7 @@ export async function savePortfolioProject(
     year: optionalText(formData, "year"),
     image: text(formData, "image"),
     imageKey: optionalText(formData, "imageKey"),
+    detail: text(formData, "detail"),
     tagsText: text(formData, "tagsText"),
     filterCategory: formData.getAll("filterCategory"),
     category: optionalText(formData, "category"),
@@ -537,6 +551,15 @@ export async function savePortfolioProject(
       status: "error",
       message: "Please check the highlighted fields.",
       fieldErrors: parsed.error.flatten().fieldErrors,
+    };
+  }
+
+  const detail = parsePortfolioDetailPayload(parsed.data.detail);
+  if (!detail) {
+    return {
+      status: "error",
+      message: "The portfolio detail content could not be read.",
+      fieldErrors: { detail: ["Invalid detail content."] },
     };
   }
 
@@ -556,6 +579,7 @@ export async function savePortfolioProject(
     tags: parseTags(parsed.data.tagsText),
     filterCategory: parsed.data.filterCategory,
     category: parsed.data.category || null,
+    detailContent: detail,
     homeOrder: parsed.data.homeOrder,
     gridOrder: parsed.data.gridOrder,
     published: parsed.data.published,

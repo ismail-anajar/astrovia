@@ -1,13 +1,15 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { ArrowLeftIcon } from "lucide-react";
+import { ArrowLeftIcon, ExternalLinkIcon, SaveIcon } from "lucide-react";
 
 import PageHeader from "@/components/admin/PageHeader";
 import PortfolioForm from "@/components/admin/PortfolioForm";
 import { Button } from "@/components/admin/ui/button";
 import { Card, CardContent } from "@/components/admin/ui/card";
 import { getAdminPortfolioProject } from "@/lib/admin-data";
+import { getPortfolioProject } from "@/data/portfolio-projects";
+import type { PortfolioProject } from "@/types/portfolio-project-dt";
 
 export const metadata = { title: "Edit Project" };
 
@@ -20,6 +22,14 @@ export default async function EditPortfolioProjectPage({
   const project = await getAdminPortfolioProject(Number.parseInt(id, 10));
 
   if (!project) notFound();
+  const fallback = getPortfolioProject(project.slug);
+  const detail = (
+    project.detailContent &&
+    typeof project.detailContent === "object" &&
+    !Array.isArray(project.detailContent)
+      ? project.detailContent
+      : fallback
+  ) as unknown as PortfolioProject | null;
 
   return (
     <>
@@ -33,6 +43,17 @@ export default async function EditPortfolioProjectPage({
         >
           <ArrowLeftIcon />
           Back to portfolio
+        </Button>
+        <Button
+          variant="outline"
+          render={<Link href={`/portfolio/${project.slug}`} target="_blank" rel="noreferrer" />}
+        >
+          <ExternalLinkIcon />
+          View project
+        </Button>
+        <Button type="submit" form="portfolio-form">
+          <SaveIcon />
+          Save project
         </Button>
       </PageHeader>
       <Card>
@@ -52,6 +73,7 @@ export default async function EditPortfolioProjectPage({
               homeOrder: project.homeOrder,
               gridOrder: project.gridOrder,
               published: project.published,
+              detail,
             }}
           />
         </CardContent>
