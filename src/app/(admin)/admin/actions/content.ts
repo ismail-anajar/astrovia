@@ -40,16 +40,11 @@ const serviceSchema = z.object({
 
 const teamSchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(140),
-  slug: slugSchema,
   role: z.string().trim().min(1, "Role is required").max(140),
   image: z.string().trim().min(1, "Upload an image").max(600),
   imageKey: z.string().trim().max(600).optional(),
-  phone: z.string().trim().min(1, "Phone is required").max(60),
-  email: z.string().trim().email("Enter a valid email").max(200),
   description: z.string().trim().min(1, "Description is required").max(3000),
   detailsText: z.string().max(4000),
-  experienceText: z.string().max(4000),
-  skillsText: z.string().max(4000),
   sortOrder: z.coerce.number().int().min(0).max(100000),
   published: z.boolean(),
 });
@@ -206,26 +201,6 @@ function parseDetailLines(raw: string) {
         },
       ];
     });
-}
-
-function parseListLines(raw: string) {
-  return raw
-    .split(/\r?\n/)
-    .map((line) => line.trim())
-    .filter(Boolean);
-}
-
-function parseSkillLines(raw: string) {
-  return parseDetailLines(raw).flatMap((item) => {
-    const value = Number.parseInt(item.value, 10);
-    if (!Number.isFinite(value)) return [];
-    return [
-      {
-        title: item.label,
-        value: Math.min(100, Math.max(0, value)),
-      },
-    ];
-  });
 }
 
 function parseTags(raw: string) {
@@ -465,16 +440,11 @@ export async function saveTeamMember(
 
   const parsed = teamSchema.safeParse({
     name: text(formData, "name"),
-    slug: optionalText(formData, "slug"),
     role: text(formData, "role"),
     image: text(formData, "image"),
     imageKey: optionalText(formData, "imageKey"),
-    phone: text(formData, "phone"),
-    email: text(formData, "email"),
     description: text(formData, "description"),
     detailsText: text(formData, "detailsText"),
-    experienceText: text(formData, "experienceText"),
-    skillsText: text(formData, "skillsText"),
     sortOrder: text(formData, "sortOrder") || "0",
     published: formData.get("published") === "on",
   });
@@ -488,7 +458,7 @@ export async function saveTeamMember(
   }
 
   const id = idFrom(formData);
-  const slug = await uniqueTeamSlug(parsed.data.slug || parsed.data.name, id ?? undefined);
+  const slug = await uniqueTeamSlug(parsed.data.name, id ?? undefined);
 
   const data = {
     name: parsed.data.name,
@@ -496,12 +466,12 @@ export async function saveTeamMember(
     role: parsed.data.role,
     image: parsed.data.image,
     imageKey: parsed.data.imageKey || null,
-    phone: parsed.data.phone,
-    email: parsed.data.email,
+    phone: "",
+    email: "",
     description: parsed.data.description,
     details: parseDetailLines(parsed.data.detailsText),
-    experience: parseListLines(parsed.data.experienceText),
-    skills: parseSkillLines(parsed.data.skillsText),
+    experience: [],
+    skills: [],
     sortOrder: parsed.data.sortOrder,
     published: parsed.data.published,
   };

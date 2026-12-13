@@ -14,7 +14,7 @@ export default function NewTeamMemberPage() {
     <>
       <PageHeader
         title="New team member"
-        description="Add details, experience, skills, and a WebP portrait."
+        description="Add a team member profile and WebP portrait."
       >
         <Button variant="outline" render={<Link href="/admin/team" />}>
           <ArrowLeftIcon />

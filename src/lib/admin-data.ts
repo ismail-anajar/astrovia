@@ -2,7 +2,7 @@ import "server-only";
 
 import { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
-import type { TeamDetailItem, TeamSkill } from "@/types/team-dt";
+import type { TeamDetailItem } from "@/types/team-dt";
 
 export async function getAdminServices() {
   return prisma.service.findMany({
@@ -26,8 +26,6 @@ export async function getAdminTeamMembers() {
   return rows.map((row) => ({
     ...row,
     details: parseDetails(row.details),
-    experience: parseStrings(row.experience),
-    skills: parseSkills(row.skills),
   }));
 }
 
@@ -38,8 +36,6 @@ export async function getAdminTeamMember(id: number) {
   return {
     ...row,
     details: parseDetails(row.details),
-    experience: parseStrings(row.experience),
-    skills: parseSkills(row.skills),
   };
 }
 
@@ -103,28 +99,6 @@ function parseDetails(value: Prisma.JsonValue): TeamDetailItem[] {
       typeof item.value === "string"
     ) {
       return [{ label: item.label, value: item.value }];
-    }
-    return [];
-  });
-}
-
-function parseStrings(value: Prisma.JsonValue): string[] {
-  if (!Array.isArray(value)) return [];
-  return value.filter((item): item is string => typeof item === "string");
-}
-
-function parseSkills(value: Prisma.JsonValue): TeamSkill[] {
-  if (!Array.isArray(value)) return [];
-
-  return value.flatMap((item) => {
-    if (
-      item &&
-      typeof item === "object" &&
-      !Array.isArray(item) &&
-      typeof item.title === "string" &&
-      typeof item.value === "number"
-    ) {
-      return [{ title: item.title, value: item.value }];
     }
     return [];
   });

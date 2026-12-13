@@ -13,7 +13,7 @@ import type {
 } from "@/types/content";
 import type { ServiceDetail } from "@/types/service-detail-dt";
 import type { serviceDT } from "@/types/service-dt";
-import type { TeamDetailItem, TeamSkill } from "@/types/team-dt";
+import type { TeamDetailItem } from "@/types/team-dt";
 import type { PortfolioProject } from "@/types/portfolio-project-dt";
 
 type ServiceRecord = {
@@ -101,20 +101,14 @@ const getCachedTeam = unstable_cache(
         name: true,
         role: true,
         image: true,
-        phone: true,
-        email: true,
         description: true,
         details: true,
-        experience: true,
-        skills: true,
       },
     });
 
     return rows.map((row) => ({
       ...row,
       details: parseDetails(row.details),
-      experience: parseStrings(row.experience),
-      skills: parseSkills(row.skills),
     }));
   },
   [CACHE_KEYS.team],
@@ -324,28 +318,6 @@ function parseDetails(value: Prisma.JsonValue): TeamDetailItem[] {
       typeof item.value === "string"
     ) {
       return [{ label: item.label, value: item.value }];
-    }
-    return [];
-  });
-}
-
-function parseStrings(value: Prisma.JsonValue): string[] {
-  if (!Array.isArray(value)) return [];
-  return value.filter((item): item is string => typeof item === "string");
-}
-
-function parseSkills(value: Prisma.JsonValue): TeamSkill[] {
-  if (!Array.isArray(value)) return [];
-
-  return value.flatMap((item) => {
-    if (
-      item &&
-      typeof item === "object" &&
-      !Array.isArray(item) &&
-      typeof item.title === "string" &&
-      typeof item.value === "number"
-    ) {
-      return [{ title: item.title, value: item.value }];
     }
     return [];
   });

@@ -38,16 +38,11 @@ export default async function EditTeamMemberPage({
             defaultValues={{
               id: member.id,
               name: member.name,
-              slug: member.slug,
               role: member.role,
               image: member.image,
               imageKey: member.imageKey,
-              phone: member.phone,
-              email: member.email,
               description: member.description,
               details: member.details,
-              experience: member.experience,
-              skills: member.skills,
               sortOrder: member.sortOrder,
               published: member.published,
             }}

@@ -1,9 +1,9 @@
 import SmartLink from "@/components/common/SmartLink";
-import { TeamMember } from "@/types/team-dt";
+import type { PublicTeamMember } from "@/types/content";
 import Image from "next/image";
 
 interface teamPropsDT {
-    item: TeamMember;
+    item: PublicTeamMember;
     isTitleWhite?: boolean;
 }
 
@@ -12,7 +12,6 @@ const TeamCard: React.FC<teamPropsDT> = ({ item }) => {
         <div className="col-lg-3 col-md-6">
             <div
                 className="ca-team-item ca-team-item-2 tp-hover-item mb-35"
-                data-delay={item.delay}
             >
                 <SmartLink href={`/team-details/${item.slug}`}
                     className="ca-portfolio-thumb mb-20 p-relative fix d-block"

@@ -1,4 +1,4 @@
-import type { TeamDetailItem, TeamSkill } from "@/types/team-dt";
+import type { TeamDetailItem } from "@/types/team-dt";
 
 export type PublicTeamMember = {
   id: number;
@@ -6,12 +6,8 @@ export type PublicTeamMember = {
   name: string;
   role: string;
   image: string;
-  phone: string;
-  email: string;
   description: string;
   details: TeamDetailItem[];
-  experience: string[];
-  skills: TeamSkill[];
 };
 
 export type PublicPortfolioProject = {

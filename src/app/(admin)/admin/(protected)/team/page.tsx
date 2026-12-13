@@ -100,9 +100,6 @@ export default async function AdminTeamPage({
                           >
                             {member.name}
                           </Link>
-                          <span className="text-xs text-muted-foreground">
-                            {member.slug}
-                          </span>
                         </div>
                       </div>
                     </TableCell>

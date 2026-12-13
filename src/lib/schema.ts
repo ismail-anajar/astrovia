@@ -2,7 +2,7 @@ import { siteConfig } from "@/config/site";
 import servicesData from "@/data/service-data";
 import type { PortfolioProject } from "@/types/portfolio-project-dt";
 import type { ServiceDetail } from "@/types/service-detail-dt";
-import type { TeamMember } from "@/types/team-dt";
+import type { PublicTeamMember } from "@/types/content";
 
 import { absoluteUrl } from "@/lib/seo";
 
@@ -298,7 +298,7 @@ export function creativeWorkSchema(project: PortfolioProject): SchemaNode {
     };
 }
 
-export function personSchema(member: TeamMember): SchemaNode {
+export function personSchema(member: PublicTeamMember): SchemaNode {
     const url = absoluteUrl(`/team-details/${member.slug}`);
 
     return {
@@ -309,10 +309,7 @@ export function personSchema(member: TeamMember): SchemaNode {
         description: member.description,
         url,
         image: absoluteUrl(member.image),
-        email: member.email,
-        telephone: member.phone,
         worksFor: { "@id": organizationId },
-        knowsAbout: member.skills.map((skill) => skill.title),
         mainEntityOfPage: { "@id": `${url}#webpage` },
     };
 }

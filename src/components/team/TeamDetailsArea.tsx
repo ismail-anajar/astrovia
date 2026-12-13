@@ -1,92 +1,11 @@
 import type { PublicTeamMember } from "@/types/content";
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
 import {
     TeamArrowLeftIcon,
     TeamArrowUpRightIcon,
     TeamBriefcaseIcon,
-    TeamChartIcon,
-    TeamCodeIcon,
-    TeamCompassIcon,
-    TeamGridIcon,
-    TeamLayersIcon,
-    TeamPenIcon,
-    TeamPlugIcon,
-    TeamScaleIcon,
-    TeamServerIcon,
-    TeamShieldIcon,
-    TeamSparkIcon,
-    TeamTrendIcon,
-    TeamUsersIcon,
 } from "@/svg/TeamProfileIcons";
-
-const capabilityRules: Array<{ pattern: RegExp; icon: ReactNode }> = [
-    { pattern: /front[- ]?end|react|next\.js/i, icon: <TeamCodeIcon /> },
-    { pattern: /full[- ]?stack|application/i, icon: <TeamLayersIcon /> },
-    { pattern: /back[- ]?end|node|nestjs/i, icon: <TeamServerIcon /> },
-    { pattern: /api/i, icon: <TeamPlugIcon /> },
-    { pattern: /ux|ui|design/i, icon: <TeamPenIcon /> },
-    { pattern: /coordinat|team/i, icon: <TeamUsersIcon /> },
-    { pattern: /financ|forecast|econom|budget|account/i, icon: <TeamChartIcon /> },
-    { pattern: /legal|law|contract/i, icon: <TeamScaleIcon /> },
-    { pattern: /complian|risk/i, icon: <TeamShieldIcon /> },
-    { pattern: /growth|business/i, icon: <TeamTrendIcon /> },
-    { pattern: /leader|strateg/i, icon: <TeamCompassIcon /> },
-    { pattern: /planning/i, icon: <TeamGridIcon /> },
-    { pattern: /develop/i, icon: <TeamCodeIcon /> },
-];
-
-const capabilityNotes: Record<string, string> = {
-    "frontend development":
-        "Accessible, responsive interfaces built with React and Next.js — from design system to production.",
-    "full-stack applications":
-        "End-to-end product delivery: data models, business logic, dashboards, and the interface on top.",
-    "backend & api integration":
-        "Reliable Node.js and NestJS services that connect products, data, and third-party tools.",
-    "ux design":
-        "Clear user flows, wireframes, and interface patterns that make products easy to use.",
-    "api development":
-        "Well-structured endpoints with authentication, validation, and dependable documentation.",
-    "financial analysis":
-        "Reporting and analysis that turn complex numbers into clear, decision-ready insights.",
-    "budget planning":
-        "Realistic budgets and resource plans that protect both scope and quality.",
-    "corporate law":
-        "Contracts, governance, and day-to-day legal review handled with precision.",
-    compliance:
-        "Policies and checks that keep every project aligned with regulation and best practice.",
-    leadership:
-        "Clear direction, confident decisions, and a team culture built around ownership.",
-    "business strategy":
-        "Market-aware plans that turn ambition into a focused, practical roadmap.",
-    "team coordination":
-        "Keeping people, timelines, and deliverables aligned so work moves smoothly.",
-    "project planning":
-        "Structured milestones and schedules that keep delivery predictable.",
-    forecasting:
-        "Forward-looking models that keep costs and timelines under control.",
-    "risk analysis":
-        "Early risk mapping with practical mitigation before issues become costly.",
-    "international law":
-        "Cross-border legal guidance for contracts, partnerships, and expansion.",
-    "contract review":
-        "Careful contract analysis that protects the agency and its clients.",
-    "company growth":
-        "Partnerships and growth strategies with measurable, sustainable outcomes.",
-    "strategic planning":
-        "Long-range planning that connects daily work to the bigger picture.",
-};
-
-const getCapability = (label: string) => ({
-    icon:
-        capabilityRules.find(({ pattern }) => pattern.test(label))?.icon ?? (
-            <TeamSparkIcon />
-        ),
-    note:
-        capabilityNotes[label.toLowerCase()] ??
-        "Hands-on expertise applied across client projects from start to finish.",
-});
 
 interface TeamDetailsAreaProps {
     member: PublicTeamMember;
@@ -98,13 +17,10 @@ const TeamDetailsArea = ({ member, members, nextMember }: TeamDetailsAreaProps) 
     const teamInfo = member;
     const memberIndex = members.findIndex((team) => team.slug === member.slug);
 
-    const firstName = teamInfo.name.split(" ")[0];
-    const strengths = teamInfo.skills.map((skill) => skill.title);
     const detailValue = (label: string) =>
         teamInfo.details.find((detail) => detail.label === label)?.value;
     const location = detailValue("Location");
     const qualification = detailValue("Qualification");
-    const experience = detailValue("Experience");
     const indexLabel = String(memberIndex + 1).padStart(2, "0");
     const totalLabel = String(members.length).padStart(2, "0");
 
@@ -178,12 +94,6 @@ const TeamDetailsArea = ({ member, members, nextMember }: TeamDetailsAreaProps) 
                                         <dd>{location}</dd>
                                     </div>
                                 ) : null}
-                                {experience ? (
-                                    <div className="tp-team-profile-fact">
-                                        <dt>Experience</dt>
-                                        <dd>{experience}</dd>
-                                    </div>
-                                ) : null}
                                 {qualification ? (
                                     <div className="tp-team-profile-fact">
                                         <dt>Education</dt>
@@ -206,81 +116,6 @@ const TeamDetailsArea = ({ member, members, nextMember }: TeamDetailsAreaProps) 
                         </div>
                     </div>
                 </div>
-
-                {strengths.length ? (
-                    <div className="tp-team-profile-capabilities tp_fade_anim">
-                        <div className="tp-team-profile-section-head">
-                            <div className="tp-team-profile-section-intro">
-                                <span className="tp-team-profile-section-kicker">
-                                    What I do
-                                </span>
-                                <h2 className="tp-team-profile-section-title">
-                                    Capabilities
-                                </h2>
-                            </div>
-                            <p className="tp-team-profile-section-text">
-                                The skills {firstName} brings to every client
-                                project, from first brief to final delivery.
-                            </p>
-                        </div>
-
-                        <ul className="tp-team-profile-capability-list">
-                            {strengths.map((strength, index) => {
-                                const capability = getCapability(strength);
-
-                                return (
-                                    <li
-                                        className="tp-team-profile-capability"
-                                        key={strength}
-                                    >
-                                        <span className="tp-team-profile-capability-num">
-                                            {String(index + 1).padStart(2, "0")}
-                                        </span>
-                                        <span className="tp-team-profile-capability-icon">
-                                            {capability.icon}
-                                        </span>
-                                        <div className="tp-team-profile-capability-content">
-                                            <h3 className="tp-team-profile-capability-title">
-                                                {strength}
-                                            </h3>
-                                            <p className="tp-team-profile-capability-text">
-                                                {capability.note}
-                                            </p>
-                                        </div>
-                                    </li>
-                                );
-                            })}
-                        </ul>
-                    </div>
-                ) : null}
-
-                    {teamInfo.experience.length ? (
-                        <div className="tp-team-profile-story tp_fade_anim">
-                                <div className="tp-team-profile-experience">
-                                    <div className="tp-team-profile-story-head">
-                                        <span className="tp-team-profile-section-kicker">
-                                            Career path
-                                        </span>
-                                        <h2 className="tp-team-profile-section-title">
-                                            Experience
-                                        </h2>
-                                    </div>
-                                    <ol className="tp-team-profile-timeline">
-                                        {teamInfo.experience.map((item, index) => (
-                                            <li
-                                                className="tp-team-profile-timeline-item"
-                                                key={`${item}-${index}`}
-                                            >
-                                                <span className="tp-team-profile-timeline-marker">
-                                                    {String(index + 1).padStart(2, "0")}
-                                                </span>
-                                                <p>{item}</p>
-                                            </li>
-                                        ))}
-                                    </ol>
-                                </div>
-                        </div>
-                    ) : null}
 
                     <div className="tp-team-profile-contact tp_fade_anim">
                         <div className="tp-team-profile-contact-copy">

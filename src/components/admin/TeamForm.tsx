@@ -14,7 +14,7 @@ import { Input } from "@/components/admin/ui/input";
 import { Label } from "@/components/admin/ui/label";
 import { Switch } from "@/components/admin/ui/switch";
 import { Textarea } from "@/components/admin/ui/textarea";
-import type { TeamDetailItem, TeamSkill } from "@/types/team-dt";
+import type { TeamDetailItem } from "@/types/team-dt";
 
 const initialState: AdminFormState = { status: "idle", message: "" };
 
@@ -22,16 +22,11 @@ type TeamFormProps = {
   defaultValues?: {
     id: number;
     name: string;
-    slug: string;
     role: string;
     image: string;
     imageKey: string | null;
-    phone: string;
-    email: string;
     description: string;
     details: TeamDetailItem[];
-    experience: string[];
-    skills: TeamSkill[];
     sortOrder: number;
     published: boolean;
   };
@@ -39,10 +34,6 @@ type TeamFormProps = {
 
 function detailsText(details: TeamDetailItem[]) {
   return details.map((item) => `${item.label}: ${item.value}`).join("\n");
-}
-
-function skillsText(skills: TeamSkill[]) {
-  return skills.map((skill) => `${skill.title}: ${skill.value}`).join("\n");
 }
 
 export default function TeamForm({ defaultValues }: TeamFormProps) {
@@ -94,71 +85,21 @@ export default function TeamForm({ defaultValues }: TeamFormProps) {
         </FormField>
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-2">
-        <FormField
-          label="Slug"
-          htmlFor="slug"
-          error={state.fieldErrors?.slug?.[0]}
-          hint="Generated from the name when empty."
-        >
-          <Input
-            id="slug"
-            name="slug"
-            defaultValue={defaultValues?.slug}
-            maxLength={140}
-            aria-invalid={Boolean(state.fieldErrors?.slug) || undefined}
-          />
-        </FormField>
-
-        <FormField
-          label="Sort order"
-          htmlFor="sortOrder"
-          error={state.fieldErrors?.sortOrder?.[0]}
-        >
-          <Input
-            id="sortOrder"
-            type="number"
-            name="sortOrder"
-            defaultValue={defaultValues?.sortOrder ?? 0}
-            min={0}
-            max={100000}
-            aria-invalid={Boolean(state.fieldErrors?.sortOrder) || undefined}
-          />
-        </FormField>
-      </div>
-
-      <div className="grid gap-6 sm:grid-cols-2">
-        <FormField
-          label="Phone"
-          htmlFor="phone"
-          error={state.fieldErrors?.phone?.[0]}
-        >
-          <Input
-            id="phone"
-            name="phone"
-            defaultValue={defaultValues?.phone}
-            maxLength={60}
-            required
-            aria-invalid={Boolean(state.fieldErrors?.phone) || undefined}
-          />
-        </FormField>
-
-        <FormField
-          label="Email"
-          htmlFor="email"
-          error={state.fieldErrors?.email?.[0]}
-        >
-          <Input
-            id="email"
-            type="email"
-            name="email"
-            defaultValue={defaultValues?.email}
-            maxLength={200}
-            required
-            aria-invalid={Boolean(state.fieldErrors?.email) || undefined}
-          />
-        </FormField>
-      </div>
+      <FormField
+        label="Sort order"
+        htmlFor="sortOrder"
+        error={state.fieldErrors?.sortOrder?.[0]}
+      >
+        <Input
+          id="sortOrder"
+          type="number"
+          name="sortOrder"
+          defaultValue={defaultValues?.sortOrder ?? 0}
+          min={0}
+          max={100000}
+          aria-invalid={Boolean(state.fieldErrors?.sortOrder) || undefined}
+        />
+      </FormField>
 
       <FormField
         label="Description"
@@ -196,42 +137,6 @@ export default function TeamForm({ defaultValues }: TeamFormProps) {
           placeholder={"Location: Germany\nPosition: Founder & CEO"}
           className="min-h-28"
           aria-invalid={Boolean(state.fieldErrors?.detailsText) || undefined}
-        />
-      </FormField>
-
-      <FormField
-        label="Experience"
-        htmlFor="experienceText"
-        error={state.fieldErrors?.experienceText?.[0]}
-        hint="One item per line."
-      >
-        <Textarea
-          id="experienceText"
-          name="experienceText"
-          defaultValue={defaultValues?.experience.join("\n")}
-          placeholder="Creative Director at Artify Studio (2020-2024)"
-          className="min-h-28"
-          aria-invalid={
-            Boolean(state.fieldErrors?.experienceText) || undefined
-          }
-        />
-      </FormField>
-
-      <FormField
-        label="Skills"
-        htmlFor="skillsText"
-        error={state.fieldErrors?.skillsText?.[0]}
-        hint="One skill: percentage pair per line."
-      >
-        <Textarea
-          id="skillsText"
-          name="skillsText"
-          defaultValue={
-            defaultValues ? skillsText(defaultValues.skills) : undefined
-          }
-          placeholder={"UX Design: 75\nAPI Development: 82"}
-          className="min-h-28"
-          aria-invalid={Boolean(state.fieldErrors?.skillsText) || undefined}
         />
       </FormField>
 

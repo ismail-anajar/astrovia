@@ -42,7 +42,6 @@ export async function generateMetadata({
         keywords: [
             member.name,
             member.role,
-            ...member.skills.map((skill) => skill.title),
             "Astrovia Agency team",
         ],
         image: member.image,
