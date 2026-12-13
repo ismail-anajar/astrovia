@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath, revalidateTag } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
@@ -188,8 +188,7 @@ async function findUniqueSlug(
 }
 
 function revalidateContent(tag: string) {
-  revalidateTag(tag, { expire: 0 });
-  revalidatePath("/", "layout");
+  updateTag(tag);
 }
 
 function parseDetailLines(raw: string) {
