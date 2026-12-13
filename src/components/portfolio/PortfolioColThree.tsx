@@ -1,18 +1,22 @@
 "use client";
 import PortfolioProjectCard from "./subComponents/PortfolioProjectCard";
-import portfolioProjects from "@/data/portfolio-projects";
 import { portfolioFilters } from "@/data/portfolio-filters";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
+import type { PortfolioProject } from "@/types/portfolio-project-dt";
 
-const PortfolioColThree = () => {
+type PortfolioColThreeProps = {
+    projects: PortfolioProject[];
+};
+
+const PortfolioColThree = ({ projects }: PortfolioColThreeProps) => {
     const [activeTab, setActiveTab] = useState("all");
 
     // Filter projects by the real service they were made for
     const filteredPortfolio =
         activeTab === "all"
-            ? portfolioProjects
-            : portfolioProjects.filter((project) =>
+            ? projects
+            : projects.filter((project) =>
                   project.filters.includes(activeTab)
               );
 

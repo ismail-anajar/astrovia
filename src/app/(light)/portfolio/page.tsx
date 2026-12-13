@@ -1,6 +1,6 @@
 import PortfolioBreadcrumb from "@/components/breadcrumb/PortfolioBreadcrumb";
 import JsonLd from "@/components/seo/JsonLd";
-import portfolioProjects from "@/data/portfolio-projects";
+import { getGridPortfolio, getPortfolioDetails } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, itemListSchema, webPageSchema } from "@/lib/schema";
 import PortfolioColThree from "@/components/portfolio/PortfolioColThree";
@@ -19,7 +19,7 @@ export const metadata = pageMetadata({
   ],
 });
 
-const structuredData = [
+const buildStructuredData = (projects: Awaited<ReturnType<typeof getPortfolioDetails>>) => [
   webPageSchema({
     type: "CollectionPage",
     name: "Astrovia Agency selected work",
@@ -30,7 +30,7 @@ const structuredData = [
   itemListSchema(
     "Selected client work",
     "/portfolio",
-    portfolioProjects.map((project) => ({
+    projects.map((project) => ({
       name: project.title,
       path: `/portfolio/${project.slug}`,
       description: project.summary,
@@ -44,12 +44,47 @@ const structuredData = [
   ]),
 ];
 
-const PortfolioPage = () => {
+const PortfolioPage = async () => {
+  const [gridProjects, detailProjects] = await Promise.all([
+  getGridPortfolio(),
+  getPortfolioDetails(),
+  ]);
+  const detailBySlug = new Map(
+    detailProjects.map((project) => [project.slug, project]),
+  );
+  const projects = gridProjects.map((project) => {
+    const detail = detailBySlug.get(project.slug);
+    return (
+      detail ?? {
+        slug: project.slug,
+        title: project.title,
+        client: project.title,
+        category: project.category ?? "",
+        filters: project.filterCategory,
+        year: project.year ?? "",
+        location: "",
+        accent: "#ff3b3b",
+        summary: project.subtitle ?? "",
+        description: [],
+        services: project.tags,
+        deliverables: [],
+        cover: {
+          src: project.image,
+          width: 1600,
+          height: 1000,
+          alt: project.title,
+        },
+        gallery: [],
+      }
+    );
+  });
+  const structuredData = buildStructuredData(projects);
+
   return (
     <main>
       <JsonLd data={structuredData} />
       <PortfolioBreadcrumb />
-      <PortfolioColThree />
+      <PortfolioColThree projects={projects} />
     </main>
   );
 };
