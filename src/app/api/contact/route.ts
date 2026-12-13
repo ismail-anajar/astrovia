@@ -1,7 +1,10 @@
 import { NextResponse } from "next/server";
+import { headers } from "next/headers";
 import { Resend } from "resend";
 
 import { buildContactEmail } from "@/emails/contact-notification";
+import { prisma } from "@/lib/prisma";
+import { hashIp } from "@/lib/security";
 import type {
     ContactApiResponse,
     ContactFieldErrors,
@@ -11,9 +14,54 @@ import type {
 export const runtime = "nodejs";
 
 const EMAIL_PATTERN = /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/;
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const RATE_LIMIT_MAX = 5;
 
 const asString = (value: unknown) =>
     typeof value === "string" ? value.trim() : "";
+
+async function getRequestIpHash(): Promise<string | null> {
+    const headerList = await headers();
+    const forwardedFor = headerList.get("x-forwarded-for");
+    const ip =
+        forwardedFor?.split(",")[0]?.trim() ||
+        headerList.get("x-real-ip")?.trim() ||
+        null;
+
+    return ip ? hashIp(ip) : null;
+}
+
+async function isRateLimited(ipHash: string): Promise<boolean> {
+    const count = await prisma.inquiry.count({
+        where: {
+            ipHash,
+            createdAt: {
+                gte: new Date(Date.now() - RATE_LIMIT_WINDOW_MS),
+            },
+        },
+    });
+
+    return count >= RATE_LIMIT_MAX;
+}
+
+function buildConfirmationEmail(contact: ContactFormValues) {
+    const subject = "We received your inquiry — Astrovia Agency";
+    const safeName = contact.name.replace(/[&<>"']/g, "");
+    const html = `<!doctype html>
+<html>
+  <body style="margin:0;background:#f5f5f3;padding:32px;font-family:Arial,sans-serif;color:#222">
+    <div style="max-width:600px;margin:auto;background:#fff;border-radius:16px;padding:32px">
+      <p style="margin:0 0 8px;color:#fa2837;font-weight:700">ASTROVIA AGENCY</p>
+      <h1 style="margin:0 0 16px;font-size:28px">Thanks, ${safeName}.</h1>
+      <p style="line-height:1.7">We received your project inquiry and our team will review it shortly.</p>
+      <p style="line-height:1.7"><strong>Message summary:</strong><br>${contact.interests.join(", ") || "Project inquiry"} · ${contact.budget}</p>
+      <p style="margin:28px 0 0;line-height:1.7">Best regards,<br><strong>Astrovia Agency</strong></p>
+    </div>
+  </body>
+</html>`;
+    const text = `Thanks, ${contact.name}.\n\nWe received your project inquiry and our team will review it shortly.\n\nInterests: ${contact.interests.join(", ") || "Project inquiry"}\nBudget: ${contact.budget}\n\nBest regards,\nAstrovia Agency`;
+    return { subject, html, text };
+}
 
 const errorResponse = (
     message: string,
@@ -153,6 +201,39 @@ export async function POST(request: Request) {
         timeline,
         message,
     };
+
+    try {
+        const ipHash = await getRequestIpHash();
+
+        if (ipHash && (await isRateLimited(ipHash))) {
+            return errorResponse(
+                "Too many messages. Please try again in a few minutes.",
+                429
+            );
+        }
+
+        await prisma.inquiry.create({
+            data: {
+                name,
+                email,
+                company: company || null,
+                website: website || null,
+                interests,
+                budget,
+                exact: exact || null,
+                timeline: timeline || null,
+                message,
+                ipHash,
+            },
+        });
+    } catch (error) {
+        console.error("[contact] Could not save the inquiry:", error);
+        return errorResponse(
+            "We could not receive your message right now. Please try again later.",
+            500
+        );
+    }
+
     const { subject, html, text } = buildContactEmail(contact);
 
     try {
@@ -169,12 +250,29 @@ export async function POST(request: Request) {
 
         if (error) {
             console.error("[contact] Resend rejected the email:", error);
-
             return errorResponse(
                 isDevelopment
                     ? `Resend could not send the email: ${error.message}`
                     : "We could not send your message right now. Please try again later.",
                 502
+            );
+        }
+
+        const confirmation = buildConfirmationEmail(contact);
+        const confirmationResult = await resend.emails.send({
+            from,
+            to: [email],
+            replyTo: to,
+            subject: confirmation.subject,
+            html: confirmation.html,
+            text: confirmation.text,
+            tags: [{ name: "source", value: "contact-confirmation" }],
+        });
+
+        if (confirmationResult.error) {
+            console.error(
+                "[contact] Admin notification sent, but confirmation email failed:",
+                confirmationResult.error
             );
         }
 
