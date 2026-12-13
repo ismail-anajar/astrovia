@@ -45,6 +45,7 @@ const teamSchema = z.object({
   imageKey: z.string().trim().max(600).optional(),
   description: z.string().trim().min(1, "Description is required").max(3000),
   detailsText: z.string().max(4000),
+  skillsText: z.string().max(4000),
   sortOrder: z.coerce.number().int().min(0).max(100000),
   published: z.boolean(),
 });
@@ -187,6 +188,15 @@ function revalidateContent(tag: string) {
 }
 
 function parseDetailLines(raw: string) {
+  const excludedLabels = new Set([
+    "location",
+    "based in",
+    "phone",
+    "phone number",
+    "email",
+    "experience",
+  ]);
+
   return raw
     .split(/\r?\n/)
     .map((line) => line.trim())
@@ -194,13 +204,26 @@ function parseDetailLines(raw: string) {
     .flatMap((line) => {
       const index = line.indexOf(":");
       if (index < 1) return [];
+      const label = line.slice(0, index).trim();
+      if (excludedLabels.has(label.toLowerCase())) return [];
       return [
         {
-          label: line.slice(0, index).trim(),
+          label,
           value: line.slice(index + 1).trim(),
         },
       ];
     });
+}
+
+function parseSkillTags(raw: string) {
+  return [
+    ...new Set(
+      raw
+        .split(/\r?\n/)
+        .map((tag) => tag.trim())
+        .filter(Boolean),
+    ),
+  ];
 }
 
 function parseTags(raw: string) {
@@ -445,6 +468,7 @@ export async function saveTeamMember(
     imageKey: optionalText(formData, "imageKey"),
     description: text(formData, "description"),
     detailsText: text(formData, "detailsText"),
+    skillsText: text(formData, "skillsText"),
     sortOrder: text(formData, "sortOrder") || "0",
     published: formData.get("published") === "on",
   });
@@ -471,7 +495,7 @@ export async function saveTeamMember(
     description: parsed.data.description,
     details: parseDetailLines(parsed.data.detailsText),
     experience: [],
-    skills: [],
+    skills: parseSkillTags(parsed.data.skillsText),
     sortOrder: parsed.data.sortOrder,
     published: parsed.data.published,
   };

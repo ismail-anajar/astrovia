@@ -5,6 +5,7 @@ import { unstable_cache } from "next/cache";
 import { Prisma } from "@/generated/prisma/client";
 import { CACHE_KEYS, CACHE_TAGS } from "@/lib/cache-tags";
 import { prisma } from "@/lib/prisma";
+import { parseTeamDetails, parseTeamSkillTags } from "@/lib/team-content";
 import { parseServiceDetailContent } from "@/lib/service-detail-content";
 import type {
   PublicFaq,
@@ -13,7 +14,6 @@ import type {
 } from "@/types/content";
 import type { ServiceDetail } from "@/types/service-detail-dt";
 import type { serviceDT } from "@/types/service-dt";
-import type { TeamDetailItem } from "@/types/team-dt";
 import type { PortfolioProject } from "@/types/portfolio-project-dt";
 
 type ServiceRecord = {
@@ -103,12 +103,14 @@ const getCachedTeam = unstable_cache(
         image: true,
         description: true,
         details: true,
+        skills: true,
       },
     });
 
     return rows.map((row) => ({
       ...row,
-      details: parseDetails(row.details),
+      details: parseTeamDetails(row.details),
+      skills: parseTeamSkillTags(row.skills),
     }));
   },
   [CACHE_KEYS.team],
@@ -304,21 +306,4 @@ export async function getFaqs(): Promise<PublicFaq[]> {
 
 function isPortfolioDetail(value: Prisma.JsonValue): boolean {
   return Boolean(value && typeof value === "object" && !Array.isArray(value));
-}
-
-function parseDetails(value: Prisma.JsonValue): TeamDetailItem[] {
-  if (!Array.isArray(value)) return [];
-
-  return value.flatMap((item) => {
-    if (
-      item &&
-      typeof item === "object" &&
-      !Array.isArray(item) &&
-      typeof item.label === "string" &&
-      typeof item.value === "string"
-    ) {
-      return [{ label: item.label, value: item.value }];
-    }
-    return [];
-  });
 }

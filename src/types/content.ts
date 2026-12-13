@@ -8,6 +8,7 @@ export type PublicTeamMember = {
   image: string;
   description: string;
   details: TeamDetailItem[];
+  skills: string[];
 };
 
 export type PublicPortfolioProject = {

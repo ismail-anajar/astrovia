@@ -1,8 +1,7 @@
 import "server-only";
 
-import { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
-import type { TeamDetailItem } from "@/types/team-dt";
+import { parseTeamDetails, parseTeamSkillTags } from "@/lib/team-content";
 
 export async function getAdminServices() {
   return prisma.service.findMany({
@@ -19,23 +18,43 @@ export async function getAdminService(id: number) {
 }
 
 export async function getAdminTeamMembers() {
-  const rows = await prisma.teamMember.findMany({
+  return prisma.teamMember.findMany({
     orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
+    select: {
+      id: true,
+      slug: true,
+      name: true,
+      role: true,
+      image: true,
+      sortOrder: true,
+      published: true,
+    },
   });
-
-  return rows.map((row) => ({
-    ...row,
-    details: parseDetails(row.details),
-  }));
 }
 
 export async function getAdminTeamMember(id: number) {
-  const row = await prisma.teamMember.findUnique({ where: { id } });
+  const row = await prisma.teamMember.findUnique({
+    where: { id },
+    select: {
+      id: true,
+      slug: true,
+      name: true,
+      role: true,
+      image: true,
+      imageKey: true,
+      description: true,
+      details: true,
+      skills: true,
+      sortOrder: true,
+      published: true,
+    },
+  });
   if (!row) return null;
 
   return {
     ...row,
-    details: parseDetails(row.details),
+    details: parseTeamDetails(row.details),
+    skills: parseTeamSkillTags(row.skills),
   };
 }
 
@@ -85,21 +104,4 @@ export async function getAdminCounts() {
     ]);
 
   return { services, team, portfolio, faqs, inquiries, newInquiries };
-}
-
-function parseDetails(value: Prisma.JsonValue): TeamDetailItem[] {
-  if (!Array.isArray(value)) return [];
-
-  return value.flatMap((item) => {
-    if (
-      item &&
-      typeof item === "object" &&
-      !Array.isArray(item) &&
-      typeof item.label === "string" &&
-      typeof item.value === "string"
-    ) {
-      return [{ label: item.label, value: item.value }];
-    }
-    return [];
-  });
 }

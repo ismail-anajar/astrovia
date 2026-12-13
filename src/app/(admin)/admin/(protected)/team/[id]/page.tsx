@@ -43,6 +43,7 @@ export default async function EditTeamMemberPage({
               imageKey: member.imageKey,
               description: member.description,
               details: member.details,
+              skills: member.skills,
               sortOrder: member.sortOrder,
               published: member.published,
             }}

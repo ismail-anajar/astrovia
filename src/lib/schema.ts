@@ -310,6 +310,7 @@ export function personSchema(member: PublicTeamMember): SchemaNode {
         url,
         image: absoluteUrl(member.image),
         worksFor: { "@id": organizationId },
+        knowsAbout: member.skills,
         mainEntityOfPage: { "@id": `${url}#webpage` },
     };
 }

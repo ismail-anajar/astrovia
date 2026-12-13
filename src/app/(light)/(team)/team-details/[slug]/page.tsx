@@ -1,6 +1,6 @@
 import TeamDetailsArea from "@/components/team/TeamDetailsArea";
 import JsonLd from "@/components/seo/JsonLd";
-import { getTeamMemberBySlug, getTeamMembers } from "@/lib/content";
+import { getTeamMemberBySlug } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import {
     breadcrumbSchema,
@@ -42,6 +42,7 @@ export async function generateMetadata({
         keywords: [
             member.name,
             member.role,
+            ...member.skills,
             "Astrovia Agency team",
         ],
         image: member.image,
@@ -59,12 +60,6 @@ export default async function TeamDetails({ params }: TeamDetailsPageProps) {
     }
 
     const memberPath = `/team-details/${member.slug}`;
-    const members = await getTeamMembers();
-    const memberIndex = members.findIndex((item) => item.slug === member.slug);
-    const nextMember =
-        members.length > 1
-            ? members[(memberIndex + 1) % members.length]
-            : null;
     const structuredData = [
         webPageSchema({
             type: "ProfilePage",
@@ -84,7 +79,7 @@ export default async function TeamDetails({ params }: TeamDetailsPageProps) {
     return (
         <main>
             <JsonLd data={structuredData} />
-            <TeamDetailsArea member={member} members={members} nextMember={nextMember} />
+            <TeamDetailsArea member={member} />
         </main>
     );
 }

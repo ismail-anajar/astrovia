@@ -27,13 +27,26 @@ type TeamFormProps = {
     imageKey: string | null;
     description: string;
     details: TeamDetailItem[];
+    skills: string[];
     sortOrder: number;
     published: boolean;
   };
 };
 
+const excludedDetailLabels = new Set([
+  "location",
+  "based in",
+  "phone",
+  "phone number",
+  "email",
+  "experience",
+]);
+
 function detailsText(details: TeamDetailItem[]) {
-  return details.map((item) => `${item.label}: ${item.value}`).join("\n");
+  return details
+    .filter((item) => !excludedDetailLabels.has(item.label.trim().toLowerCase()))
+    .map((item) => `${item.label}: ${item.value}`)
+    .join("\n");
 }
 
 export default function TeamForm({ defaultValues }: TeamFormProps) {
@@ -134,9 +147,25 @@ export default function TeamForm({ defaultValues }: TeamFormProps) {
           defaultValue={
             defaultValues ? detailsText(defaultValues.details) : undefined
           }
-          placeholder={"Location: Germany\nPosition: Founder & CEO"}
+          placeholder={"Qualification: Bachelor's degree\nLanguages: Arabic, English"}
           className="min-h-28"
           aria-invalid={Boolean(state.fieldErrors?.detailsText) || undefined}
+        />
+      </FormField>
+
+      <FormField
+        label="Skill tags"
+        htmlFor="skillsText"
+        error={state.fieldErrors?.skillsText?.[0]}
+        hint="One skill per line."
+      >
+        <Textarea
+          id="skillsText"
+          name="skillsText"
+          defaultValue={defaultValues?.skills.join("\n")}
+          placeholder={"React\nNext.js\nNode.js"}
+          className="min-h-28"
+          aria-invalid={Boolean(state.fieldErrors?.skillsText) || undefined}
         />
       </FormField>
 

@@ -891,7 +891,6 @@ async function seedTeam() {
       description:
         "Full-Stack Developer building high-performance, responsive, and maintainable web applications. Specializes in frontend development with React and Next.js, with backend experience in Node.js and NestJS across the full product lifecycle.",
       details: [
-        { label: "Location", value: "Casablanca, Morocco" },
         { label: "Position", value: "Full-Stack Developer" },
         {
           label: "Qualification",
@@ -903,7 +902,7 @@ async function seedTeam() {
         },
       ],
       experience: [],
-      skills: [],
+      skills: ["Frontend Development", "Full-Stack Applications", "Backend & API Integration"],
       sortOrder: 1,
       published: true,
     },
@@ -916,7 +915,6 @@ async function seedTeam() {
       description:
         "Full-Stack Developer building high-performance, responsive, and maintainable web applications. Specializes in frontend development with React and Next.js, with backend experience in Node.js and NestJS across the full product lifecycle.",
       details: [
-        { label: "Location", value: "Casablanca, Morocco" },
         { label: "Position", value: "Full-Stack Developer" },
         {
           label: "Qualification",
@@ -928,7 +926,7 @@ async function seedTeam() {
         },
       ],
       experience: [],
-      skills: [],
+      skills: ["Frontend Development", "Full-Stack Applications", "Backend & API Integration"],
       sortOrder: 1,
       published: true,
     },
