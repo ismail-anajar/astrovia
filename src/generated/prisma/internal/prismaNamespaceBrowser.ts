@@ -213,6 +213,7 @@ export const InquiryScalarFieldEnum = {
   id: 'id',
   name: 'name',
   email: 'email',
+  phone: 'phone',
   company: 'company',
   website: 'website',
   interests: 'interests',

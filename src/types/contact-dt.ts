@@ -1,6 +1,7 @@
 export interface ContactFormValues {
     name: string;
     email: string;
+    phone?: string;
     company?: string;
     website?: string;
     interests: string[];

@@ -28,7 +28,6 @@ export const siteConfig = {
    * Add the street address and city when they are confirmed. They enable
    * stronger local SEO and LocalBusiness rich results.
    * Example:
-   * telephone: "+1 555 010 0000",
    * address: {
    *   streetAddress: "123 Main Street",
    *   addressLocality: "New York",
@@ -37,7 +36,7 @@ export const siteConfig = {
    *   addressCountry: "US",
    * },
    */
-  telephone: undefined as string | undefined,
+  telephone: "+1 (718) 708-3855",
   address: {
     addressCountry: "US",
   } as

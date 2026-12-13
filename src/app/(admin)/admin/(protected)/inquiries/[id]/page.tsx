@@ -38,6 +38,13 @@ export default async function AdminInquiryPage({
 
   const fields = [
     { label: "Email", value: inquiry.email, href: `mailto:${inquiry.email}` },
+    {
+      label: "Phone",
+      value: inquiry.phone || "—",
+      href: inquiry.phone
+        ? `tel:${inquiry.phone.replace(/[^\d+]/g, "")}`
+        : undefined,
+    },
     { label: "Company", value: inquiry.company || "—" },
     { label: "Website", value: inquiry.website || "—" },
     { label: "Budget", value: inquiry.budget },

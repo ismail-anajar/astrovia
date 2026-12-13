@@ -124,6 +124,19 @@ const ContactMeForm = () => {
             </div>
             <div className="mb-15">
                 <input
+                    type="tel"
+                    className="tp-input"
+                    placeholder="Phone Number (optional)"
+                    autoComplete="tel"
+                    maxLength={40}
+                    {...register("phone")}
+                />
+                {errors.phone && (
+                    <span className="form-error">{errors.phone.message}</span>
+                )}
+            </div>
+            <div className="mb-15">
+                <input
                     type="text"
                     className="tp-input"
                     placeholder="Company Name"

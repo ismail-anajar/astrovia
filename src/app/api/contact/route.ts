@@ -97,6 +97,7 @@ export async function POST(request: Request) {
 
     const name = asString(values.name);
     const email = asString(values.email).toLowerCase();
+    const phone = asString(values.phone);
     const company = asString(values.company);
     const website = asString(values.website);
     const budget = asString(values.budget);
@@ -123,6 +124,10 @@ export async function POST(request: Request) {
         fieldErrors.email = "Please enter your email address.";
     } else if (email.length > 254 || !EMAIL_PATTERN.test(email)) {
         fieldErrors.email = "Please enter a valid email address.";
+    }
+
+    if (phone.length > 40) {
+        fieldErrors.phone = "Phone number must be 40 characters or fewer.";
     }
 
     if (company.length > 120) {
@@ -193,6 +198,7 @@ export async function POST(request: Request) {
     const contact: ContactFormValues = {
         name,
         email,
+        phone: phone || undefined,
         company,
         website,
         interests,
@@ -216,6 +222,7 @@ export async function POST(request: Request) {
             data: {
                 name,
                 email,
+                phone: phone || null,
                 company: company || null,
                 website: website || null,
                 interests,

@@ -55,6 +55,15 @@ const BrandingStudioFooter = () => {
                     {siteConfig.email}
                   </Link>
                 </h4>
+                {siteConfig.telephone ? (
+                  <h4 className="tp-footer-email tp-ff-sequel-roman text-white">
+                    <Link
+                      href={`tel:${siteConfig.telephone.replace(/[^\d+]/g, "")}`}
+                    >
+                      {siteConfig.telephone}
+                    </Link>
+                  </h4>
+                ) : null}
               </div>
             </div>
           </div>

@@ -38,6 +38,7 @@ export type InquiryMinAggregateOutputType = {
   id: number | null
   name: string | null
   email: string | null
+  phone: string | null
   company: string | null
   website: string | null
   budget: string | null
@@ -54,6 +55,7 @@ export type InquiryMaxAggregateOutputType = {
   id: number | null
   name: string | null
   email: string | null
+  phone: string | null
   company: string | null
   website: string | null
   budget: string | null
@@ -70,6 +72,7 @@ export type InquiryCountAggregateOutputType = {
   id: number
   name: number
   email: number
+  phone: number
   company: number
   website: number
   interests: number
@@ -97,6 +100,7 @@ export type InquiryMinAggregateInputType = {
   id?: true
   name?: true
   email?: true
+  phone?: true
   company?: true
   website?: true
   budget?: true
@@ -113,6 +117,7 @@ export type InquiryMaxAggregateInputType = {
   id?: true
   name?: true
   email?: true
+  phone?: true
   company?: true
   website?: true
   budget?: true
@@ -129,6 +134,7 @@ export type InquiryCountAggregateInputType = {
   id?: true
   name?: true
   email?: true
+  phone?: true
   company?: true
   website?: true
   interests?: true
@@ -233,6 +239,7 @@ export type InquiryGroupByOutputType = {
   id: number
   name: string
   email: string
+  phone: string | null
   company: string | null
   website: string | null
   interests: string[]
@@ -273,6 +280,7 @@ export type InquiryWhereInput = {
   id?: Prisma.IntFilter<"Inquiry"> | number
   name?: Prisma.StringFilter<"Inquiry"> | string
   email?: Prisma.StringFilter<"Inquiry"> | string
+  phone?: Prisma.StringNullableFilter<"Inquiry"> | string | null
   company?: Prisma.StringNullableFilter<"Inquiry"> | string | null
   website?: Prisma.StringNullableFilter<"Inquiry"> | string | null
   interests?: Prisma.StringNullableListFilter<"Inquiry">
@@ -290,6 +298,7 @@ export type InquiryOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  phone?: Prisma.SortOrderInput | Prisma.SortOrder
   company?: Prisma.SortOrderInput | Prisma.SortOrder
   website?: Prisma.SortOrderInput | Prisma.SortOrder
   interests?: Prisma.SortOrder
@@ -310,6 +319,7 @@ export type InquiryWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.InquiryWhereInput | Prisma.InquiryWhereInput[]
   name?: Prisma.StringFilter<"Inquiry"> | string
   email?: Prisma.StringFilter<"Inquiry"> | string
+  phone?: Prisma.StringNullableFilter<"Inquiry"> | string | null
   company?: Prisma.StringNullableFilter<"Inquiry"> | string | null
   website?: Prisma.StringNullableFilter<"Inquiry"> | string | null
   interests?: Prisma.StringNullableListFilter<"Inquiry">
@@ -327,6 +337,7 @@ export type InquiryOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  phone?: Prisma.SortOrderInput | Prisma.SortOrder
   company?: Prisma.SortOrderInput | Prisma.SortOrder
   website?: Prisma.SortOrderInput | Prisma.SortOrder
   interests?: Prisma.SortOrder
@@ -352,6 +363,7 @@ export type InquiryScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"Inquiry"> | number
   name?: Prisma.StringWithAggregatesFilter<"Inquiry"> | string
   email?: Prisma.StringWithAggregatesFilter<"Inquiry"> | string
+  phone?: Prisma.StringNullableWithAggregatesFilter<"Inquiry"> | string | null
   company?: Prisma.StringNullableWithAggregatesFilter<"Inquiry"> | string | null
   website?: Prisma.StringNullableWithAggregatesFilter<"Inquiry"> | string | null
   interests?: Prisma.StringNullableListFilter<"Inquiry">
@@ -368,6 +380,7 @@ export type InquiryScalarWhereWithAggregatesInput = {
 export type InquiryCreateInput = {
   name: string
   email: string
+  phone?: string | null
   company?: string | null
   website?: string | null
   interests?: Prisma.InquiryCreateinterestsInput | string[]
@@ -385,6 +398,7 @@ export type InquiryUncheckedCreateInput = {
   id?: number
   name: string
   email: string
+  phone?: string | null
   company?: string | null
   website?: string | null
   interests?: Prisma.InquiryCreateinterestsInput | string[]
@@ -401,6 +415,7 @@ export type InquiryUncheckedCreateInput = {
 export type InquiryUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   company?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   interests?: Prisma.InquiryUpdateinterestsInput | string[]
@@ -418,6 +433,7 @@ export type InquiryUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   company?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   interests?: Prisma.InquiryUpdateinterestsInput | string[]
@@ -435,6 +451,7 @@ export type InquiryCreateManyInput = {
   id?: number
   name: string
   email: string
+  phone?: string | null
   company?: string | null
   website?: string | null
   interests?: Prisma.InquiryCreateinterestsInput | string[]
@@ -451,6 +468,7 @@ export type InquiryCreateManyInput = {
 export type InquiryUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   company?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   interests?: Prisma.InquiryUpdateinterestsInput | string[]
@@ -468,6 +486,7 @@ export type InquiryUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   company?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   interests?: Prisma.InquiryUpdateinterestsInput | string[]
@@ -485,6 +504,7 @@ export type InquiryCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  phone?: Prisma.SortOrder
   company?: Prisma.SortOrder
   website?: Prisma.SortOrder
   interests?: Prisma.SortOrder
@@ -506,6 +526,7 @@ export type InquiryMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  phone?: Prisma.SortOrder
   company?: Prisma.SortOrder
   website?: Prisma.SortOrder
   budget?: Prisma.SortOrder
@@ -522,6 +543,7 @@ export type InquiryMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  phone?: Prisma.SortOrder
   company?: Prisma.SortOrder
   website?: Prisma.SortOrder
   budget?: Prisma.SortOrder
@@ -557,6 +579,7 @@ export type InquirySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   id?: boolean
   name?: boolean
   email?: boolean
+  phone?: boolean
   company?: boolean
   website?: boolean
   interests?: boolean
@@ -574,6 +597,7 @@ export type InquirySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   id?: boolean
   name?: boolean
   email?: boolean
+  phone?: boolean
   company?: boolean
   website?: boolean
   interests?: boolean
@@ -591,6 +615,7 @@ export type InquirySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   id?: boolean
   name?: boolean
   email?: boolean
+  phone?: boolean
   company?: boolean
   website?: boolean
   interests?: boolean
@@ -608,6 +633,7 @@ export type InquirySelectScalar = {
   id?: boolean
   name?: boolean
   email?: boolean
+  phone?: boolean
   company?: boolean
   website?: boolean
   interests?: boolean
@@ -621,7 +647,7 @@ export type InquirySelectScalar = {
   updatedAt?: boolean
 }
 
-export type InquiryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "company" | "website" | "interests" | "budget" | "exact" | "timeline" | "message" | "ipHash" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["inquiry"]>
+export type InquiryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "phone" | "company" | "website" | "interests" | "budget" | "exact" | "timeline" | "message" | "ipHash" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["inquiry"]>
 
 export type $InquiryPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Inquiry"
@@ -630,6 +656,7 @@ export type $InquiryPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     id: number
     name: string
     email: string
+    phone: string | null
     company: string | null
     website: string | null
     interests: string[]
@@ -1067,6 +1094,7 @@ export interface InquiryFieldRefs {
   readonly id: Prisma.FieldRef<"Inquiry", 'Int'>
   readonly name: Prisma.FieldRef<"Inquiry", 'String'>
   readonly email: Prisma.FieldRef<"Inquiry", 'String'>
+  readonly phone: Prisma.FieldRef<"Inquiry", 'String'>
   readonly company: Prisma.FieldRef<"Inquiry", 'String'>
   readonly website: Prisma.FieldRef<"Inquiry", 'String'>
   readonly interests: Prisma.FieldRef<"Inquiry", 'String[]'>

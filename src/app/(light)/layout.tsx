@@ -43,7 +43,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body className={`${inter.variable} ${jost.variable}`}>
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
         <Analytics />

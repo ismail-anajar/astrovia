@@ -143,6 +143,7 @@ model Inquiry {
   id        Int           @id @default(autoincrement())
   name      String
   email     String
+  phone     String?
   company   String?
   website   String?
   interests String[]

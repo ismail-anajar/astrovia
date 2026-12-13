@@ -112,6 +112,15 @@ export const buildContactEmail = (values: ContactFormValues): ContactEmail => {
         </tr>`);
     }
 
+    const phoneRow = values.phone
+        ? `<tr>
+            <td colspan="2" style="padding: 18px 0; border-top: 1px solid #eceae5;">
+                <p style="margin: 0 0 6px; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #9a968f;">Phone</p>
+                <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #1e1e1e; word-break: break-word;">${escapeHtml(values.phone)}</p>
+            </td>
+        </tr>`
+        : "";
+
     const interestChips = values.interests
         .map(
             (interest) =>
@@ -201,6 +210,7 @@ export const buildContactEmail = (values: ContactFormValues): ContactEmail => {
                                     <td class="email-px" style="padding: 28px 36px 0;">
                                         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top: 1px solid #eceae5;">
                                             ${detailRows.join("")}
+                                            ${phoneRow}
                                             ${interestsRow}
                                         </table>
                                     </td>
@@ -255,6 +265,7 @@ export const buildContactEmail = (values: ContactFormValues): ContactEmail => {
         "",
         `Name: ${values.name}`,
         `Email: ${values.email}`,
+        ...(values.phone ? [`Phone: ${values.phone}`] : []),
         ...(values.company ? [`Company: ${values.company}`] : []),
         ...(values.website ? [`Website: ${values.website}`] : []),
         ...(values.interests.length

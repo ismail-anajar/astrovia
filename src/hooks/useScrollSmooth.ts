@@ -49,9 +49,15 @@ export default function useScrollSmooth() {
   // Re-scan the effects after every route change once the new DOM is laid out.
   useEffect(() => {
     const smoother = ScrollSmoother.get();
-    if (!smoother) return;
+    if (smoother) {
+      smoother.scrollTo(0, false);
+    } else {
+      window.scrollTo(0, 0);
+    }
 
     let frame = requestAnimationFrame(() => {
+      if (!smoother) return;
+
       frame = requestAnimationFrame(() => {
         smoother.effects().forEach((effect) => effect.kill());
         smoother.effects("[data-speed], [data-lag]");
