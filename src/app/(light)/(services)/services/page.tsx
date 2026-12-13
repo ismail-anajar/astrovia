@@ -3,7 +3,7 @@ import ServiceGallery from "@/components/gallery/ServiceGallery";
 import PageBanner from "@/components/banner/PageBanner";
 import ServiceArea from "@/components/service/ServiceArea";
 import JsonLd from "@/components/seo/JsonLd";
-import { getServiceList } from "@/lib/content";
+import { getServiceList, getServicesPageContent } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, itemListSchema, webPageSchema } from "@/lib/schema";
 
@@ -25,7 +25,10 @@ export const metadata = pageMetadata({
 });
 
 const page = async () => {
-  const services = await getServiceList();
+  const [services, pageContent] = await Promise.all([
+    getServiceList(),
+    getServicesPageContent(),
+  ]);
   const structuredData = [
     webPageSchema({
       type: "CollectionPage",
@@ -54,13 +57,24 @@ const page = async () => {
   return (
     <main>
       <JsonLd data={structuredData} />
-      <ServiceIntroBanner />
-      <PageBanner
-        src="/assets/img/banner/services-banner.png"
-        alt="BMD branded delivery van wrapped in the new identity"
+      <ServiceIntroBanner
+        title={pageContent.introTitle}
+        scrollLabel={pageContent.scrollLabel}
       />
-      <ServiceArea services={services} />
-      <ServiceGallery />
+      <PageBanner
+        src={pageContent.bannerImage}
+        alt={pageContent.bannerAlt}
+      />
+      <ServiceArea
+        services={services}
+        sectionTitle={pageContent.sectionTitle}
+      />
+      <ServiceGallery
+        title={pageContent.galleryTitle}
+        link={pageContent.galleryLink}
+        linkLabel={pageContent.galleryLinkLabel}
+        images={pageContent.galleryImages}
+      />
     </main>
   );
 };

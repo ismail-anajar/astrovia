@@ -10,6 +10,10 @@ export async function getAdminServices() {
   });
 }
 
+export async function getAdminServicesPageContent() {
+  return prisma.servicesPageContent.findUnique({ where: { id: 1 } });
+}
+
 export async function getAdminService(id: number) {
   return prisma.service.findUnique({ where: { id } });
 }

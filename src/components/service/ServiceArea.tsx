@@ -9,9 +9,14 @@ import gsap from "gsap";
 
 type ServiceAreaProps = {
   services?: serviceDT[];
+  sectionTitle?: string;
 };
 
-const ServiceArea = ({ services = servicesData }: ServiceAreaProps) => {
+const ServiceArea = ({
+  services = servicesData,
+  sectionTitle =
+    "Not just websites. Not just campaigns.\nAt Astrovia, we craft digital journeys\nwith purpose in every pixel.",
+}: ServiceAreaProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const imageRefs = useRef<HTMLDivElement[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -72,11 +77,12 @@ const ServiceArea = ({ services = servicesData }: ServiceAreaProps) => {
           <div className="col-xxl-11 col-xl-12">
             <div className="tp-about-title-wrap mb-30">
               <h2 className="tp-section-title reveal-text">
-                Not just websites. Not just campaigns.
-                <br />
-                At Astrovia, we craft digital journeys
-                <br />
-                with purpose in every pixel.
+                {sectionTitle.split("\n").map((line, index) => (
+                  <span key={`${line}-${index}`}>
+                    {index > 0 ? <br /> : null}
+                    {line}
+                  </span>
+                ))}
               </h2>
             </div>
           </div>

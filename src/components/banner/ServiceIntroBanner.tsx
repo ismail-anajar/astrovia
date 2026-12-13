@@ -1,7 +1,15 @@
 import { ArrowBottomIconTwo } from "@/svg/ArrowIcons";
 import { ScrollLink } from "../common/ScrollLink";
 
-const ServiceIntroBanner = () => {
+type ServiceIntroBannerProps = {
+  title?: string;
+  scrollLabel?: string;
+};
+
+const ServiceIntroBanner = ({
+  title = "We bring ideas to life through design, technology, and content",
+  scrollLabel = "scroll to explore",
+}: ServiceIntroBannerProps) => {
   return (
     <>
       <div className="inner-service-banner-area about-us-spacing pb-140">
@@ -13,8 +21,7 @@ const ServiceIntroBanner = () => {
                 data-delay=".3"
               >
                 <h1 className="about-us-title tp-ff-sequel-medium">
-                  We bring ideas to life through design, technology, and
-                  content
+                  {title}
                 </h1>
               </div>
             </div>
@@ -27,7 +34,7 @@ const ServiceIntroBanner = () => {
             <div className="col-sm-6">
               <div className="inner-service-banner-scroll smooth mb-10">
                 <ScrollLink target="#service">
-                  scroll to explore
+                  {scrollLabel}
                   <span>
                     <ArrowBottomIconTwo />
                   </span>

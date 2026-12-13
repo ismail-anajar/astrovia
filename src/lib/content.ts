@@ -25,6 +25,69 @@ type ServiceRecord = {
   detailContent: Prisma.JsonValue | null;
 };
 
+export type ServicesPageContent = {
+  introTitle: string;
+  scrollLabel: string;
+  bannerImage: string;
+  bannerAlt: string;
+  sectionTitle: string;
+  galleryTitle: string;
+  galleryLink: string;
+  galleryLinkLabel: string;
+  galleryImages: string[];
+};
+
+export const defaultServicesPageContent: ServicesPageContent = {
+  introTitle:
+    "We bring ideas to life through design, technology, and content",
+  scrollLabel: "scroll to explore",
+  bannerImage: "/assets/img/banner/services-banner.png",
+  bannerAlt: "BMD branded delivery van wrapped in the new identity",
+  sectionTitle:
+    "Not just websites. Not just campaigns.\nAt Astrovia, we craft digital journeys\nwith purpose in every pixel.",
+  galleryTitle: "Explore\nThe Portfolio",
+  galleryLink: "/portfolio",
+  galleryLinkLabel: "Discover Now",
+  galleryImages: [],
+};
+
+const getCachedServicesPageContent = unstable_cache(
+  async (): Promise<ServicesPageContent> => {
+    try {
+      const row = await prisma.servicesPageContent.findUnique({
+        where: { id: 1 },
+      });
+      if (!row) return defaultServicesPageContent;
+
+      const galleryImages = Array.isArray(row.galleryImages)
+        ? row.galleryImages.filter(
+            (image): image is string => typeof image === "string",
+          )
+        : [];
+
+      return {
+        introTitle: row.introTitle,
+        scrollLabel: row.scrollLabel,
+        bannerImage: row.bannerImage ?? defaultServicesPageContent.bannerImage,
+        bannerAlt: row.bannerAlt,
+        sectionTitle: row.sectionTitle,
+        galleryTitle: row.galleryTitle,
+        galleryLink: row.galleryLink,
+        galleryLinkLabel: row.galleryLinkLabel,
+        galleryImages,
+      };
+    } catch (error) {
+      console.warn(
+        "Could not load services page content from the database; using defaults.",
+        error,
+      );
+      return defaultServicesPageContent;
+    }
+  },
+  [CACHE_KEYS.services],
+  { tags: [CACHE_TAGS.services], revalidate: 3600 },
+);
+
 const getCachedServiceRecords = unstable_cache(
   async (): Promise<ServiceRecord[]> => {
     try {
@@ -147,6 +210,10 @@ export async function getServiceList(): Promise<serviceDT[]> {
     description: record.description,
     image: record.image ?? undefined,
   }));
+}
+
+export async function getServicesPageContent(): Promise<ServicesPageContent> {
+  return getCachedServicesPageContent();
 }
 
 export async function getServiceDetails(): Promise<ServiceDetail[]> {

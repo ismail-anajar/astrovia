@@ -66,6 +66,22 @@ model Service {
   @@index([published, sortOrder])
 }
 
+model ServicesPageContent {
+  id               Int      @id @default(1)
+  introTitle       String
+  scrollLabel      String
+  bannerImage      String?
+  bannerImageKey   String?
+  bannerAlt        String
+  sectionTitle     String
+  galleryTitle     String
+  galleryLink      String
+  galleryLinkLabel String
+  galleryImages    Json
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
 model TeamMember {
   id          Int      @id @default(autoincrement())
   slug        String   @unique

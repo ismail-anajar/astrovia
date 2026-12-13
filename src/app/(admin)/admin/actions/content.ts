@@ -77,6 +77,19 @@ const faqSchema = z.object({
   published: z.boolean(),
 });
 
+const servicesPageSchema = z.object({
+  introTitle: z.string().trim().min(1, "Intro title is required").max(300),
+  scrollLabel: z.string().trim().min(1, "Scroll label is required").max(100),
+  bannerImage: z.string().trim().max(600).optional(),
+  bannerImageKey: z.string().trim().max(600).optional(),
+  bannerAlt: z.string().trim().max(300).optional(),
+  sectionTitle: z.string().trim().min(1, "Section title is required").max(600),
+  galleryTitle: z.string().trim().min(1, "Gallery title is required").max(200),
+  galleryLink: z.string().trim().min(1, "Gallery link is required").max(300),
+  galleryLinkLabel: z.string().trim().min(1, "Button label is required").max(100),
+  galleryImagesText: z.string().max(10000),
+});
+
 function text(formData: FormData, key: string): string {
   return String(formData.get(key) ?? "").trim();
 }
@@ -208,6 +221,76 @@ function parseTags(raw: string) {
     .split(",")
     .map((tag) => tag.trim())
     .filter(Boolean);
+}
+
+export async function saveServicesPageContent(
+  _state: AdminFormState,
+  formData: FormData,
+): Promise<AdminFormState> {
+  await requireAdmin();
+
+  const parsed = servicesPageSchema.safeParse({
+    introTitle: text(formData, "introTitle"),
+    scrollLabel: text(formData, "scrollLabel"),
+    bannerImage: optionalText(formData, "bannerImage"),
+    bannerImageKey: optionalText(formData, "bannerImageKey"),
+    bannerAlt: optionalText(formData, "bannerAlt"),
+    sectionTitle: text(formData, "sectionTitle"),
+    galleryTitle: text(formData, "galleryTitle"),
+    galleryLink: text(formData, "galleryLink"),
+    galleryLinkLabel: text(formData, "galleryLinkLabel"),
+    galleryImagesText: text(formData, "galleryImagesText"),
+  });
+
+  if (!parsed.success) {
+    return {
+      status: "error",
+      message: "Please check the highlighted fields.",
+      fieldErrors: parsed.error.flatten().fieldErrors,
+    };
+  }
+
+  const galleryImages = parsed.data.galleryImagesText
+    .split(/\r?\n/)
+    .map((image) => image.trim())
+    .filter(Boolean)
+    .slice(0, 18);
+
+  await prisma.servicesPageContent.upsert({
+    where: { id: 1 },
+    create: {
+      id: 1,
+      introTitle: parsed.data.introTitle,
+      scrollLabel: parsed.data.scrollLabel,
+      bannerImage: parsed.data.bannerImage || null,
+      bannerImageKey: parsed.data.bannerImageKey || null,
+      bannerAlt:
+        parsed.data.bannerAlt ||
+        "Astrovia Agency services",
+      sectionTitle: parsed.data.sectionTitle,
+      galleryTitle: parsed.data.galleryTitle,
+      galleryLink: parsed.data.galleryLink,
+      galleryLinkLabel: parsed.data.galleryLinkLabel,
+      galleryImages,
+    },
+    update: {
+      introTitle: parsed.data.introTitle,
+      scrollLabel: parsed.data.scrollLabel,
+      bannerImage: parsed.data.bannerImage || null,
+      bannerImageKey: parsed.data.bannerImageKey || null,
+      bannerAlt:
+        parsed.data.bannerAlt ||
+        "Astrovia Agency services",
+      sectionTitle: parsed.data.sectionTitle,
+      galleryTitle: parsed.data.galleryTitle,
+      galleryLink: parsed.data.galleryLink,
+      galleryLinkLabel: parsed.data.galleryLinkLabel,
+      galleryImages,
+    },
+  });
+
+  revalidateContent(CACHE_TAGS.services);
+  redirect("/admin/services/page?saved=1");
 }
 
 export async function saveService(

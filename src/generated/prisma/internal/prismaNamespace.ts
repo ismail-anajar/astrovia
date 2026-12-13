@@ -401,6 +401,7 @@ export const ModelName = {
   AdminSession: 'AdminSession',
   AdminLoginCode: 'AdminLoginCode',
   Service: 'Service',
+  ServicesPageContent: 'ServicesPageContent',
   TeamMember: 'TeamMember',
   PortfolioProject: 'PortfolioProject',
   Faq: 'Faq',
@@ -420,7 +421,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "adminUser" | "adminSession" | "adminLoginCode" | "service" | "teamMember" | "portfolioProject" | "faq" | "inquiry"
+    modelProps: "adminUser" | "adminSession" | "adminLoginCode" | "service" | "servicesPageContent" | "teamMember" | "portfolioProject" | "faq" | "inquiry"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -717,6 +718,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.ServiceCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.ServiceCountAggregateOutputType> | number
+        }
+      }
+    }
+    ServicesPageContent: {
+      payload: Prisma.$ServicesPageContentPayload<ExtArgs>
+      fields: Prisma.ServicesPageContentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ServicesPageContentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicesPageContentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ServicesPageContentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicesPageContentPayload>
+        }
+        findFirst: {
+          args: Prisma.ServicesPageContentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicesPageContentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ServicesPageContentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicesPageContentPayload>
+        }
+        findMany: {
+          args: Prisma.ServicesPageContentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicesPageContentPayload>[]
+        }
+        create: {
+          args: Prisma.ServicesPageContentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicesPageContentPayload>
+        }
+        createMany: {
+          args: Prisma.ServicesPageContentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ServicesPageContentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicesPageContentPayload>[]
+        }
+        delete: {
+          args: Prisma.ServicesPageContentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicesPageContentPayload>
+        }
+        update: {
+          args: Prisma.ServicesPageContentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicesPageContentPayload>
+        }
+        deleteMany: {
+          args: Prisma.ServicesPageContentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ServicesPageContentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ServicesPageContentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicesPageContentPayload>[]
+        }
+        upsert: {
+          args: Prisma.ServicesPageContentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicesPageContentPayload>
+        }
+        aggregate: {
+          args: Prisma.ServicesPageContentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateServicesPageContent>
+        }
+        groupBy: {
+          args: Prisma.ServicesPageContentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ServicesPageContentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ServicesPageContentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ServicesPageContentCountAggregateOutputType> | number
         }
       }
     }
@@ -1108,6 +1183,25 @@ export const ServiceScalarFieldEnum = {
 export type ServiceScalarFieldEnum = (typeof ServiceScalarFieldEnum)[keyof typeof ServiceScalarFieldEnum]
 
 
+export const ServicesPageContentScalarFieldEnum = {
+  id: 'id',
+  introTitle: 'introTitle',
+  scrollLabel: 'scrollLabel',
+  bannerImage: 'bannerImage',
+  bannerImageKey: 'bannerImageKey',
+  bannerAlt: 'bannerAlt',
+  sectionTitle: 'sectionTitle',
+  galleryTitle: 'galleryTitle',
+  galleryLink: 'galleryLink',
+  galleryLinkLabel: 'galleryLinkLabel',
+  galleryImages: 'galleryImages',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ServicesPageContentScalarFieldEnum = (typeof ServicesPageContentScalarFieldEnum)[keyof typeof ServicesPageContentScalarFieldEnum]
+
+
 export const TeamMemberScalarFieldEnum = {
   id: 'id',
   slug: 'slug',
@@ -1486,6 +1580,7 @@ export type GlobalOmitConfig = {
   adminSession?: Prisma.AdminSessionOmit
   adminLoginCode?: Prisma.AdminLoginCodeOmit
   service?: Prisma.ServiceOmit
+  servicesPageContent?: Prisma.ServicesPageContentOmit
   teamMember?: Prisma.TeamMemberOmit
   portfolioProject?: Prisma.PortfolioProjectOmit
   faq?: Prisma.FaqOmit

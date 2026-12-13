@@ -38,6 +38,11 @@ export type AdminLoginCode = Prisma.AdminLoginCodeModel
  */
 export type Service = Prisma.ServiceModel
 /**
+ * Model ServicesPageContent
+ * 
+ */
+export type ServicesPageContent = Prisma.ServicesPageContentModel
+/**
  * Model TeamMember
  * 
  */

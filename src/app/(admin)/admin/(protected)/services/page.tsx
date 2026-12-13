@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { BriefcaseBusinessIcon, PlusIcon } from "lucide-react";
+import { BriefcaseBusinessIcon, LayoutPanelTopIcon, PlusIcon } from "lucide-react";
 
 import EmptyState from "@/components/admin/EmptyState";
 import PageHeader from "@/components/admin/PageHeader";
@@ -40,6 +40,14 @@ export default async function AdminServicesPage({
         description="These entries power the home page, /services, and their detail pages."
       >
         <Button
+          variant="outline"
+          nativeButton={false}
+          render={<Link href="/admin/services/page" />}
+        >
+          <LayoutPanelTopIcon />
+          Edit page
+        </Button>
+        <Button
           nativeButton={false}
           render={<Link href="/admin/services/new" />}
         >
@@ -48,7 +56,7 @@ export default async function AdminServicesPage({
         </Button>
       </PageHeader>
 
-      {params.saved ? <SuccessNotice>Service saved.</SuccessNotice> : null}
+      {params.saved ? <SuccessNotice>Changes saved.</SuccessNotice> : null}
       {params.deleted ? (
         <SuccessNotice>Service deleted.</SuccessNotice>
       ) : null}

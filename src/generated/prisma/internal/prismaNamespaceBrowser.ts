@@ -55,6 +55,7 @@ export const ModelName = {
   AdminSession: 'AdminSession',
   AdminLoginCode: 'AdminLoginCode',
   Service: 'Service',
+  ServicesPageContent: 'ServicesPageContent',
   TeamMember: 'TeamMember',
   PortfolioProject: 'PortfolioProject',
   Faq: 'Faq',
@@ -128,6 +129,25 @@ export const ServiceScalarFieldEnum = {
 } as const
 
 export type ServiceScalarFieldEnum = (typeof ServiceScalarFieldEnum)[keyof typeof ServiceScalarFieldEnum]
+
+
+export const ServicesPageContentScalarFieldEnum = {
+  id: 'id',
+  introTitle: 'introTitle',
+  scrollLabel: 'scrollLabel',
+  bannerImage: 'bannerImage',
+  bannerImageKey: 'bannerImageKey',
+  bannerAlt: 'bannerAlt',
+  sectionTitle: 'sectionTitle',
+  galleryTitle: 'galleryTitle',
+  galleryLink: 'galleryLink',
+  galleryLinkLabel: 'galleryLinkLabel',
+  galleryImages: 'galleryImages',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ServicesPageContentScalarFieldEnum = (typeof ServicesPageContentScalarFieldEnum)[keyof typeof ServicesPageContentScalarFieldEnum]
 
 
 export const TeamMemberScalarFieldEnum = {

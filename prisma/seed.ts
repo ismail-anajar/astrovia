@@ -481,6 +481,25 @@ async function seedServices() {
       update: { ...service, published: true },
     });
   }
+
+  await prisma.servicesPageContent.upsert({
+    where: { id: 1 },
+    create: {
+      id: 1,
+      introTitle:
+        "We bring ideas to life through design, technology, and content",
+      scrollLabel: "scroll to explore",
+      bannerImage: "/assets/img/banner/services-banner.png",
+      bannerAlt: "BMD branded delivery van wrapped in the new identity",
+      sectionTitle:
+        "Not just websites. Not just campaigns.\nAt Astrovia, we craft digital journeys\nwith purpose in every pixel.",
+      galleryTitle: "Explore\nThe Portfolio",
+      galleryLink: "/portfolio",
+      galleryLinkLabel: "Discover Now",
+      galleryImages: [],
+    },
+    update: {},
+  });
 }
 
 async function seedTeam() {
