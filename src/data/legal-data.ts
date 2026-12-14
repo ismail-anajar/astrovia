@@ -86,7 +86,7 @@ export const PRIVACY_POLICY: LegalDocument = {
         {
             title: "8. Security",
             paragraphs: [
-                "We use reasonable technical and organizational measures to protect personal information, including encrypted connections, access controls, and restricted admin access. No method of transmission or storage is completely secure, so we cannot guarantee absolute security.",
+                "We use reasonable technical and organizational measures to protect personal information, including encrypted connections, access controls, and security monitoring. No method of transmission or storage is completely secure, so we cannot guarantee absolute security.",
             ],
         },
         {
@@ -107,7 +107,7 @@ export const PRIVACY_POLICY: LegalDocument = {
         {
             title: "10. Cookies and similar technologies",
             paragraphs: [
-                "We use only a small number of essential cookies for the admin area of the website, and we use privacy-friendly, cookieless analytics. For details, see our Cookie Policy.",
+                "We use only essential cookies required for security and basic functionality, and we use privacy-friendly, cookieless analytics. For details, see our Cookie Policy.",
             ],
         },
         {
@@ -267,18 +267,14 @@ export const COOKIE_POLICY: LegalDocument = {
         {
             title: "1. What are cookies?",
             paragraphs: [
-                "Cookies are small text files stored on your device by a website. They help websites remember information between page loads, such as whether an administrator is signed in. Similar technologies, such as local storage, work in a comparable way.",
+                "Cookies are small text files stored on your device by a website. They help websites remember information between page loads, such as your preferences or session state. Similar technologies, such as local storage, work in a comparable way.",
             ],
         },
         {
             title: "2. Cookies we use",
             paragraphs: [
-                "The public website does not use advertising or tracking cookies. We only set a small number of essential cookies when someone uses the admin area:",
-            ],
-            bullets: [
-                "astrovia_admin_session — essential cookie used to keep an administrator signed in. It is httpOnly and expires after 7 days or when you sign out.",
-                "astrovia_admin_login — essential temporary cookie used during the two-step admin sign-in process while a login code is being verified.",
-                "sidebar_state — functional cookie that remembers whether the admin sidebar is open or collapsed, for up to 7 days.",
+                "The website does not use advertising, tracking, or profiling cookies. Any cookies we set are strictly necessary for security and core functionality, and they are not used to track you across other websites.",
+                "We do not share cookie data with advertisers, and we do not build user profiles for marketing purposes.",
             ],
         },
         {
@@ -296,7 +292,7 @@ export const COOKIE_POLICY: LegalDocument = {
         {
             title: "5. Managing cookies",
             paragraphs: [
-                "You can block or delete cookies through your browser settings. Most browsers let you view stored cookies, delete them individually, or block them for specific sites. Blocking essential cookies will prevent the admin login from working, and clearing cookies will sign you out of the admin area.",
+                "You can block or delete cookies through your browser settings. Most browsers let you view stored cookies, delete them individually, or block them for specific sites. Blocking essential cookies may affect how some parts of the website work.",
             ],
         },
         {
