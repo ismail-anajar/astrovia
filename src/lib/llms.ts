@@ -36,6 +36,21 @@ const pageList = [
         label: "Contact",
         note: "Start a branding, web, social, video, or AI project",
     },
+    {
+        path: "/privacy-policy",
+        label: "Privacy Policy",
+        note: "How personal information is collected, used, and protected",
+    },
+    {
+        path: "/terms-of-service",
+        label: "Terms of Service",
+        note: "Terms governing website use and client engagements",
+    },
+    {
+        path: "/cookie-policy",
+        label: "Cookie Policy",
+        note: "Cookies and similar technologies used on the website",
+    },
 ];
 
 export async function buildLlmsTxt(): Promise<string> {

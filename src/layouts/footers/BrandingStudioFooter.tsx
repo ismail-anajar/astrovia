@@ -1,4 +1,8 @@
-import { QUICK_LINKS, SOCIAL_PROFILES } from "@/data/footer-data";
+import {
+  LEGAL_LINKS,
+  QUICK_LINKS,
+  SOCIAL_PROFILES,
+} from "@/data/footer-data";
 import { siteConfig } from "@/config/site";
 import { getCurrentYear } from "@/utils/getCurrentYear";
 import SmartLink from "@/components/common/SmartLink";
@@ -97,6 +101,15 @@ const BrandingStudioFooter = () => {
                   </div>
                 </div>
               ) : null}
+              <div className="col-12">
+                <div className="tp-footer-legal mb-15">
+                  {LEGAL_LINKS.map((item) => (
+                    <Link key={item.href} href={item.href}>
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
               <div className="col-12">
                 <div
                   className="tp-footer-copyright-wrap text-center mb-20"

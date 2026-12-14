@@ -10,6 +10,12 @@ export const QUICK_LINKS = [
     { label: "Contact", href: "/contact" },
 ];
 
+export const LEGAL_LINKS = [
+    { label: "Privacy Policy", href: "/privacy-policy" },
+    { label: "Terms of Service", href: "/terms-of-service" },
+    { label: "Cookie Policy", href: "/cookie-policy" },
+];
+
 const SOCIAL_LABELS: Record<string, string> = {
     behance: "Behance",
     dribbble: "Dribbble",
