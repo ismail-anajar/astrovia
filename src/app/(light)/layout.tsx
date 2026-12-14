@@ -16,6 +16,7 @@ import HeaderSearch from "@/layouts/headers/subComponents/HeaderSearch";
 import BackToTop from "@/components/shared/BackToTop/BackToTop";
 import PageHeader from "@/layouts/headers/PageHeader";
 import AppProvider from "@/provider/AppProvider";
+import Script from "next/script";
 
 // Inter font
 const inter = Inter({
@@ -69,6 +70,29 @@ export default function RootLayout({
           </ScrollSmoothProvider>
         </CursorAndBackgroundProvider>
         <ToastContainer />
+        <link
+          rel="stylesheet"
+          href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.css"
+        />
+        <Script
+          src="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.js"
+          strategy="afterInteractive"
+        />
+
+        <Script id="botpress-init" strategy="lazyOnload">
+          {`
+      fetch("https://vdk-viber-runtime-prod.bot.botpress.host/edge/bots/dfd54031-e497-4440-9947-c06d27e339b7/config")
+        .then((res) => res.json())
+        .then(({ webchat }) =>
+          window.VdkEdgeWebchat.mount({
+            ...webchat,
+            mode: "bubble",
+            baseUrl: "https://vdk-viber-runtime-prod.bot.botpress.host",
+            botId: "dfd54031-e497-4440-9947-c06d27e339b7"
+          })
+        );
+    `}
+        </Script>
       </body>
     </html>
   );
