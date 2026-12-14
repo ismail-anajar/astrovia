@@ -85,7 +85,7 @@ export const siteConfig = {
     "digital agency",
     "Astrovia Agency",
   ],
-  ogImage: "/og",
+  ogImage: "/og?v=3",
 } as const;
 
 export type SiteConfig = typeof siteConfig;
