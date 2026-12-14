@@ -7,9 +7,11 @@ import {
   BriefcaseBusinessIcon,
   CircleHelpIcon,
   ExternalLinkIcon,
+  HomeIcon,
   ImagesIcon,
   InboxIcon,
   LayoutDashboardIcon,
+  Share2Icon,
   UsersIcon,
 } from "lucide-react";
 
@@ -31,6 +33,8 @@ import UserMenu from "@/components/admin/UserMenu";
 
 const navItems = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboardIcon },
+  { href: "/admin/home-page", label: "Home page", icon: HomeIcon },
+  { href: "/admin/footer", label: "Footer & social", icon: Share2Icon },
   { href: "/admin/services", label: "Services", icon: BriefcaseBusinessIcon },
   { href: "/admin/team", label: "Team", icon: UsersIcon },
   { href: "/admin/portfolio", label: "Portfolio", icon: ImagesIcon },

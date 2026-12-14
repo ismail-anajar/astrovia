@@ -15,6 +15,8 @@ const PageHeader = ({
   useSecondaryMenu = false,
   styleVariant = "default",
   logoType = "brand",
+  socialLinks = [],
+  contactEmail,
 }: PageHeaderProps) => {
   const { toggleSearch, togglePrimaryOffcanvas, toggleSecondaryOffcanvas } =
     useGlobalContext();
@@ -92,13 +94,24 @@ const PageHeader = ({
       {/* Default: render both */}
       {!useSecondaryMenu && (
         <>
-          <OffCanvasPanel />
-          <OffCanvasPanelTwo />
+          <OffCanvasPanel
+            socialLinks={socialLinks}
+            contactEmail={contactEmail}
+          />
+          <OffCanvasPanelTwo
+            socialLinks={socialLinks}
+            contactEmail={contactEmail}
+          />
         </>
       )}
 
       {/* If useSecondaryMenu: render only secondary */}
-      {useSecondaryMenu && <OffCanvasPanelTwo />}
+      {useSecondaryMenu && (
+        <OffCanvasPanelTwo
+          socialLinks={socialLinks}
+          contactEmail={contactEmail}
+        />
+      )}
     </>
   );
 };

@@ -10,10 +10,16 @@ import gsap from "gsap";
 
 type CreativeAgencyServiceProps = {
   services?: serviceDT[];
+  label?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
 };
 
 const CreativeAgencyService = ({
   services = servicesData,
+  label = "What We Do",
+  ctaLabel = "Explore Our Services",
+  ctaHref = "/services",
 }: CreativeAgencyServiceProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const imageRefs = useRef<HTMLDivElement[]>([]);
@@ -77,7 +83,7 @@ const CreativeAgencyService = ({
           <div className="col-12">
             <div className="tp-service-subtitle-wrap tp-about-border pt-25 d-flex justify-content-between gap-3 mb-50">
               <span className="tp-section-subtitle tp-ff-sequel-roman">
-                What We Do
+                {label}
               </span>
               {/* <span className="tp-section-subtitle tp-ff-sequel-roman">( 24 )</span> */}
             </div>
@@ -134,10 +140,10 @@ const CreativeAgencyService = ({
               ))}
 
               <div className="tp-service-btn pt-30">
-                <SmartLink className="tp-btn w-responsive" href="/services">
+                <SmartLink className="tp-btn w-responsive" href={ctaHref}>
                   <span>
-                    <span className="text-1">Explore Our Services</span>
-                    <span className="text-2">Explore Our Services</span>
+                    <span className="text-1">{ctaLabel}</span>
+                    <span className="text-2">{ctaLabel}</span>
                   </span>
                   <i>
                     <ButtonArrowIcon />

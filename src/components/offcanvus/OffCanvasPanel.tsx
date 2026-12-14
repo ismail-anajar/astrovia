@@ -1,12 +1,9 @@
 "use client";
-import {
-  BehanceIcon,
-  CroseIcon,
-  DribbleIcon,
-  InstragramIcon,
-  YoutubeIcon,
-} from "@/svg";
+import { CroseIcon } from "@/svg";
 import { siteConfig } from "@/config/site";
+import SocialIcon from "@/components/offcanvus/SocialIcon";
+import { socialLabel } from "@/lib/social";
+import type { SocialLink } from "@/types/site-content";
 import PhotoProviderWrapper from "@/provider/PhotoProviderWrapper";
 import BrandLogo from "@/components/common/BrandLogo";
 import useGlobalContext from "@/hooks/useContext";
@@ -38,8 +35,15 @@ const galleryImages = [
   },
 ];
 
-const OffCanvasPanel = () => {
+const OffCanvasPanel = ({
+  socialLinks = [],
+  contactEmail,
+}: {
+  socialLinks?: SocialLink[];
+  contactEmail?: string;
+}) => {
   const { isPrimaryOffcanvasOpen, togglePrimaryOffcanvas } = useGlobalContext();
+  const email = contactEmail || siteConfig.email;
 
   return (
     <>
@@ -95,9 +99,7 @@ const OffCanvasPanel = () => {
             <h3 className="tp-offcanvas-title sm">Information</h3>
             <ul>
               <li>
-                <Link href={`mailto:${siteConfig.email}`}>
-                  {siteConfig.email}
-                </Link>
+                <Link href={`mailto:${email}`}>{email}</Link>
               </li>
               <li>
                 <Link href="/contact">Start a project</Link>
@@ -107,31 +109,25 @@ const OffCanvasPanel = () => {
               </li>
             </ul>
           </div>
-          <div className="tp-offcanvas-social">
-            <h3 className="tp-offcanvas-title sm">Follow Us</h3>
-            <ul>
-              <li>
-                <Link href="#" aria-label="Astrovia on Instagram">
-                  <InstragramIcon />
-                </Link>
-              </li>
-              <li>
-                <Link href="#" aria-label="Astrovia on Dribbble">
-                  <DribbleIcon />
-                </Link>
-              </li>
-              <li>
-                <Link href="#" aria-label="Astrovia on Behance">
-                  <BehanceIcon />
-                </Link>
-              </li>
-              <li>
-                <Link href="#" aria-label="Astrovia on YouTube">
-                  <YoutubeIcon />
-                </Link>
-              </li>
-            </ul>
-          </div>
+          {socialLinks.length > 0 ? (
+            <div className="tp-offcanvas-social">
+              <h3 className="tp-offcanvas-title sm">Follow Us</h3>
+              <ul>
+                {socialLinks.map((social) => (
+                  <li key={`${social.platform}-${social.url}`}>
+                    <Link
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Astrovia on ${socialLabel(social.platform)}`}
+                    >
+                      <SocialIcon platform={social.platform} />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
         </div>
       </div>
 

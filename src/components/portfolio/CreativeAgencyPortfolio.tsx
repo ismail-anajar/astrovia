@@ -3,7 +3,17 @@ import { getHomePortfolio } from "@/lib/content";
 import SmartLink from "../common/SmartLink";
 import { ButtonArrowIcon } from "@/svg";
 
-const CreativeAgencyPortfolio = async () => {
+type CreativeAgencyPortfolioProps = {
+  heading?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+};
+
+const CreativeAgencyPortfolio = async ({
+  heading = "At Astrovia, we turn fresh ideas into digital experiences that truly inspire.",
+  ctaLabel = "View All Projects",
+  ctaHref = "/portfolio",
+}: CreativeAgencyPortfolioProps) => {
   const portfolio = await getHomePortfolio();
 
   return (
@@ -16,16 +26,15 @@ const CreativeAgencyPortfolio = async () => {
           <div className="col-lg-9">
             <div className="tp-portfolio-title-wrap mb-65">
               <h2 className="tp-section-title tp-text-perspective text-white">
-                At Astrovia, we turn fresh ideas into digital experiences that
-                truly inspire.
+                {heading}
                 <span className="tp-about-btn-transform d-inline-block ml-20">
                   <SmartLink
                     className="tp-btn tp-btn-white-border tp-ff-inter w-responsive"
-                    href="/portfolio"
+                    href={ctaHref}
                   >
                     <span>
-                      <span className="text-1">View All Projects</span>
-                      <span className="text-2">View All Projects</span>
+                      <span className="text-1">{ctaLabel}</span>
+                      <span className="text-2">{ctaLabel}</span>
                     </span>
                     <i>
                       <ButtonArrowIcon />

@@ -4,84 +4,46 @@ import { Autoplay, FreeMode } from "swiper/modules";
 import { ButtonArrowIcon } from "@/svg/ArrowIcons";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { HeroStarIcon } from "@/svg/StarIcons";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
-const heroGalleryItems = [
-  {
-    id: 0,
-    img: "/assets/img/hero/Xcopy-Cover.jpeg",
-    alt: "Xcopy",
-    href: "/portfolio/xcopy",
-  },
-  {
-    id: 1,
-    img: "/assets/img/hero/BMD-Cover-01.jpeg",
-    alt: "BMD",
-    href: "/portfolio/bmd",
-  },
-  {
-    id: 2,
-    img: "/assets/img/hero/Eolane-Mockup 1.jpeg",
-    alt: "Eolane-Mockup",
-    href: "/portfolio",
-  },
-  {
-    id: 3,
-    img: "/assets/img/hero/Brandezza-Cover 1.jpeg",
-    alt: "Grandezza",
-    href: "/portfolio/grandezza",
-  },
-  {
-    id: 4,
-    img: "/assets/img/hero/La-Blanche Cover.jpeg",
-    alt: "La Blanche",
-    href: "/portfolio/la-blanche-traiteur",
-  },
-  {
-    id: 5,
-    img: "/assets/img/hero/Ted-X-UIC Cover.jpeg",
-    alt: "TedX UIC",
-    href: "/portfolio/tedx-uic-2024",
-  },
-  {
-    id: 6,
-    img: "/assets/img/hero/French-cafe-Cover.jpeg",
-    alt: "French-cafe",
-    href: "/portfolio",
-  },
-  {
-    id: 7,
-    img: "/assets/img/hero/Provini-immobilier-Cover.jpeg",
-    alt: "Provini Immobilier",
-    href: "/portfolio",
-  },
-  {
-    id: 8,
-    img: "/assets/img/hero/awnup-web-app.png",
-    alt: "Awnup",
-    href: "/portfolio",
-  },
-];
+import { socialLabel } from "@/lib/social";
+import type { HeroGalleryItem, SocialLink } from "@/types/site-content";
 
-const CreativeAgencyHero = () => {
+type CreativeAgencyHeroProps = {
+  title: string;
+  description: string;
+  primaryCta: { label: string; href: string };
+  secondaryCta: { label: string; href: string };
+  gallery: HeroGalleryItem[];
+  socialLinks: SocialLink[];
+};
+
+const CreativeAgencyHero = ({
+  title,
+  description,
+  primaryCta,
+  secondaryCta,
+  gallery,
+  socialLinks,
+}: CreativeAgencyHeroProps) => {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   return (
     <div className="tp-hero-area tp-title-middle-wrap tp-hero-spacing p-relative">
       <div className="tp-hero-scale-background">
-        {heroGalleryItems.map((item) => (
+        {gallery.map((item, index) => (
           <div
-            key={item.id}
+            key={`${item.src}-${index}`}
             className="background-img"
             style={{
-              opacity: activeIndex === item.id ? 1 : 0,
+              opacity: activeIndex === index ? 1 : 0,
             }}
           >
             <Image
-              src={item.img}
-              alt={item.alt}
+              src={item.src}
+              alt={item.alt || title}
               fill
               style={{ objectFit: "cover" }}
             />
@@ -97,7 +59,7 @@ const CreativeAgencyHero = () => {
                 data-delay=".4"
               >
                 <h2 className="tp-hero-title tp-title-middle-animetion tp-ff-sequel-bold-head">
-                  Astrovia Agency
+                  {title}
                 </h2>
               </div>
             </div>
@@ -110,9 +72,12 @@ const CreativeAgencyHero = () => {
                   <span className="tp-hero-shape">
                     <HeroStarIcon />
                   </span>
-                  We turn bold ideas into <br />
-                  digital experiences that inspire <br />
-                  brands to grow and thrive.
+                  {description.split(/\r?\n/).map((line, index) => (
+                    <Fragment key={index}>
+                      {index > 0 ? <br /> : null}
+                      {line}
+                    </Fragment>
+                  ))}
                 </p>
               </div>
             </div>
@@ -124,10 +89,10 @@ const CreativeAgencyHero = () => {
                   data-fade-from="bottom"
                   data-ease="bounce"
                 >
-                  <Link className="tp-btn w-100" href="/portfolio">
+                  <Link className="tp-btn w-100" href={primaryCta.href}>
                     <span>
-                      <span className="text-1">Explore Our Work</span>
-                      <span className="text-2">Explore Our Work</span>
+                      <span className="text-1">{primaryCta.label}</span>
+                      <span className="text-2">{primaryCta.label}</span>
                     </span>
                     <i>
                       <ButtonArrowIcon />
@@ -141,10 +106,13 @@ const CreativeAgencyHero = () => {
                   data-fade-from="bottom"
                   data-ease="bounce"
                 >
-                  <Link className="tp-btn tp-btn-grey w-100" href="/contact">
+                  <Link
+                    className="tp-btn tp-btn-grey w-100"
+                    href={secondaryCta.href}
+                  >
                     <span>
-                      <span className="text-1">Start A Project</span>
-                      <span className="text-2">Start A Project</span>
+                      <span className="text-1">{secondaryCta.label}</span>
+                      <span className="text-2">{secondaryCta.label}</span>
                     </span>
                     <i>
                       <ButtonArrowIcon />
@@ -155,67 +123,79 @@ const CreativeAgencyHero = () => {
               </div>
             </div>
             <div className="col-lg-3 text-end">
-              <div
-                className="tp-hero-social ml-100 mb-30 tp_fade_anim"
-                data-delay=".8"
-                data-fade-from="bottom"
-                data-ease="bounce"
-              >
-                <Link href="#">Facebook</Link>
-                <Link href="#">LinkedIn</Link>
-                <Link href="#">Twitter</Link>
-                <Link href="#">Instagram</Link>
+              {socialLinks.length > 0 ? (
+                <div
+                  className="tp-hero-social ml-100 mb-30 tp_fade_anim"
+                  data-delay=".8"
+                  data-fade-from="bottom"
+                  data-ease="bounce"
+                >
+                  {socialLinks.map((social) => (
+                    <Link
+                      key={`${social.platform}-${social.url}`}
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {socialLabel(social.platform)}
+                    </Link>
+                  ))}
+                </div>
+              ) : null}
+            </div>
+          </div>
+        </div>
+      </div>
+      {gallery.length > 0 ? (
+        <div className="container d-none d-xl-block">
+          <div className="row">
+            <div className="col-12 p-relative">
+              <div className="tp-hero-scale-gallery">
+                {gallery.map((item, index) => (
+                  <Link
+                    key={`${item.src}-${index}`}
+                    data-index={index}
+                    href={item.href}
+                    className={`thumbs ${activeIndex === index ? "hovered" : ""}`}
+                    onMouseEnter={() => setActiveIndex(index)}
+                    onMouseLeave={() => setActiveIndex(null)}
+                  >
+                    <Image
+                      width={177}
+                      height={150}
+                      src={item.src}
+                      alt={item.alt || title}
+                      preload
+                    />
+                  </Link>
+                ))}
               </div>
             </div>
           </div>
         </div>
-      </div>
-      <div className="container d-none d-xl-block">
-        <div className="row">
-          <div className="col-12 p-relative">
-            <div className="tp-hero-scale-gallery">
-              {heroGalleryItems.map((item) => (
-                <Link
-                  key={item.id}
-                  data-index={item.id}
-                  href={item.href}
-                  className={`thumbs ${activeIndex === item.id ? "hovered" : ""}`}
-                  onMouseEnter={() => setActiveIndex(item.id)}
-                  onMouseLeave={() => setActiveIndex(null)}
-                >
-                  <Image
-                    width={177}
-                    height={150}
-                    src={item.img}
-                    alt={item.alt}
-                    preload
-                  />
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
+      ) : null}
 
       {/* Media swiper slide */}
-      <div className="tp-hero-slider-active pt-50 d-xl-none tp-slider-transtion">
-        <Swiper modules={[Autoplay, FreeMode]} {...causes_slider_params}>
-          {[...heroGalleryItems, ...heroGalleryItems].map((item, index) => (
-            <SwiperSlide key={`${item.id}-${index}`}>
-              <div className="background-img">
-                <Link href={item.href}>
-                  <Image
-                    width={170}
-                    height={170}
-                    src={item.img}
-                    alt={item.alt}
-                  />
-                </Link>
-              </div>
-            </SwiperSlide>
-          ))}
-        </Swiper>
-      </div>
+      {gallery.length > 0 ? (
+        <div className="tp-hero-slider-active pt-50 d-xl-none tp-slider-transtion">
+          <Swiper modules={[Autoplay, FreeMode]} {...causes_slider_params}>
+            {[...gallery, ...gallery].map((item, index) => (
+              <SwiperSlide key={`${item.src}-${index}`}>
+                <div className="background-img">
+                  <Link href={item.href}>
+                    <Image
+                      width={170}
+                      height={170}
+                      src={item.src}
+                      alt={item.alt || title}
+                    />
+                  </Link>
+                </div>
+              </SwiperSlide>
+            ))}
+          </Swiper>
+        </div>
+      ) : null}
     </div>
   );
 };

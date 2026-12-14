@@ -58,6 +58,16 @@ export type PortfolioProject = Prisma.PortfolioProjectModel
  */
 export type Faq = Prisma.FaqModel
 /**
+ * Model HomePageContent
+ * 
+ */
+export type HomePageContent = Prisma.HomePageContentModel
+/**
+ * Model SiteSettings
+ * 
+ */
+export type SiteSettings = Prisma.SiteSettingsModel
+/**
  * Model Inquiry
  * 
  */

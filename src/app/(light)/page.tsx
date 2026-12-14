@@ -3,7 +3,11 @@ import CreativeAgencyService from "@/components/service/CreativeAgencyService";
 import CreativeAgencyAbout from "@/components/about/CreativeAgencyAbout";
 import CreativeAgencyHero from "@/components/hero/CreativeAgencyHero";
 import JsonLd from "@/components/seo/JsonLd";
-import { getServiceList } from "@/lib/content";
+import {
+  getHomePageContent,
+  getServiceList,
+  getSiteSettings,
+} from "@/lib/content";
 import { siteConfig } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
 import { itemListSchema, webPageSchema } from "@/lib/schema";
@@ -17,7 +21,11 @@ export const metadata = pageMetadata({
 });
 
 const page = async () => {
-    const services = await getServiceList();
+    const [services, homeContent, settings] = await Promise.all([
+        getServiceList(),
+        getHomePageContent(),
+        getSiteSettings(),
+    ]);
     const structuredData = [
         webPageSchema({
             name: "Astrovia Agency — Creative Studio",
@@ -41,10 +49,37 @@ const page = async () => {
     return (
         <main>
             <JsonLd data={structuredData} />
-            <CreativeAgencyHero />
-            <CreativeAgencyAbout />
-            <CreativeAgencyService services={services} />
-            <CreativeAgencyPortfolio />
+            <CreativeAgencyHero
+                title={homeContent.heroTitle}
+                description={homeContent.heroDescription}
+                primaryCta={{
+                    label: homeContent.heroPrimaryLabel,
+                    href: homeContent.heroPrimaryHref,
+                }}
+                secondaryCta={{
+                    label: homeContent.heroSecondaryLabel,
+                    href: homeContent.heroSecondaryHref,
+                }}
+                gallery={homeContent.heroGallery}
+                socialLinks={settings.socialLinks}
+            />
+            <CreativeAgencyAbout
+                intro={homeContent.aboutIntro}
+                ctaLabel={homeContent.aboutCtaLabel}
+                ctaHref={homeContent.aboutCtaHref}
+                features={homeContent.aboutFeatures}
+            />
+            <CreativeAgencyService
+                services={services}
+                label={homeContent.servicesLabel}
+                ctaLabel={homeContent.servicesCtaLabel}
+                ctaHref={homeContent.servicesCtaHref}
+            />
+            <CreativeAgencyPortfolio
+                heading={homeContent.portfolioTitle}
+                ctaLabel={homeContent.portfolioCtaLabel}
+                ctaHref={homeContent.portfolioCtaHref}
+            />
         </main>
     );
 };

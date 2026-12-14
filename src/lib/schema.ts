@@ -26,7 +26,7 @@ const serviceCatalog = {
     })),
 };
 
-export function organizationSchema(): SchemaNode {
+export function organizationSchema(social?: string[]): SchemaNode {
     return {
         "@type": ["Organization", "ProfessionalService"],
         "@id": organizationId,
@@ -66,7 +66,9 @@ export function organizationSchema(): SchemaNode {
                 url: absoluteUrl("/contact"),
             },
         ],
-        ...(siteConfig.social.length > 0 ? { sameAs: [...siteConfig.social] } : {}),
+        ...((social ?? siteConfig.social).length > 0
+            ? { sameAs: [...(social ?? siteConfig.social)] }
+            : {}),
     };
 }
 

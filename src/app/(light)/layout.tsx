@@ -6,6 +6,7 @@ import "../globals.scss";
 import { Analytics } from "@vercel/analytics/next";
 
 import { rootMetadata, rootViewport } from "@/lib/seo";
+import { getSiteSettings } from "@/lib/content";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
 import JsonLd from "@/components/seo/JsonLd";
 import CursorAndBackgroundProvider from "@/provider/CustomCursorProvider";
@@ -38,15 +39,22 @@ const jost = Jost({
 export const metadata = rootMetadata;
 export const viewport = rootViewport;
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const settings = await getSiteSettings();
+
   return (
     <html lang="en" data-scroll-behavior="smooth">
       <body className={`${inter.variable} ${jost.variable}`}>
-        <JsonLd data={[organizationSchema(), websiteSchema()]} />
+        <JsonLd
+          data={[
+            organizationSchema(settings.socialLinks.map((social) => social.url)),
+            websiteSchema(),
+          ]}
+        />
         <Analytics />
         <CursorAndBackgroundProvider>
           <ScrollSmoothProvider>
@@ -58,7 +66,10 @@ export default function RootLayout({
                 </div>
                 <BackToTop />
                 {/* <HeaderSearch /> */}
-                <PageHeader />
+                <PageHeader
+                  socialLinks={settings.socialLinks}
+                  contactEmail={settings.footerEmail}
+                />
                 <div id="smooth-wrapper">
                   <div id="smooth-content">
                     {children}

@@ -1,7 +1,14 @@
 import "server-only";
 
+import { defaultHomePageContent } from "@/data/home-page-data";
+import { defaultSiteSettings } from "@/data/site-settings-data";
 import { prisma } from "@/lib/prisma";
+import {
+  normalizeHomePageContent,
+  normalizeSiteSettings,
+} from "@/lib/site-content";
 import { parseTeamDetails, parseTeamSkillTags } from "@/lib/team-content";
+import type { HomePageContent, SiteSettings } from "@/types/site-content";
 
 export async function getAdminServices() {
   return prisma.service.findMany({
@@ -11,6 +18,16 @@ export async function getAdminServices() {
 
 export async function getAdminServicesPageContent() {
   return prisma.servicesPageContent.findUnique({ where: { id: 1 } });
+}
+
+export async function getAdminHomePageContent(): Promise<HomePageContent | null> {
+  const row = await prisma.homePageContent.findUnique({ where: { id: 1 } });
+  return row ? normalizeHomePageContent(row, defaultHomePageContent) : null;
+}
+
+export async function getAdminSiteSettings(): Promise<SiteSettings | null> {
+  const row = await prisma.siteSettings.findUnique({ where: { id: 1 } });
+  return row ? normalizeSiteSettings(row, defaultSiteSettings) : null;
 }
 
 export async function getAdminService(id: number) {

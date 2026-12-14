@@ -4,18 +4,22 @@ import BrandLogo from "@/components/common/BrandLogo";
 import { siteConfig } from "@/config/site";
 import StickyMainMenu from "../layout/StickyMainMenu";
 import useGlobalContext from "@/hooks/useContext";
-import {
-  BehanceIcon,
-  CroseIconTwo,
-  DribbleIcon,
-  InstragramIcon,
-  YoutubeIcon,
-} from "@/svg";
+import { CroseIconTwo } from "@/svg";
+import SocialIcon from "@/components/offcanvus/SocialIcon";
+import { socialLabel } from "@/lib/social";
+import type { SocialLink } from "@/types/site-content";
 import Link from "next/link";
 
-const OffCanvasPanelTwo = () => {
+const OffCanvasPanelTwo = ({
+  socialLinks = [],
+  contactEmail,
+}: {
+  socialLinks?: SocialLink[];
+  contactEmail?: string;
+}) => {
   const { isSecondaryOffcanvasOpen, toggleSecondaryOffcanvas } =
     useGlobalContext();
+  const email = contactEmail || siteConfig.email;
   const [menuOpenTemp, setMenuOpenTemp] = useState(false);
 
   const handleClose = () => {
@@ -66,28 +70,29 @@ const OffCanvasPanelTwo = () => {
               <span className="tp-offcanvas-2-label">Have a project?</span>
               <Link
                 className="tp-offcanvas-2-mail"
-                href={`mailto:${siteConfig.email}`}
+                href={`mailto:${email}`}
               >
-                {siteConfig.email}
+                {email}
               </Link>
             </div>
-            <div className="tp-offcanvas-2-social">
-              <span className="tp-offcanvas-2-label">Follow</span>
-              <div className="tp-offcanvas-2-social-links">
-                <Link href="#" aria-label="Astrovia on Instagram">
-                  <InstragramIcon />
-                </Link>
-                <Link href="#" aria-label="Astrovia on Dribbble">
-                  <DribbleIcon />
-                </Link>
-                <Link href="#" aria-label="Astrovia on Behance">
-                  <BehanceIcon />
-                </Link>
-                <Link href="#" aria-label="Astrovia on YouTube">
-                  <YoutubeIcon />
-                </Link>
+            {socialLinks.length > 0 ? (
+              <div className="tp-offcanvas-2-social">
+                <span className="tp-offcanvas-2-label">Follow</span>
+                <div className="tp-offcanvas-2-social-links">
+                  {socialLinks.map((social) => (
+                    <Link
+                      key={`${social.platform}-${social.url}`}
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Astrovia on ${socialLabel(social.platform)}`}
+                    >
+                      <SocialIcon platform={social.platform} />
+                    </Link>
+                  ))}
+                </div>
               </div>
-            </div>
+            ) : null}
           </div>
 
           <span

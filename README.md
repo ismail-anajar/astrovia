@@ -35,6 +35,7 @@ Astrovia is a responsive, animation-rich marketing site for a creative agency. I
 - Custom cursor and interactive portfolio gallery
 - Service, team, and portfolio detail pages
 - Structured service-page editor in the admin: hero, banner, process, offerings, FAQ, closing CTA, and SEO fields
+- Admin editors for the home page (hero, about, services/portfolio headings, CTAs, gallery) and the site footer/social links
 - Off-canvas navigation and search panel
 - Client-side validated contact form that sends inquiries through Resend
 - Hidden admin area for services, team, portfolio, FAQs, and inquiries with two-step authentication and image uploads
@@ -150,11 +151,11 @@ The admin is never linked from the public site. Its entry point is `/admin-acces
 | --- | --- |
 | `/admin-access` | First step: email and password. |
 | `/admin-access/verify` | Second step: the 6-digit code sent by email. |
-| `/admin/*` | Dashboard, services, team, portfolio, FAQs, and inquiries. |
+| `/admin/*` | Dashboard, home page, footer/social links, services, team, portfolio, FAQs, and inquiries. |
 
 Sign-in uses two factors. The password is verified first; then Resend emails a one-time 6-digit code that expires after 10 minutes, can be used once, allows five attempts, and is rate-limited per account. Without a valid session, every `/admin/*` URL returns a real 404 instead of redirecting, so the panel stays invisible to visitors. Sessions are `httpOnly` cookies backed by the `AdminSession` table.
 
-The admin manages the public site's content. Services have a two-column editor: basics, cover image, publish state, and a structured detail-page editor with hero, banner, process, offerings, FAQ, closing CTA, and SEO sections. The services table also has an inline publish switch for taking a service live or back to draft without opening the editor. Detail sections are stored as JSON in `Service.detailContent`; public service pages read that database content and its uploaded image URLs. Missing or invalid detail content is reported rather than replaced with static copy. Uploads are compressed to WebP in the browser and stored through UploadThing.
+The admin manages the public site's content. Home page sections (hero title, description, buttons, gallery, about intro/CTA/features, and the services and portfolio headings/CTAs) are edited at `/admin/home-page`. Footer copy, contact details, quick links, legal links, and social profiles (used in the footer, home hero, off-canvas menus, and Organization `sameAs` schema) are edited at `/admin/footer`. Both editors fall back to `src/data/home-page-data.ts` and `src/data/site-settings-data.ts` until the first save. Services have a two-column editor: basics, cover image, publish state, and a structured detail-page editor with hero, banner, process, offerings, FAQ, closing CTA, and SEO sections. The services table also has an inline publish switch for taking a service live or back to draft without opening the editor. Detail sections are stored as JSON in `Service.detailContent`; public service pages read that database content and its uploaded image URLs. Missing or invalid detail content is reported rather than replaced with static copy. Uploads are compressed to WebP in the browser and stored through UploadThing.
 
 Before using the admin:
 
@@ -173,7 +174,7 @@ To seed the six service detail pages without rerunning the other seed data, run 
 
 ## Customization
 
-- **Content** — manage services, team, portfolio projects, FAQs, and inquiries in `/admin`. Public service details come from the database through `src/lib/content.ts`; `src/data/service-details-data.ts` is used as seed input for missing service records.
+- **Content** — manage the home page, footer, social links, services, team, portfolio projects, FAQs, and inquiries in `/admin`. Public content is read from the database through `src/lib/content.ts` with static fallbacks in `src/data/`; `src/data/service-details-data.ts` is used as seed input for missing service records.
 - **Navigation** — edit `src/data/MenuRenderer/menu-light.ts`.
 - **Styles** — global styles live in `src/app/globals.scss`; theme, component, and layout partials live in `public/assets/scss/`.
 - **Metadata** — page titles and descriptions are defined in each `page.tsx` or `layout.tsx` with the `pageMetadata` helper in `src/lib/seo.ts`. Business details live in `src/config/site.ts`; structured data builders live in `src/lib/schema.ts`.

@@ -139,6 +139,45 @@ model Faq {
   @@index([published, sortOrder])
 }
 
+model HomePageContent {
+  id                 Int      @id @default(1)
+  heroTitle          String
+  heroDescription    String
+  heroPrimaryLabel   String
+  heroPrimaryHref    String
+  heroSecondaryLabel String
+  heroSecondaryHref  String
+  heroGallery        Json
+  aboutIntro         String
+  aboutCtaLabel      String
+  aboutCtaHref       String
+  aboutFeatures      Json
+  servicesLabel      String
+  servicesCtaLabel   String
+  servicesCtaHref    String
+  portfolioTitle     String
+  portfolioCtaLabel  String
+  portfolioCtaHref   String
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
+
+model SiteSettings {
+  id                Int      @id @default(1)
+  footerTagline     String
+  footerEmail       String
+  footerPhone       String
+  footerBigText     String
+  footerBigTextHref String
+  footerPoweredBy   String
+  footerCopyright   String
+  quickLinks        Json
+  legalLinks        Json
+  socialLinks       Json
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
 model Inquiry {
   id        Int           @id @default(autoincrement())
   name      String

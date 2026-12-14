@@ -3,8 +3,14 @@ import "server-only";
 import { unstable_cache } from "next/cache";
 
 import { Prisma } from "@/generated/prisma/client";
+import { defaultHomePageContent } from "@/data/home-page-data";
+import { defaultSiteSettings } from "@/data/site-settings-data";
 import { CACHE_KEYS, CACHE_TAGS } from "@/lib/cache-tags";
 import { prisma } from "@/lib/prisma";
+import {
+  normalizeHomePageContent,
+  normalizeSiteSettings,
+} from "@/lib/site-content";
 import { parseTeamDetails, parseTeamSkillTags } from "@/lib/team-content";
 import { parseServiceDetailContent } from "@/lib/service-detail-content";
 import type {
@@ -12,6 +18,7 @@ import type {
   PublicPortfolioProject,
   PublicTeamMember,
 } from "@/types/content";
+import type { HomePageContent, SiteSettings } from "@/types/site-content";
 import type { ServiceDetail } from "@/types/service-detail-dt";
 import type { serviceDT } from "@/types/service-dt";
 import type { PortfolioProject } from "@/types/portfolio-project-dt";
@@ -203,6 +210,36 @@ const getCachedFaqs = unstable_cache(
   { tags: [CACHE_TAGS.faqs], revalidate: 3600 },
 );
 
+const getCachedHomePageContent = unstable_cache(
+  async (): Promise<HomePageContent> => {
+    try {
+      const row = await prisma.homePageContent.findUnique({ where: { id: 1 } });
+      if (!row) return defaultHomePageContent;
+      return normalizeHomePageContent(row, defaultHomePageContent);
+    } catch (error) {
+      console.error("Could not load home page content from the database.", error);
+      return defaultHomePageContent;
+    }
+  },
+  [CACHE_KEYS.home],
+  { tags: [CACHE_TAGS.home], revalidate: 3600 },
+);
+
+const getCachedSiteSettings = unstable_cache(
+  async (): Promise<SiteSettings> => {
+    try {
+      const row = await prisma.siteSettings.findUnique({ where: { id: 1 } });
+      if (!row) return defaultSiteSettings;
+      return normalizeSiteSettings(row, defaultSiteSettings);
+    } catch (error) {
+      console.error("Could not load site settings from the database.", error);
+      return defaultSiteSettings;
+    }
+  },
+  [CACHE_KEYS.settings],
+  { tags: [CACHE_TAGS.settings], revalidate: 3600 },
+);
+
 function toServiceDetail(record: ServiceRecord, position: number): ServiceDetail {
   const content = parseServiceDetailContent(record.detailContent);
   if (!content) {
@@ -302,6 +339,14 @@ export async function getPortfolioDetailBySlug(
 
 export async function getFaqs(): Promise<PublicFaq[]> {
   return getCachedFaqs();
+}
+
+export async function getHomePageContent(): Promise<HomePageContent> {
+  return getCachedHomePageContent();
+}
+
+export async function getSiteSettings(): Promise<SiteSettings> {
+  return getCachedSiteSettings();
 }
 
 function isPortfolioDetail(value: Prisma.JsonValue): boolean {

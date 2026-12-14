@@ -6,6 +6,7 @@ import { z } from "zod";
 
 import { prisma } from "@/lib/prisma";
 import { CACHE_TAGS } from "@/lib/cache-tags";
+import { SOCIAL_PLATFORMS } from "@/lib/social";
 import { requireAdmin } from "@/lib/auth";
 import { deleteUploadedFile } from "@/lib/uploadthing-server";
 import {
@@ -85,6 +86,104 @@ const servicesPageSchema = z.object({
   galleryLink: z.string().trim().min(1, "Gallery link is required").max(300),
   galleryLinkLabel: z.string().trim().min(1, "Button label is required").max(100),
   galleryImagesText: z.string().max(10000),
+});
+
+const heroGalleryItemSchema = z.object({
+  src: z.string().trim().min(1, "Image is required").max(600),
+  alt: z.string().trim().max(200),
+  href: z.string().trim().min(1, "Link is required").max(300),
+});
+
+const homeFeatureSchema = z.object({
+  title: z.string().trim().min(1, "Title is required").max(140),
+  description: z.string().trim().min(1, "Description is required").max(1000),
+  image: z.string().trim().min(1, "Image is required").max(600),
+});
+
+const homePageSchema = z.object({
+  heroTitle: z.string().trim().min(1, "Hero title is required").max(200),
+  heroDescription: z
+    .string()
+    .trim()
+    .min(1, "Hero description is required")
+    .max(1000),
+  heroPrimaryLabel: z
+    .string()
+    .trim()
+    .min(1, "Button label is required")
+    .max(100),
+  heroPrimaryHref: z.string().trim().min(1, "Button link is required").max(300),
+  heroSecondaryLabel: z
+    .string()
+    .trim()
+    .min(1, "Button label is required")
+    .max(100),
+  heroSecondaryHref: z
+    .string()
+    .trim()
+    .min(1, "Button link is required")
+    .max(300),
+  aboutIntro: z.string().trim().min(1, "About intro is required").max(600),
+  aboutCtaLabel: z.string().trim().min(1, "Button label is required").max(100),
+  aboutCtaHref: z.string().trim().min(1, "Button link is required").max(300),
+  servicesLabel: z
+    .string()
+    .trim()
+    .min(1, "Services label is required")
+    .max(100),
+  servicesCtaLabel: z
+    .string()
+    .trim()
+    .min(1, "Button label is required")
+    .max(100),
+  servicesCtaHref: z.string().trim().min(1, "Button link is required").max(300),
+  portfolioTitle: z
+    .string()
+    .trim()
+    .min(1, "Portfolio title is required")
+    .max(600),
+  portfolioCtaLabel: z
+    .string()
+    .trim()
+    .min(1, "Button label is required")
+    .max(100),
+  portfolioCtaHref: z
+    .string()
+    .trim()
+    .min(1, "Button link is required")
+    .max(300),
+});
+
+const footerLinkSchema = z.object({
+  label: z.string().trim().min(1, "Label is required").max(100),
+  href: z.string().trim().min(1, "Link is required").max(300),
+});
+
+const socialLinkSchema = z.object({
+  platform: z.enum(SOCIAL_PLATFORMS),
+  url: z
+    .string()
+    .trim()
+    .min(1, "URL is required")
+    .max(300)
+    .regex(/^https?:\/\//i, "Use a full URL starting with http:// or https://"),
+});
+
+const siteSettingsSchema = z.object({
+  footerTagline: z.string().trim().max(200),
+  footerEmail: z
+    .string()
+    .trim()
+    .max(200)
+    .refine(
+      (value) => !value || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value),
+      "Enter a valid email address",
+    ),
+  footerPhone: z.string().trim().max(60),
+  footerBigText: z.string().trim().max(100),
+  footerBigTextHref: z.string().trim().max(300),
+  footerPoweredBy: z.string().trim().max(200),
+  footerCopyright: z.string().trim().max(300),
 });
 
 function text(formData: FormData, key: string): string {
@@ -231,6 +330,16 @@ function parseTags(raw: string) {
     .split(",")
     .map((tag) => tag.trim())
     .filter(Boolean);
+}
+
+function parseJsonArray<T>(raw: string, schema: z.ZodType<T>): T[] | null {
+  if (!raw.trim()) return [];
+  try {
+    const parsed = z.array(schema).safeParse(JSON.parse(raw));
+    return parsed.success ? parsed.data : null;
+  } catch {
+    return null;
+  }
 }
 
 export async function saveServicesPageContent(
@@ -718,4 +827,166 @@ export async function deleteFaq(formData: FormData): Promise<void> {
   await prisma.faq.delete({ where: { id } }).catch(() => {});
   revalidateContent(CACHE_TAGS.faqs);
   redirect("/admin/faqs?deleted=1");
+}
+
+export async function saveHomePageContent(
+  _state: AdminFormState,
+  formData: FormData,
+): Promise<AdminFormState> {
+  await requireAdmin();
+
+  const parsed = homePageSchema.safeParse({
+    heroTitle: text(formData, "heroTitle"),
+    heroDescription: text(formData, "heroDescription"),
+    heroPrimaryLabel: text(formData, "heroPrimaryLabel"),
+    heroPrimaryHref: text(formData, "heroPrimaryHref"),
+    heroSecondaryLabel: text(formData, "heroSecondaryLabel"),
+    heroSecondaryHref: text(formData, "heroSecondaryHref"),
+    aboutIntro: text(formData, "aboutIntro"),
+    aboutCtaLabel: text(formData, "aboutCtaLabel"),
+    aboutCtaHref: text(formData, "aboutCtaHref"),
+    servicesLabel: text(formData, "servicesLabel"),
+    servicesCtaLabel: text(formData, "servicesCtaLabel"),
+    servicesCtaHref: text(formData, "servicesCtaHref"),
+    portfolioTitle: text(formData, "portfolioTitle"),
+    portfolioCtaLabel: text(formData, "portfolioCtaLabel"),
+    portfolioCtaHref: text(formData, "portfolioCtaHref"),
+  });
+
+  if (!parsed.success) {
+    return {
+      status: "error",
+      message: "Please check the highlighted fields.",
+      fieldErrors: parsed.error.flatten().fieldErrors,
+    };
+  }
+
+  const heroGallery = parseJsonArray(
+    text(formData, "heroGalleryText"),
+    heroGalleryItemSchema,
+  );
+  const aboutFeatures = parseJsonArray(
+    text(formData, "aboutFeaturesText"),
+    homeFeatureSchema,
+  );
+
+  if (!heroGallery || !aboutFeatures) {
+    return {
+      status: "error",
+      message:
+        "Check the hero gallery and about features. Every card needs an image, and feature cards also need a title and description.",
+      fieldErrors: {
+        ...(heroGallery ? {} : { heroGalleryText: ["Invalid gallery data."] }),
+        ...(aboutFeatures
+          ? {}
+          : { aboutFeaturesText: ["Invalid feature data."] }),
+      },
+    };
+  }
+
+  const data = {
+    ...parsed.data,
+    heroGallery: heroGallery as unknown as Prisma.InputJsonValue,
+    aboutFeatures: aboutFeatures as unknown as Prisma.InputJsonValue,
+  };
+
+  try {
+    await prisma.homePageContent.upsert({
+      where: { id: 1 },
+      create: { id: 1, ...data },
+      update: data,
+    });
+  } catch (error) {
+    console.error("saveHomePageContent", error);
+    return {
+      status: "error",
+      message:
+        "The home page could not be saved. Check the database connection and try again.",
+    };
+  }
+
+  revalidateContent(CACHE_TAGS.home);
+  revalidatePath("/");
+  revalidatePath("/admin/home-page");
+  redirect("/admin/home-page?saved=1");
+}
+
+export async function saveSiteSettings(
+  _state: AdminFormState,
+  formData: FormData,
+): Promise<AdminFormState> {
+  await requireAdmin();
+
+  const parsed = siteSettingsSchema.safeParse({
+    footerTagline: text(formData, "footerTagline"),
+    footerEmail: text(formData, "footerEmail"),
+    footerPhone: text(formData, "footerPhone"),
+    footerBigText: text(formData, "footerBigText"),
+    footerBigTextHref: text(formData, "footerBigTextHref"),
+    footerPoweredBy: text(formData, "footerPoweredBy"),
+    footerCopyright: text(formData, "footerCopyright"),
+  });
+
+  if (!parsed.success) {
+    return {
+      status: "error",
+      message: "Please check the highlighted fields.",
+      fieldErrors: parsed.error.flatten().fieldErrors,
+    };
+  }
+
+  const quickLinks = parseJsonArray(
+    text(formData, "quickLinksText"),
+    footerLinkSchema,
+  );
+  const legalLinks = parseJsonArray(
+    text(formData, "legalLinksText"),
+    footerLinkSchema,
+  );
+  const socialLinks = parseJsonArray(
+    text(formData, "socialLinksText"),
+    socialLinkSchema,
+  );
+
+  if (!quickLinks || !legalLinks || !socialLinks) {
+    return {
+      status: "error",
+      message:
+        "Check the footer links. Every row needs a label and link, and social URLs must start with http:// or https://.",
+      fieldErrors: {
+        ...(quickLinks ? {} : { quickLinksText: ["Invalid links data."] }),
+        ...(legalLinks ? {} : { legalLinksText: ["Invalid links data."] }),
+        ...(socialLinks
+          ? {}
+          : { socialLinksText: ["Invalid social links data."] }),
+      },
+    };
+  }
+
+  const data = {
+    ...parsed.data,
+    quickLinks: quickLinks as unknown as Prisma.InputJsonValue,
+    legalLinks: legalLinks as unknown as Prisma.InputJsonValue,
+    socialLinks: socialLinks as unknown as Prisma.InputJsonValue,
+  };
+
+  try {
+    await prisma.siteSettings.upsert({
+      where: { id: 1 },
+      create: { id: 1, ...data },
+      update: data,
+    });
+  } catch (error) {
+    console.error("saveSiteSettings", error);
+    return {
+      status: "error",
+      message:
+        "The footer settings could not be saved. Check the database connection and try again.",
+    };
+  }
+
+  revalidateContent(CACHE_TAGS.settings);
+  revalidatePath("/", "layout");
+  revalidatePath("/admin/footer");
+  redirect("/admin/footer?saved=1");
 }

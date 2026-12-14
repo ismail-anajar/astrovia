@@ -5,11 +5,18 @@ import BackToTop from "@/components/shared/BackToTop/BackToTop";
 import BootstrapLoader from "@/layouts/BootstrapLoader";
 import HeaderSearch from "@/layouts/headers/subComponents/HeaderSearch";
 import PageHeader from "@/layouts/headers/PageHeader";
+import { getSiteSettings } from "@/lib/content";
 import AppProvider from "@/provider/AppProvider";
 import CursorAndBackgroundProvider from "@/provider/CustomCursorProvider";
 import ScrollSmoothProvider from "@/provider/ScrollSmoothProvider";
 
-export default function SiteShell({ children }: { children: ReactNode }) {
+export default async function SiteShell({
+  children,
+}: {
+  children: ReactNode;
+}) {
+  const settings = await getSiteSettings();
+
   return (
     <CursorAndBackgroundProvider>
       <ScrollSmoothProvider>
@@ -21,7 +28,10 @@ export default function SiteShell({ children }: { children: ReactNode }) {
               </div>
               <BackToTop />
               <HeaderSearch />
-              <PageHeader />
+              <PageHeader
+                socialLinks={settings.socialLinks}
+                contactEmail={settings.footerEmail}
+              />
               <div id="smooth-wrapper">
                 <div id="smooth-content">{children}</div>
               </div>

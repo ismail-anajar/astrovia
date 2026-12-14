@@ -20,6 +20,8 @@ import { SidebarTrigger } from "@/components/admin/ui/sidebar";
 
 const segmentLabels: Record<string, string> = {
   admin: "Dashboard",
+  "home-page": "Home page",
+  footer: "Footer & social",
   services: "Services",
   team: "Team",
   portfolio: "Portfolio",

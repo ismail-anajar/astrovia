@@ -4,9 +4,11 @@ import {
   ArrowRightIcon,
   BriefcaseBusinessIcon,
   CircleHelpIcon,
+  HomeIcon,
   ImagesIcon,
   InboxIcon,
   PlusIcon,
+  Share2Icon,
   UsersIcon,
 } from "lucide-react";
 
@@ -272,6 +274,22 @@ export default async function AdminDashboardPage() {
             <CardDescription>Jump straight into the CMS.</CardDescription>
           </CardHeader>
           <CardContent className="grid gap-2">
+            <Button
+              variant="outline"
+              className="justify-start"
+              render={<Link href="/admin/home-page" />}
+            >
+              <HomeIcon />
+              Edit home page
+            </Button>
+            <Button
+              variant="outline"
+              className="justify-start"
+              render={<Link href="/admin/footer" />}
+            >
+              <Share2Icon />
+              Edit footer &amp; social
+            </Button>
             <Button
               variant="outline"
               className="justify-start"

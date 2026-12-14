@@ -405,6 +405,8 @@ export const ModelName = {
   TeamMember: 'TeamMember',
   PortfolioProject: 'PortfolioProject',
   Faq: 'Faq',
+  HomePageContent: 'HomePageContent',
+  SiteSettings: 'SiteSettings',
   Inquiry: 'Inquiry'
 } as const
 
@@ -421,7 +423,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "adminUser" | "adminSession" | "adminLoginCode" | "service" | "servicesPageContent" | "teamMember" | "portfolioProject" | "faq" | "inquiry"
+    modelProps: "adminUser" | "adminSession" | "adminLoginCode" | "service" | "servicesPageContent" | "teamMember" | "portfolioProject" | "faq" | "homePageContent" | "siteSettings" | "inquiry"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1017,6 +1019,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    HomePageContent: {
+      payload: Prisma.$HomePageContentPayload<ExtArgs>
+      fields: Prisma.HomePageContentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.HomePageContentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HomePageContentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.HomePageContentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HomePageContentPayload>
+        }
+        findFirst: {
+          args: Prisma.HomePageContentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HomePageContentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.HomePageContentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HomePageContentPayload>
+        }
+        findMany: {
+          args: Prisma.HomePageContentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HomePageContentPayload>[]
+        }
+        create: {
+          args: Prisma.HomePageContentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HomePageContentPayload>
+        }
+        createMany: {
+          args: Prisma.HomePageContentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.HomePageContentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HomePageContentPayload>[]
+        }
+        delete: {
+          args: Prisma.HomePageContentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HomePageContentPayload>
+        }
+        update: {
+          args: Prisma.HomePageContentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HomePageContentPayload>
+        }
+        deleteMany: {
+          args: Prisma.HomePageContentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.HomePageContentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.HomePageContentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HomePageContentPayload>[]
+        }
+        upsert: {
+          args: Prisma.HomePageContentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HomePageContentPayload>
+        }
+        aggregate: {
+          args: Prisma.HomePageContentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateHomePageContent>
+        }
+        groupBy: {
+          args: Prisma.HomePageContentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.HomePageContentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.HomePageContentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.HomePageContentCountAggregateOutputType> | number
+        }
+      }
+    }
+    SiteSettings: {
+      payload: Prisma.$SiteSettingsPayload<ExtArgs>
+      fields: Prisma.SiteSettingsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SiteSettingsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SiteSettingsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SiteSettingsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SiteSettingsPayload>
+        }
+        findFirst: {
+          args: Prisma.SiteSettingsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SiteSettingsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SiteSettingsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SiteSettingsPayload>
+        }
+        findMany: {
+          args: Prisma.SiteSettingsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SiteSettingsPayload>[]
+        }
+        create: {
+          args: Prisma.SiteSettingsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SiteSettingsPayload>
+        }
+        createMany: {
+          args: Prisma.SiteSettingsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SiteSettingsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SiteSettingsPayload>[]
+        }
+        delete: {
+          args: Prisma.SiteSettingsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SiteSettingsPayload>
+        }
+        update: {
+          args: Prisma.SiteSettingsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SiteSettingsPayload>
+        }
+        deleteMany: {
+          args: Prisma.SiteSettingsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SiteSettingsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SiteSettingsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SiteSettingsPayload>[]
+        }
+        upsert: {
+          args: Prisma.SiteSettingsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SiteSettingsPayload>
+        }
+        aggregate: {
+          args: Prisma.SiteSettingsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSiteSettings>
+        }
+        groupBy: {
+          args: Prisma.SiteSettingsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SiteSettingsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SiteSettingsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SiteSettingsCountAggregateOutputType> | number
+        }
+      }
+    }
     Inquiry: {
       payload: Prisma.$InquiryPayload<ExtArgs>
       fields: Prisma.InquiryFieldRefs
@@ -1259,6 +1409,51 @@ export const FaqScalarFieldEnum = {
 } as const
 
 export type FaqScalarFieldEnum = (typeof FaqScalarFieldEnum)[keyof typeof FaqScalarFieldEnum]
+
+
+export const HomePageContentScalarFieldEnum = {
+  id: 'id',
+  heroTitle: 'heroTitle',
+  heroDescription: 'heroDescription',
+  heroPrimaryLabel: 'heroPrimaryLabel',
+  heroPrimaryHref: 'heroPrimaryHref',
+  heroSecondaryLabel: 'heroSecondaryLabel',
+  heroSecondaryHref: 'heroSecondaryHref',
+  heroGallery: 'heroGallery',
+  aboutIntro: 'aboutIntro',
+  aboutCtaLabel: 'aboutCtaLabel',
+  aboutCtaHref: 'aboutCtaHref',
+  aboutFeatures: 'aboutFeatures',
+  servicesLabel: 'servicesLabel',
+  servicesCtaLabel: 'servicesCtaLabel',
+  servicesCtaHref: 'servicesCtaHref',
+  portfolioTitle: 'portfolioTitle',
+  portfolioCtaLabel: 'portfolioCtaLabel',
+  portfolioCtaHref: 'portfolioCtaHref',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type HomePageContentScalarFieldEnum = (typeof HomePageContentScalarFieldEnum)[keyof typeof HomePageContentScalarFieldEnum]
+
+
+export const SiteSettingsScalarFieldEnum = {
+  id: 'id',
+  footerTagline: 'footerTagline',
+  footerEmail: 'footerEmail',
+  footerPhone: 'footerPhone',
+  footerBigText: 'footerBigText',
+  footerBigTextHref: 'footerBigTextHref',
+  footerPoweredBy: 'footerPoweredBy',
+  footerCopyright: 'footerCopyright',
+  quickLinks: 'quickLinks',
+  legalLinks: 'legalLinks',
+  socialLinks: 'socialLinks',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SiteSettingsScalarFieldEnum = (typeof SiteSettingsScalarFieldEnum)[keyof typeof SiteSettingsScalarFieldEnum]
 
 
 export const InquiryScalarFieldEnum = {
@@ -1585,6 +1780,8 @@ export type GlobalOmitConfig = {
   teamMember?: Prisma.TeamMemberOmit
   portfolioProject?: Prisma.PortfolioProjectOmit
   faq?: Prisma.FaqOmit
+  homePageContent?: Prisma.HomePageContentOmit
+  siteSettings?: Prisma.SiteSettingsOmit
   inquiry?: Prisma.InquiryOmit
 }
 

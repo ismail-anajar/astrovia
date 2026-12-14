@@ -59,6 +59,8 @@ export const ModelName = {
   TeamMember: 'TeamMember',
   PortfolioProject: 'PortfolioProject',
   Faq: 'Faq',
+  HomePageContent: 'HomePageContent',
+  SiteSettings: 'SiteSettings',
   Inquiry: 'Inquiry'
 } as const
 
@@ -207,6 +209,51 @@ export const FaqScalarFieldEnum = {
 } as const
 
 export type FaqScalarFieldEnum = (typeof FaqScalarFieldEnum)[keyof typeof FaqScalarFieldEnum]
+
+
+export const HomePageContentScalarFieldEnum = {
+  id: 'id',
+  heroTitle: 'heroTitle',
+  heroDescription: 'heroDescription',
+  heroPrimaryLabel: 'heroPrimaryLabel',
+  heroPrimaryHref: 'heroPrimaryHref',
+  heroSecondaryLabel: 'heroSecondaryLabel',
+  heroSecondaryHref: 'heroSecondaryHref',
+  heroGallery: 'heroGallery',
+  aboutIntro: 'aboutIntro',
+  aboutCtaLabel: 'aboutCtaLabel',
+  aboutCtaHref: 'aboutCtaHref',
+  aboutFeatures: 'aboutFeatures',
+  servicesLabel: 'servicesLabel',
+  servicesCtaLabel: 'servicesCtaLabel',
+  servicesCtaHref: 'servicesCtaHref',
+  portfolioTitle: 'portfolioTitle',
+  portfolioCtaLabel: 'portfolioCtaLabel',
+  portfolioCtaHref: 'portfolioCtaHref',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type HomePageContentScalarFieldEnum = (typeof HomePageContentScalarFieldEnum)[keyof typeof HomePageContentScalarFieldEnum]
+
+
+export const SiteSettingsScalarFieldEnum = {
+  id: 'id',
+  footerTagline: 'footerTagline',
+  footerEmail: 'footerEmail',
+  footerPhone: 'footerPhone',
+  footerBigText: 'footerBigText',
+  footerBigTextHref: 'footerBigTextHref',
+  footerPoweredBy: 'footerPoweredBy',
+  footerCopyright: 'footerCopyright',
+  quickLinks: 'quickLinks',
+  legalLinks: 'legalLinks',
+  socialLinks: 'socialLinks',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SiteSettingsScalarFieldEnum = (typeof SiteSettingsScalarFieldEnum)[keyof typeof SiteSettingsScalarFieldEnum]
 
 
 export const InquiryScalarFieldEnum = {
