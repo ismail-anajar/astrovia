@@ -1,13 +1,8 @@
-import ProjectCoverSection from "@/components/portfolio/details/ProjectCoverSection";
 import ProjectDetailHero from "@/components/portfolio/details/ProjectDetailHero";
 import ProjectGallerySection from "@/components/portfolio/details/ProjectGallerySection";
-import ProjectNextSection from "@/components/portfolio/details/ProjectNextSection";
-import ProjectStorySection from "@/components/portfolio/details/ProjectStorySection";
-import {
-    getPortfolioDetailBySlug,
-    getPortfolioDetails,
-    getServiceDetails,
-} from "@/lib/content";
+import ProjectIntroSection from "@/components/portfolio/details/ProjectIntroSection";
+import ProjectRelatedSection from "@/components/portfolio/details/ProjectRelatedSection";
+import { getPortfolioDetailBySlug, getPortfolioDetails } from "@/lib/content";
 import JsonLd from "@/components/seo/JsonLd";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, creativeWorkSchema, webPageSchema } from "@/lib/schema";
@@ -68,22 +63,14 @@ const ProjectPage = async ({ params }: ProjectPageProps) => {
     const projectIndex = portfolioProjects.findIndex(
         (item) => item.slug === project.slug
     );
-    const projectNumber = String(projectIndex + 1).padStart(2, "0");
-    const projectTotal = String(portfolioProjects.length).padStart(2, "0");
 
-    const nextProject =
-        portfolioProjects[(projectIndex + 1) % portfolioProjects.length] ??
-        project;
-    const nextIndex = portfolioProjects.findIndex(
-        (item) => item.slug === nextProject.slug
-    );
-    const nextNumber = String(nextIndex + 1).padStart(2, "0");
-
-    const relatedServiceSlugs = new Set(project.filters);
-    const services = await getServiceDetails();
-    const relatedServices = services.filter((service) =>
-        relatedServiceSlugs.has(service.slug)
-    );
+    const orderedProjects = [
+        ...portfolioProjects.slice(projectIndex + 1),
+        ...portfolioProjects.slice(0, projectIndex),
+    ];
+    const relatedProjects = orderedProjects
+        .filter((item) => item.slug !== project.slug)
+        .slice(0, 6);
 
     const projectPath = `/portfolio/${project.slug}`;
     const structuredData = [
@@ -106,22 +93,10 @@ const ProjectPage = async ({ params }: ProjectPageProps) => {
         <main>
             <JsonLd data={structuredData} />
             <article>
-                <ProjectDetailHero
-                    project={project}
-                    projectNumber={projectNumber}
-                    projectTotal={projectTotal}
-                />
-                <ProjectCoverSection project={project} />
-                <ProjectStorySection
-                    project={project}
-                    relatedServices={relatedServices}
-                />
+                <ProjectDetailHero project={project} />
+                <ProjectIntroSection project={project} />
                 <ProjectGallerySection project={project} />
-                <ProjectNextSection
-                    nextProject={nextProject}
-                    nextNumber={nextNumber}
-                    total={projectTotal}
-                />
+                <ProjectRelatedSection projects={relatedProjects} />
             </article>
         </main>
     );

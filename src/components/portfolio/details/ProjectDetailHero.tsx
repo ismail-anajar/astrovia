@@ -1,82 +1,46 @@
-import { ButtonArrowIcon } from "@/svg/ArrowIcons";
-import { ScrollLink } from "@/components/common/ScrollLink";
-import type { PortfolioProject } from "@/types/portfolio-project-dt";
-import SmartLink from "@/components/common/SmartLink";
+import Image from "next/image";
 import Link from "next/link";
+import type { CSSProperties } from "react";
+import type { PortfolioProject } from "@/types/portfolio-project-dt";
 
 interface ProjectDetailHeroProps {
     project: PortfolioProject;
-    projectNumber: string;
-    projectTotal: string;
 }
 
-const ProjectDetailHero = ({
-    project,
-    projectNumber,
-    projectTotal,
-}: ProjectDetailHeroProps) => {
+const ProjectDetailHero = ({ project }: ProjectDetailHeroProps) => {
     return (
-        <section className="astro-project-hero">
-            <div className="container">
-                <div className="astro-project-hero-topline tp_fade_anim">
-                    <Link className="astro-project-hero-back" href="/portfolio">
-                        <span aria-hidden="true">←</span> Selected work
+        <section
+            className="astro-case-hero"
+            style={{ "--case-accent": project.accent } as CSSProperties}
+        >
+            <Image
+                src={project.cover.src}
+                alt={project.cover.alt}
+                fill
+                sizes="100vw"
+                quality={90}
+                priority
+                className="astro-case-hero-image"
+            />
+
+            <div className="astro-case-container astro-case-hero-inner">
+                <div
+                    className="astro-case-hero-top tp_fade_anim"
+                    data-on-scroll="0"
+                >
+                    <Link className="astro-case-hero-back" href="/portfolio">
+                        <span aria-hidden="true">←</span> Go Back
                     </Link>
-                    <span className="astro-project-hero-count">
-                        Project {projectNumber} / {projectTotal}
-                    </span>
                 </div>
 
-                <div className="astro-project-hero-intro">
-                    <span
-                        className="astro-project-hero-kicker tp_fade_anim"
-                        data-delay=".1"
+                <div className="astro-case-hero-bottom">
+                    <h1
+                        className="astro-case-hero-title tp_fade_anim"
+                        data-delay=".2"
+                        data-on-scroll="0"
                     >
-                        <span
-                            className="astro-project-hero-dot"
-                            style={{ backgroundColor: project.accent }}
-                            aria-hidden="true"
-                        />
-                        {project.category} · {project.year}
-                    </span>
-
-                    <div className="tp_fade_anim" data-delay=".2">
-                        <h1 className="astro-project-hero-title reveal-text">
-                            {project.title}
-                        </h1>
-                    </div>
-
-                    <p
-                        className="astro-project-hero-summary tp_fade_anim"
-                        data-delay=".32"
-                    >
-                        {project.summary}
-                    </p>
-
-                    <div
-                        className="astro-project-hero-actions tp_fade_anim"
-                        data-delay=".44"
-                        data-fade-from="bottom"
-                        data-ease="bounce"
-                    >
-                        <SmartLink className="tp-btn" href="/contact">
-                            <span>
-                                <span className="text-1">Start a project</span>
-                                <span className="text-2">Start a project</span>
-                            </span>
-                            <i>
-                                <ButtonArrowIcon />
-                                <ButtonArrowIcon />
-                            </i>
-                        </SmartLink>
-
-                        <ScrollLink
-                            target="#story"
-                            className="astro-project-hero-link"
-                        >
-                            Read the story <span aria-hidden="true">↓</span>
-                        </ScrollLink>
-                    </div>
+                        {project.title}
+                    </h1>
                 </div>
             </div>
         </section>
