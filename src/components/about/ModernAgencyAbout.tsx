@@ -1,5 +1,5 @@
 import { ButtonArrowIcon } from "@/svg";
-import Image from "next/image";
+import Image from "@/components/shared/AppImage";
 import Link from "next/link";
 
 const ModernAgencyAbout = () => {

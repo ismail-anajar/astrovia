@@ -4,7 +4,7 @@ import ShopAgencyTestiItem from "./subComponents/ShopAgencyTestiItem";
 import { shop_testimonial_slider_params } from "@/constant/swiper";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
-import Image from "next/image";
+import Image from "@/components/shared/AppImage";
 
 const ShopAgencyTestimonial = () => {
     return (

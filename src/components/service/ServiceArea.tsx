@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import servicesData from "@/data/service-data";
 import type { serviceDT } from "@/types/service-dt";
 import SmartLink from "../common/SmartLink";
-import Image from "next/image";
+import Image from "@/components/shared/AppImage";
 import gsap from "gsap";
 
 type ServiceAreaProps = {

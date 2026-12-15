@@ -1,6 +1,6 @@
 import SmartLink from "@/components/common/SmartLink";
 import { portfolioDT } from "@/types/portfolio-dt";
-import Image from "next/image";
+import Image from "@/components/shared/AppImage";
 
 const DigitalStudioPortfolioItem: React.FC<portfolioDT> = ({ id, col, itemClass, image, title, year }) => {
     return (

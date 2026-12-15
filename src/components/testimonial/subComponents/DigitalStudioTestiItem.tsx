@@ -1,5 +1,5 @@
 import { TestimonialDt } from "@/types/custom-dt";
-import Image from "next/image";
+import Image from "@/components/shared/AppImage";
 
 const TestimonialItem = ({ item }: { item: TestimonialDt }) => {
     return (

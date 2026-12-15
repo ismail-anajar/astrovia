@@ -1,6 +1,6 @@
 import { ShopHeroItemDT } from "@/types/custom-dt";
 import SmartLink from "../common/SmartLink";
-import Image from "next/image";
+import Image from "@/components/shared/AppImage";
 
 const shopHeroData: ShopHeroItemDT[] = [
     {

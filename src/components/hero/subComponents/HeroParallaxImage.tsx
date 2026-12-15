@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import Image from "next/image";
+import Image from "@/components/shared/AppImage";
 
 const HeroParallaxImage = () => {
     const wrapperRef = useRef<HTMLDivElement>(null);

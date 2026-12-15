@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/shared/AppImage";
 
 const overviewList = [
     "Discovery & Research – Understanding your business, audience, and competition.",

@@ -5,7 +5,7 @@ import AboutMeTestiItem from "./subComponents/AboutMeTestiItem";
 import { aboutMeTestimonials } from "@/data/testimonial-data";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
-import Image from "next/image";
+import Image from "@/components/shared/AppImage";
 
 const AboutMeTestimonial = () => {
     return (

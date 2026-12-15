@@ -1,5 +1,5 @@
 import type { PortfolioProject } from "@/types/portfolio-project-dt";
-import Image from "next/image";
+import Image from "@/components/shared/AppImage";
 
 interface ProjectGallerySectionProps {
     project: PortfolioProject;

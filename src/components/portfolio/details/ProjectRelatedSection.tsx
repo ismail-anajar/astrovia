@@ -2,7 +2,7 @@
 
 import type { PortfolioProject } from "@/types/portfolio-project-dt";
 import { useRef } from "react";
-import Image from "next/image";
+import Image from "@/components/shared/AppImage";
 import Link from "next/link";
 
 interface ProjectRelatedSectionProps {

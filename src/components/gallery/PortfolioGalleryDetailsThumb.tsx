@@ -1,5 +1,5 @@
 import { PortfolioDetailsNextIcon, PortfolioDetailsPrevIcon } from "@/svg/ArrowIcons";
-import Image from "next/image";
+import Image from "@/components/shared/AppImage";
 import Link from "next/link";
 
 const thumbImages = [

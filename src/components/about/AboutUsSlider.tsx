@@ -2,7 +2,7 @@
 import { about_me_slider_params } from "@/constant/swiper";
 import { Autoplay, FreeMode } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
-import Image from "next/image";
+import Image from "@/components/shared/AppImage";
 
 type AboutUsSlide = {
     id: number;

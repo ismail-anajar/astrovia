@@ -1,5 +1,5 @@
 import { ServiceDetail } from "@/types/service-detail-dt";
-import Image from "next/image";
+import Image from "@/components/shared/AppImage";
 
 interface ServiceMessageBannerProps {
     serviceName: string;

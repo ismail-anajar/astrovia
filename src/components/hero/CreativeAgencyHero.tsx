@@ -5,7 +5,7 @@ import { ButtonArrowIcon } from "@/svg/ArrowIcons";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { HeroStarIcon } from "@/svg/StarIcons";
 import { Fragment, useState } from "react";
-import Image from "next/image";
+import Image from "@/components/shared/AppImage";
 import Link from "next/link";
 
 import { socialLabel } from "@/lib/social";

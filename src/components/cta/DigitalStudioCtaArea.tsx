@@ -1,6 +1,6 @@
 import SmartLink from "../common/SmartLink";
 import { ButtonArrowIcon } from "@/svg";
-import Image from "next/image";
+import Image from "@/components/shared/AppImage";
 
 const DigitalStudioCtaArea = () => {
     return (

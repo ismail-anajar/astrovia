@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Jost } from "next/font/google";
-import Image from "next/image";
+import Image from "@/components/shared/AppImage";
 import Link from "next/link";
 
 import SiteShell from "@/components/layout/SiteShell";

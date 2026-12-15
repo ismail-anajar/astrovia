@@ -3,7 +3,7 @@ import OffCanvasPanelTwo from "@/components/offcanvus/OffCanvasPanelTwo";
 import HeaderMenu from "@/components/layout/HeaderMenu";
 import useStickyHeader from "@/hooks/useStickyHeader";
 import useGlobalContext from "@/hooks/useContext";
-import Image from "next/image";
+import Image from "@/components/shared/AppImage";
 import Link from "next/link";
 
 const PortfolioHeader = ({ buttonVariantClass = "", buttonBackgroundClass = "", stickyButtonClass = "hamburger-sticky-menu" }) => {

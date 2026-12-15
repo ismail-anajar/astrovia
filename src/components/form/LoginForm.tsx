@@ -4,7 +4,7 @@ import { CloseEyeIcon, OpenEyeIcon } from "@/svg/AuthSvgs";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import { useState } from "react";
-import Image from "next/image";
+import Image from "@/components/shared/AppImage";
 import Link from "next/link";
 
 type LoginFormValues = {

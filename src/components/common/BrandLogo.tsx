@@ -1,5 +1,5 @@
 import SmartLink from "@/components/common/SmartLink";
-import Image from "next/image";
+import Image from "@/components/shared/AppImage";
 
 type BrandLogoProps = {
   logo1Width?: number;

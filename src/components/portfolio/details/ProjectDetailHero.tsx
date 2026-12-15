@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/shared/AppImage";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import type { PortfolioProject } from "@/types/portfolio-project-dt";

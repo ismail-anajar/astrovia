@@ -6,7 +6,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import portfolioData from "@/data/portfolio-data";
 import { PhotoView } from "react-photo-view";
 import { SwiperGL } from "@/plugin";
-import Image from "next/image";
+import Image from "@/components/shared/AppImage";
 import Link from "next/link";
 
 const PortfolioMixSlider = () => {

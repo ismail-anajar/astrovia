@@ -1,6 +1,6 @@
 import SmartLink from "@/components/common/SmartLink";
 import { TeamMember } from "@/types/team-dt";
-import Image from "next/image";
+import Image from "@/components/shared/AppImage";
 
 interface teamPropsDT {
     item: TeamMember;

@@ -7,7 +7,7 @@ import useStickyHeader from "@/hooks/useStickyHeader";
 import { PageHeaderProps } from "@/types/header-dt";
 import useGlobalContext from "@/hooks/useContext";
 import { SearchIcon } from "@/svg/SearchIcons";
-import Image from "next/image";
+import Image from "@/components/shared/AppImage";
 
 const PageHeader = ({
   hideMainMenu = false,

@@ -5,7 +5,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import SmartLink from "../common/SmartLink";
 import { Autoplay } from "swiper/modules";
 import { useState } from "react";
-import Image from "next/image";
+import Image from "@/components/shared/AppImage";
 
 const sliderTexts = [
     "Get In touch",

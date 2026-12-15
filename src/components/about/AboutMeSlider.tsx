@@ -1,7 +1,7 @@
 "use client";
 import { about_me_slider_params } from "@/constant/swiper";
 import { Swiper, SwiperSlide } from "swiper/react";
-import Image from "next/image";
+import Image from "@/components/shared/AppImage";
 
 const sliderImages = [
     "/assets/img/about/me/thumb.jpg",

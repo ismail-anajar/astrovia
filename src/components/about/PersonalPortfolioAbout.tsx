@@ -1,6 +1,6 @@
 import { ArrowBottomIcon, ArrowIconFive } from "@/svg/ArrowIcons";
 import SmartLink from "../common/SmartLink";
-import Image from "next/image";
+import Image from "@/components/shared/AppImage";
 import Link from "next/link";
 
 const PersonalPortfolioAbout = () => {

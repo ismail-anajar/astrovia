@@ -1,7 +1,7 @@
 import SmartLink from "@/components/common/SmartLink";
 import { ArrowIconTwo } from "@/svg/ArrowIcons";
 import { getCurrentYear } from "@/utils/getCurrentYear";
-import Image from "next/image";
+import Image from "@/components/shared/AppImage";
 import Link from "next/link";
 
 const FooterMainContent = () => {

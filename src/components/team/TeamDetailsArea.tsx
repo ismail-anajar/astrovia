@@ -1,5 +1,5 @@
 import type { PublicTeamMember } from "@/types/content";
-import Image from "next/image";
+import Image from "@/components/shared/AppImage";
 
 interface TeamDetailsAreaProps {
     member: PublicTeamMember;

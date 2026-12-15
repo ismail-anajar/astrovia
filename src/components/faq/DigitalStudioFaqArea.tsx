@@ -1,7 +1,7 @@
 import { digitalStudioFaq } from "@/data/faq-data";
 import SmartLink from "../common/SmartLink";
 import { ArrowIconFour } from "@/svg";
-import Image from "next/image";
+import Image from "@/components/shared/AppImage";
 
 const DigitalStudioFaqArea = () => {
     return (

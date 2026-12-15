@@ -3,7 +3,7 @@ import { about_us_team_slider_params } from "@/constant/swiper";
 import SmartLink from "@/components/common/SmartLink";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { ButtonArrowIcon } from "@/svg";
-import Image from "next/image";
+import Image from "@/components/shared/AppImage";
 
 const teamImages = [
     "/assets/img/team/about/membar.jpg",

@@ -9,7 +9,7 @@ import BrandLogo from "@/components/common/BrandLogo";
 import useGlobalContext from "@/hooks/useContext";
 import MobileMenus from "../layout/MobileMenus";
 import { PhotoView } from "react-photo-view";
-import Image from "next/image";
+import Image from "@/components/shared/AppImage";
 import Link from "next/link";
 
 const galleryImages = [

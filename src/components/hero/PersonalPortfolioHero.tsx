@@ -1,7 +1,7 @@
 "use client";
 import PersonalPHeroButton from "./subComponents/PersonalPHeroButton";
 import HeroParallaxImage from "./subComponents/HeroParallaxImage";
-import Image from "next/image";
+import Image from "@/components/shared/AppImage";
 import Link from "next/link";
 
 const heroServices = [

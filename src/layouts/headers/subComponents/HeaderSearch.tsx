@@ -1,7 +1,7 @@
 "use client"
 import SearchForm from "@/components/form/SearchForm";
 import useGlobalContext from "@/hooks/useContext";
-import Image from "next/image";
+import Image from "@/components/shared/AppImage";
 import Link from "next/link";
 
 const HeaderSearch = () => {

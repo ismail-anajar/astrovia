@@ -2,7 +2,7 @@
 import { brand_slider_two_params } from "@/constant/swiper";
 import { Autoplay, FreeMode } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
-import Image from "next/image";
+import Image from "@/components/shared/AppImage";
 import Link from "next/link";
 
 const brandLogos = [

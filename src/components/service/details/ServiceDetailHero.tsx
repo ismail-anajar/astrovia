@@ -1,7 +1,7 @@
 import { ArrowIconEleven, ButtonArrowIcon } from "@/svg/ArrowIcons";
 import { ServiceDetail } from "@/types/service-detail-dt";
 import SmartLink from "@/components/common/SmartLink";
-import Image from "next/image";
+import Image from "@/components/shared/AppImage";
 import Link from "next/link";
 
 interface ServiceDetailHeroProps {

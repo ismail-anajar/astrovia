@@ -1,6 +1,6 @@
 import SmartLink from '@/components/common/SmartLink';
 import { portfolioDT } from '@/types/portfolio-dt';
-import Image from 'next/image';
+import Image from "@/components/shared/AppImage";
 import Link from 'next/link';
 
 interface portfolioPropsDT {
