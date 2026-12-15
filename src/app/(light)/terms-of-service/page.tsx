@@ -1,5 +1,6 @@
 import LegalPage from "@/components/legal/LegalPage";
 import JsonLd from "@/components/seo/JsonLd";
+import PageAnimations from "@/components/shared/animation/PageAnimations";
 import { TERMS_OF_SERVICE, getRelatedLegalDocuments } from "@/data/legal-data";
 import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
@@ -30,6 +31,7 @@ const page = () => {
                 document={TERMS_OF_SERVICE}
                 related={getRelatedLegalDocuments(TERMS_OF_SERVICE.path)}
             />
+            <PageAnimations />
         </main>
     );
 };

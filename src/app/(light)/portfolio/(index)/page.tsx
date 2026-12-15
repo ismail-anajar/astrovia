@@ -1,5 +1,6 @@
 import PortfolioBreadcrumb from "@/components/breadcrumb/PortfolioBreadcrumb";
 import JsonLd from "@/components/seo/JsonLd";
+import PageAnimations from "@/components/shared/animation/PageAnimations";
 import { getGridPortfolio, getPortfolioDetails } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, itemListSchema, webPageSchema } from "@/lib/schema";
@@ -85,6 +86,7 @@ const PortfolioPage = async () => {
       <JsonLd data={structuredData} />
       <PortfolioBreadcrumb />
       <PortfolioColThree projects={projects} />
+      <PageAnimations />
     </main>
   );
 };

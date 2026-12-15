@@ -3,6 +3,7 @@ import CreativeAgencyService from "@/components/service/CreativeAgencyService";
 import CreativeAgencyAbout from "@/components/about/CreativeAgencyAbout";
 import CreativeAgencyHero from "@/components/hero/CreativeAgencyHero";
 import JsonLd from "@/components/seo/JsonLd";
+import PageAnimations from "@/components/shared/animation/PageAnimations";
 import {
   getHomePageContent,
   getServiceList,
@@ -80,6 +81,7 @@ const page = async () => {
                 ctaLabel={homeContent.portfolioCtaLabel}
                 ctaHref={homeContent.portfolioCtaHref}
             />
+            <PageAnimations />
         </main>
     );
 };

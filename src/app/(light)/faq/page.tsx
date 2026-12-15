@@ -1,6 +1,7 @@
 import FaqBreadcrumb from "@/components/breadcrumb/FaqBreadcrumb";
 import FaqArea from "@/components/faq/FaqArea";
 import JsonLd from "@/components/seo/JsonLd";
+import PageAnimations from "@/components/shared/animation/PageAnimations";
 import { faqItems } from "@/data/faq-data";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
@@ -36,6 +37,7 @@ const page = () => {
             <JsonLd data={structuredData} />
             <FaqBreadcrumb />
             <FaqArea />
+            <PageAnimations />
         </main>
     );
 };

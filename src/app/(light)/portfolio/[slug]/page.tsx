@@ -4,6 +4,7 @@ import ProjectIntroSection from "@/components/portfolio/details/ProjectIntroSect
 import ProjectRelatedSection from "@/components/portfolio/details/ProjectRelatedSection";
 import { getPortfolioDetailBySlug, getPortfolioDetails } from "@/lib/content";
 import JsonLd from "@/components/seo/JsonLd";
+import PageAnimations from "@/components/shared/animation/PageAnimations";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, creativeWorkSchema, webPageSchema } from "@/lib/schema";
 import type { Metadata } from "next";
@@ -98,6 +99,7 @@ const ProjectPage = async ({ params }: ProjectPageProps) => {
                 <ProjectGallerySection project={project} />
                 <ProjectRelatedSection projects={relatedProjects} />
             </article>
+            <PageAnimations />
         </main>
     );
 };

@@ -1,5 +1,6 @@
 import LegalPage from "@/components/legal/LegalPage";
 import JsonLd from "@/components/seo/JsonLd";
+import PageAnimations from "@/components/shared/animation/PageAnimations";
 import { COOKIE_POLICY, getRelatedLegalDocuments } from "@/data/legal-data";
 import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
@@ -30,6 +31,7 @@ const page = () => {
                 document={COOKIE_POLICY}
                 related={getRelatedLegalDocuments(COOKIE_POLICY.path)}
             />
+            <PageAnimations />
         </main>
     );
 };

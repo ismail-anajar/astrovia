@@ -1,6 +1,7 @@
 import TeamIntro from "@/components/team/TeamIntro";
 import TeamArea from "@/components/team/TeamArea";
 import JsonLd from "@/components/seo/JsonLd";
+import PageAnimations from "@/components/shared/animation/PageAnimations";
 import { getTeamMembers } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, itemListSchema, webPageSchema } from "@/lib/schema";
@@ -52,6 +53,7 @@ const page = async () => {
             <JsonLd data={structuredData} />
             <TeamIntro />
             <TeamArea members={members} />
+            <PageAnimations />
         </main>
     );
 };

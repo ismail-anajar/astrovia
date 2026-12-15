@@ -1,5 +1,6 @@
 import TeamDetailsArea from "@/components/team/TeamDetailsArea";
 import JsonLd from "@/components/seo/JsonLd";
+import PageAnimations from "@/components/shared/animation/PageAnimations";
 import { getTeamMemberBySlug } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import {
@@ -80,6 +81,7 @@ export default async function TeamDetails({ params }: TeamDetailsPageProps) {
         <main>
             <JsonLd data={structuredData} />
             <TeamDetailsArea member={member} />
+            <PageAnimations />
         </main>
     );
 }

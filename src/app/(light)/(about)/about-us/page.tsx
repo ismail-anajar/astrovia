@@ -3,6 +3,7 @@ import AboutUsSlider from "@/components/about/AboutUsSlider";
 import AboutUsIntro from "@/components/about/AboutUsIntro";
 import AboutUsArea from "@/components/about/AboutUsArea";
 import JsonLd from "@/components/seo/JsonLd";
+import PageAnimations from "@/components/shared/animation/PageAnimations";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
 
@@ -42,6 +43,7 @@ const page = () => {
             <AboutUsSlider />
             <AboutUsIntro />
             <AboutUsTeam />
+            <PageAnimations />
         </main>
     );
 };

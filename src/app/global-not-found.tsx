@@ -4,6 +4,7 @@ import Image from "@/components/shared/AppImage";
 import Link from "next/link";
 
 import SiteShell from "@/components/layout/SiteShell";
+import PageAnimations from "@/components/shared/animation/PageAnimations";
 import BrandingStudioFooter from "@/layouts/footers/BrandingStudioFooter";
 import { pageMetadata } from "@/lib/seo";
 
@@ -63,6 +64,7 @@ export default function GlobalNotFound() {
             </div>
           </div>
           <BrandingStudioFooter />
+          <PageAnimations />
         </SiteShell>
       </body>
     </html>

@@ -3,6 +3,7 @@ import ServiceGallery from "@/components/gallery/ServiceGallery";
 import PageBanner from "@/components/banner/PageBanner";
 import ServiceArea from "@/components/service/ServiceArea";
 import JsonLd from "@/components/seo/JsonLd";
+import PageAnimations from "@/components/shared/animation/PageAnimations";
 import { getServiceList, getServicesPageContent } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, itemListSchema, webPageSchema } from "@/lib/schema";
@@ -75,6 +76,7 @@ const page = async () => {
         linkLabel={pageContent.galleryLinkLabel}
         images={pageContent.galleryImages}
       />
+      <PageAnimations />
     </main>
   );
 };

@@ -23,11 +23,14 @@ export default function useScrollSmooth() {
       });
 
       // create the smooth scroller FIRST
+      // Parallax effects (`data-speed` / `data-lag`) are attached later from
+      // PageAnimations once the streamed page content has hydrated. Scanning
+      // them here would mutate unhydrated DOM (transform + data-lag) and cause
+      // React hydration mismatches.
       ScrollSmoother.create({
         wrapper: smoothWrapper,
         content: smoothContent,
         smooth: 2,
-        effects: true,
         smoothTouch: 0.1,
         normalizeScroll: false,
         ignoreMobileResize: true,
@@ -45,8 +48,8 @@ export default function useScrollSmooth() {
   }, [isScrollSmooth]);
 
   // Client-side navigation replaces the page content without re-creating the
-  // smoother, so the new data-speed elements would never get parallax effects.
-  // Re-scan the effects after every route change once the new DOM is laid out.
+  // smoother. Reset the scroll position here; PageAnimations re-scans the
+  // parallax effects once the new page content is mounted/hydrated.
   useEffect(() => {
     const smoother = ScrollSmoother.get();
     if (smoother) {
@@ -54,17 +57,5 @@ export default function useScrollSmooth() {
     } else {
       window.scrollTo(0, 0);
     }
-
-    let frame = requestAnimationFrame(() => {
-      if (!smoother) return;
-
-      frame = requestAnimationFrame(() => {
-        smoother.effects().forEach((effect) => effect.kill());
-        smoother.effects("[data-speed], [data-lag]");
-        smoother.refresh();
-      });
-    });
-
-    return () => cancelAnimationFrame(frame);
   }, [pathname]);
 }

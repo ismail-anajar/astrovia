@@ -1,5 +1,6 @@
 import ContactMeArea from "@/components/contact/ContactMeArea";
 import JsonLd from "@/components/seo/JsonLd";
+import PageAnimations from "@/components/shared/animation/PageAnimations";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
 
@@ -37,6 +38,7 @@ const page = () => {
         <main>
             <JsonLd data={structuredData} />
             <ContactMeArea />
+            <PageAnimations />
         </main>
     );
 };

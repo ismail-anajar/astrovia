@@ -7,6 +7,7 @@ import ServiceFaqSection from "@/components/service/details/ServiceFaqSection";
 import { getServiceDetailBySlug, getServiceDetails } from "@/lib/content";
 import PageBanner from "@/components/banner/PageBanner";
 import JsonLd from "@/components/seo/JsonLd";
+import PageAnimations from "@/components/shared/animation/PageAnimations";
 import { pageMetadata } from "@/lib/seo";
 import {
     breadcrumbSchema,
@@ -132,6 +133,7 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
                 currentSlug={service.slug}
                 services={serviceNavigation}
             />
+            <PageAnimations />
         </main>
     );
 }

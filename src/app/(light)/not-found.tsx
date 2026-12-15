@@ -1,4 +1,5 @@
 import Image from "@/components/shared/AppImage";
+import PageAnimations from "@/components/shared/animation/PageAnimations";
 import Link from "next/link";
 
 import { pageMetadata } from "@/lib/seo";
@@ -28,6 +29,7 @@ const page = () => {
                     </div>
                 </div>
             </div>
+            <PageAnimations />
         </div>
     );
 };
