@@ -1,5 +1,5 @@
 import PageLoadingSkeleton from "@/components/common/PageLoadingSkeleton";
 
 export default function ServiceDetailLoading() {
-  return <PageLoadingSkeleton detail />;
+  return <PageLoadingSkeleton variant="service-detail" />;
 }

@@ -1,5 +1,5 @@
 import PageLoadingSkeleton from "@/components/common/PageLoadingSkeleton";
 
 export default function PortfolioDetailLoading() {
-  return <PageLoadingSkeleton detail />;
+  return <PageLoadingSkeleton variant="portfolio-detail" />;
 }
