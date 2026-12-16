@@ -27,6 +27,8 @@ type ImageUploadFieldProps = {
   onChange?: (image: string, key: string) => void;
   /** Custom removal handler (e.g. deleting a gallery item). */
   onRemove?: () => void;
+  /** Control rendered before the label (e.g. a drag handle). */
+  leadingAction?: ReactNode;
   /** Extra controls rendered beside the label status. */
   headerActions?: ReactNode;
   label?: string;
@@ -41,6 +43,7 @@ export default function ImageUploadField({
   valueKey,
   onChange,
   onRemove,
+  leadingAction,
   headerActions,
   label = "Image",
   name = "image",
@@ -125,7 +128,12 @@ export default function ImageUploadField({
   return (
     <div className="grid gap-2">
       <div className="flex min-h-7 items-center justify-between gap-2">
-        <Label htmlFor={`${name}-file`}>{label}</Label>
+        <div className="flex min-w-0 items-center gap-1.5">
+          {leadingAction}
+          <Label htmlFor={`${name}-file`} className="truncate">
+            {label}
+          </Label>
+        </div>
         <div className="flex items-center gap-1">
           {headerActions}
           {currentImage ? (

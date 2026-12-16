@@ -1,12 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useRef, useState } from "react";
+import {
+  useActionState,
+  useRef,
+  useState,
+  type DragEvent,
+} from "react";
 
+import { cn } from "cn";
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
   FileTextIcon,
+  GripVerticalIcon,
   ImagesIcon,
 } from "lucide-react";
 
@@ -91,6 +98,12 @@ export default function PortfolioForm({
     );
   });
   const [published, setPublished] = useState(defaultValues?.published ?? true);
+  const [draggingGalleryIndex, setDraggingGalleryIndex] = useState<
+    number | null
+  >(null);
+  const [galleryDropIndex, setGalleryDropIndex] = useState<number | null>(
+    null,
+  );
   const galleryKeyRef = useRef(detail?.gallery?.length ?? 0);
   const [galleryImages, setGalleryImages] = useState<GalleryImageDraft[]>(() =>
     (detail?.gallery ?? [])
@@ -144,6 +157,67 @@ export default function PortfolioForm({
       [next[index], next[target]] = [next[target], next[index]];
       return next;
     });
+  }
+
+  function reorderGalleryImage(fromIndex: number, toIndex: number) {
+    if (fromIndex === toIndex) return;
+
+    setGalleryImages((current) => {
+      if (
+        fromIndex < 0 ||
+        fromIndex >= current.length ||
+        toIndex < 0 ||
+        toIndex >= current.length
+      ) {
+        return current;
+      }
+
+      const next = [...current];
+      const [moved] = next.splice(fromIndex, 1);
+      next.splice(toIndex, 0, moved);
+      return next;
+    });
+  }
+
+  function handleGalleryDragStart(
+    event: DragEvent<HTMLButtonElement>,
+    index: number,
+  ) {
+    const card = event.currentTarget.closest<HTMLElement>(
+      "[data-gallery-card]",
+    );
+    if (card) {
+      event.dataTransfer.setDragImage(card, 24, 24);
+    }
+    event.dataTransfer.effectAllowed = "move";
+    event.dataTransfer.setData("text/plain", String(index));
+    setDraggingGalleryIndex(index);
+    setGalleryDropIndex(index);
+  }
+
+  function handleGalleryDragOver(
+    event: DragEvent<HTMLDivElement>,
+    index: number,
+  ) {
+    if (draggingGalleryIndex === null) return;
+    event.preventDefault();
+    event.dataTransfer.dropEffect = "move";
+    if (galleryDropIndex !== index) {
+      setGalleryDropIndex(index);
+    }
+  }
+
+  function handleGalleryDrop(event: DragEvent<HTMLDivElement>, index: number) {
+    if (draggingGalleryIndex === null) return;
+    event.preventDefault();
+    reorderGalleryImage(draggingGalleryIndex, index);
+    setDraggingGalleryIndex(null);
+    setGalleryDropIndex(null);
+  }
+
+  function handleGalleryDragEnd() {
+    setDraggingGalleryIndex(null);
+    setGalleryDropIndex(null);
   }
 
   const detailPayload = JSON.stringify({
@@ -422,8 +496,9 @@ export default function PortfolioForm({
               <div className="grid gap-1">
                 <span className="text-sm font-medium">Project gallery</span>
                 <span className="text-xs text-muted-foreground">
-                  Upload as many images as you like. Use the arrows to change
-                  their order; the gallery follows this order.
+                  Upload as many images as you like. Drag a card by its handle,
+                  or use the arrows, to change the order; the gallery follows
+                  this order.
                 </span>
               </div>
               <span className="rounded-full border bg-background px-2.5 py-1 text-xs font-medium tabular-nums text-muted-foreground">
@@ -436,7 +511,17 @@ export default function PortfolioForm({
               {galleryImages.map((image, index) => (
                 <div
                   key={image.key}
-                  className="rounded-2xl border bg-background/60 p-3"
+                  data-gallery-card
+                  onDragOver={(event) => handleGalleryDragOver(event, index)}
+                  onDrop={(event) => handleGalleryDrop(event, index)}
+                  className={cn(
+                    "rounded-2xl border bg-background/60 p-3 transition-[border-color,box-shadow,opacity]",
+                    draggingGalleryIndex === index && "opacity-50",
+                    galleryDropIndex === index &&
+                      draggingGalleryIndex !== null &&
+                      draggingGalleryIndex !== index &&
+                      "border-primary ring-2 ring-primary/25",
+                  )}
                 >
                   <ImageUploadField
                     label={`Gallery ${index + 1}`}
@@ -444,6 +529,21 @@ export default function PortfolioForm({
                     value={image.src}
                     onChange={(src) => updateGalleryImage(index, src)}
                     onRemove={() => removeGalleryImage(index)}
+                    leadingAction={
+                      <button
+                        type="button"
+                        draggable
+                        onDragStart={(event) =>
+                          handleGalleryDragStart(event, index)
+                        }
+                        onDragEnd={handleGalleryDragEnd}
+                        aria-label={`Drag gallery image ${index + 1} to reorder`}
+                        title="Drag to reorder"
+                        className="inline-flex size-7 shrink-0 cursor-grab items-center justify-center rounded-2xl border border-border bg-background text-muted-foreground outline-none transition-all hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 active:cursor-grabbing"
+                      >
+                        <GripVerticalIcon className="size-4" />
+                      </button>
+                    }
                     headerActions={
                       <div className="flex items-center gap-1">
                         <Button
