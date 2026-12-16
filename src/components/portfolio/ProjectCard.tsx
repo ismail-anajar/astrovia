@@ -23,22 +23,22 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
             fill
             sizes="(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 45vw"
           />
-          <span className="astro-work-card-index">
-            {String(index + 1).padStart(2, "0")}
-          </span>
+          {/* <span className="astro-work-card-index">
+                        {String(index + 1).padStart(2, "0")}
+                    </span> */}
           <span className="astro-work-card-open">
             View project <span aria-hidden="true">↗</span>
           </span>
         </div>
 
-        {/* <div className="tp-portfolio-content d-flex flex-wrap gap-2 justify-content-between align-items-center">
-                    <h2 className="tp-portfolio-title tp-title-anim fix mb-20">
-                        <span className="tp-title-text">{project.title}</span>
-                    </h2>
-                    <span className="tp-portfolio-subtitle tp-ff-sequel-roman mb-20">
-                        {project.category ?? ""}
-                    </span>
-                </div> */}
+        <div className="tp-portfolio-content d-flex flex-wrap gap-2 justify-content-between align-items-center">
+          <h2 className="tp-portfolio-title tp-title-anim fix mb-20">
+            <span className="tp-title-text">{project.title}</span>
+          </h2>
+          <span className="tp-portfolio-subtitle tp-ff-sequel-roman mb-20">
+            {project.category ?? ""}
+          </span>
+        </div>
       </Link>
     </article>
   );
