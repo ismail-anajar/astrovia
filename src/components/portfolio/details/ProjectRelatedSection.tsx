@@ -88,6 +88,7 @@ const ProjectRelatedSection = ({ projects }: ProjectRelatedSectionProps) => {
                             key={project.slug}
                             href={`/portfolio/${project.slug}`}
                             className="astro-case-related-card"
+                            aria-label={`View the ${project.title} project`}
                         >
                             <span className="astro-case-related-media">
                                 <Image
@@ -97,15 +98,6 @@ const ProjectRelatedSection = ({ projects }: ProjectRelatedSectionProps) => {
                                     sizes="(max-width: 767px) 78vw, (max-width: 1199px) 42vw, 30vw"
                                     quality={85}
                                 />
-                            </span>
-
-                            <span className="astro-case-related-info">
-                                <span className="astro-case-related-name">
-                                    {project.title}
-                                </span>
-                                <span className="astro-case-related-tag">
-                                    {project.category}
-                                </span>
                             </span>
                         </Link>
                     ))}

@@ -6,10 +6,17 @@ import PageHeader from "@/components/admin/PageHeader";
 import PortfolioForm from "@/components/admin/PortfolioForm";
 import { Button } from "@/components/admin/ui/button";
 import { Card, CardContent } from "@/components/admin/ui/card";
+import { getAdminServiceOptions } from "@/lib/admin-data";
 
 export const metadata = { title: "New Project" };
 
-export default function NewPortfolioProjectPage() {
+export default async function NewPortfolioProjectPage() {
+  const serviceOptions = await getAdminServiceOptions();
+  const filterOptions = serviceOptions.map((service) => ({
+    key: service.slug,
+    label: service.title,
+  }));
+
   return (
     <>
       <PageHeader
@@ -30,7 +37,7 @@ export default function NewPortfolioProjectPage() {
       </PageHeader>
       <Card>
         <CardContent>
-          <PortfolioForm />
+          <PortfolioForm filterOptions={filterOptions} />
         </CardContent>
       </Card>
     </>

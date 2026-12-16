@@ -9,6 +9,7 @@ import { CACHE_TAGS } from "@/lib/cache-tags";
 import { SOCIAL_PLATFORMS } from "@/lib/social";
 import { requireAdmin } from "@/lib/auth";
 import { deleteUploadedFile } from "@/lib/uploadthing-server";
+import { normalizeRichTextForStorage } from "@/lib/rich-text-server";
 import {
   parseServiceDetailContent,
   serviceDetailImageKeys,
@@ -55,12 +56,11 @@ const portfolioSchema = z.object({
   title: z.string().trim().min(1, "Title is required").max(140),
   slug: slugSchema,
   subtitle: z.string().trim().max(200).optional(),
-  year: z.string().trim().max(20).optional(),
   image: z.string().trim().min(1, "Upload an image").max(600),
   imageKey: z.string().trim().max(600).optional(),
-  detail: z.string().max(50000),
+  detail: z.string().max(250000),
   tagsText: z.string().max(1000),
-  filterCategory: z.array(z.enum(["design", "motion", "web", "ai"])).max(4),
+  filterCategory: z.array(z.string().trim().min(1).max(140)).max(100),
   category: z.string().trim().max(100).optional(),
   homeOrder: z.coerce.number().int().min(1).max(1000).nullable(),
   gridOrder: z.coerce.number().int().min(1).max(1000).nullable(),
@@ -205,13 +205,62 @@ function parseDetailPayload(raw: string): ServiceDetailContent | null {
   }
 }
 
-function parsePortfolioDetailPayload(raw: string): Prisma.InputJsonValue | null {
+type PortfolioDetailSync = {
+  title: string;
+  category: string;
+  filters: string[];
+  image: string;
+};
+
+function parsePortfolioDetailPayload(
+  raw: string,
+  sync?: PortfolioDetailSync,
+): Prisma.InputJsonValue | null {
   if (!raw) return null;
   try {
     const value = JSON.parse(raw);
-    return value && typeof value === "object" && !Array.isArray(value)
-      ? (value as Prisma.InputJsonValue)
-      : null;
+    if (!value || typeof value !== "object" || Array.isArray(value)) {
+      return null;
+    }
+
+    const record = value as Record<string, unknown>;
+    record.summary =
+      typeof record.summary === "string"
+        ? normalizeRichTextForStorage(record.summary)
+        : "";
+    if (sync) {
+      record.title = sync.title;
+      record.category = sync.category;
+      record.filters = sync.filters;
+      const existingCover =
+        record.cover &&
+        typeof record.cover === "object" &&
+        !Array.isArray(record.cover)
+          ? (record.cover as Record<string, unknown>)
+          : {};
+      record.cover = {
+        ...existingCover,
+        src: sync.image,
+        width:
+          typeof existingCover.width === "number"
+            ? existingCover.width
+            : 1600,
+        height:
+          typeof existingCover.height === "number"
+            ? existingCover.height
+            : 1000,
+        alt:
+          typeof existingCover.alt === "string" &&
+          existingCover.alt.trim().length > 0
+            ? existingCover.alt
+            : sync.title,
+      };
+    }
+    delete record.description;
+    delete record.deliverables;
+    delete record.year;
+    delete record.location;
+    return record as Prisma.InputJsonValue;
   } catch {
     return null;
   }
@@ -284,6 +333,18 @@ async function findUniqueSlug(
 
 function revalidateContent(tag: string) {
   updateTag(tag);
+}
+
+function revalidatePortfolioContent(
+  slugs: Array<string | null | undefined> = [],
+) {
+  revalidateContent(CACHE_TAGS.portfolio);
+  revalidatePath("/");
+  revalidatePath("/portfolio");
+  revalidatePath("/portfolio/[slug]", "page");
+  for (const slug of Array.from(new Set(slugs))) {
+    if (slug) revalidatePath(`/portfolio/${slug}`);
+  }
 }
 
 function parseDetailLines(raw: string) {
@@ -490,6 +551,7 @@ export async function saveService(
   }
 
   revalidateContent(CACHE_TAGS.services);
+  revalidatePath("/portfolio");
   redirect("/admin/services?saved=1");
 }
 
@@ -513,6 +575,7 @@ export async function setServicePublished(
   }
 
   revalidateContent(CACHE_TAGS.services);
+  revalidatePath("/portfolio");
   revalidatePath("/admin/services");
   return { status: "success" };
 }
@@ -537,6 +600,7 @@ export async function deleteService(formData: FormData): Promise<void> {
     ),
   );
   revalidateContent(CACHE_TAGS.services);
+  revalidatePath("/portfolio");
   redirect("/admin/services?deleted=1");
 }
 
@@ -660,7 +724,6 @@ export async function savePortfolioProject(
     title: text(formData, "title"),
     slug: optionalText(formData, "slug"),
     subtitle: optionalText(formData, "subtitle"),
-    year: optionalText(formData, "year"),
     image: text(formData, "image"),
     imageKey: optionalText(formData, "imageKey"),
     detail: text(formData, "detail"),
@@ -680,7 +743,24 @@ export async function savePortfolioProject(
     };
   }
 
-  const detail = parsePortfolioDetailPayload(parsed.data.detail);
+  const serviceOptions = await prisma.service.findMany({
+    select: { slug: true },
+  });
+  const validServiceSlugs = new Set(
+    serviceOptions.map((service) => service.slug),
+  );
+  const filterCategory = Array.from(
+    new Set(
+      parsed.data.filterCategory.filter((slug) => validServiceSlugs.has(slug)),
+    ),
+  );
+
+  const detail = parsePortfolioDetailPayload(parsed.data.detail, {
+    title: parsed.data.title,
+    category: parsed.data.category || "",
+    filters: filterCategory,
+    image: parsed.data.image,
+  });
   if (!detail) {
     return {
       status: "error",
@@ -699,11 +779,11 @@ export async function savePortfolioProject(
     title: parsed.data.title,
     slug,
     subtitle: parsed.data.subtitle || null,
-    year: parsed.data.year || null,
+    year: null,
     image: parsed.data.image,
     imageKey: parsed.data.imageKey || null,
     tags: parseTags(parsed.data.tagsText),
-    filterCategory: parsed.data.filterCategory,
+    filterCategory,
     category: parsed.data.category || null,
     detailContent: detail,
     homeOrder: parsed.data.homeOrder,
@@ -711,15 +791,19 @@ export async function savePortfolioProject(
     published: parsed.data.published,
   };
 
+  let previousSlug: string | null = null;
+
   if (id) {
     const existing = await prisma.portfolioProject.findUnique({
       where: { id },
-      select: { imageKey: true },
+      select: { imageKey: true, slug: true },
     });
 
     if (!existing) {
       return { status: "error", message: "Project not found." };
     }
+
+    previousSlug = existing.slug;
 
     if (existing.imageKey && existing.imageKey !== data.imageKey) {
       await deleteUploadedFile(existing.imageKey);
@@ -730,7 +814,7 @@ export async function savePortfolioProject(
     await prisma.portfolioProject.create({ data });
   }
 
-  revalidateContent(CACHE_TAGS.portfolio);
+  revalidatePortfolioContent([previousSlug, slug]);
   redirect("/admin/portfolio?saved=1");
 }
 
@@ -744,16 +828,19 @@ export async function setPortfolioPublished(
     return { status: "error", message: "Project not found." };
   }
 
+  let slug: string;
   try {
-    await prisma.portfolioProject.update({
+    const updated = await prisma.portfolioProject.update({
       where: { id },
       data: { published },
+      select: { slug: true },
     });
+    slug = updated.slug;
   } catch {
     return { status: "error", message: "Could not update this project." };
   }
 
-  revalidateContent(CACHE_TAGS.portfolio);
+  revalidatePortfolioContent([slug]);
   revalidatePath("/admin/portfolio");
   return { status: "success" };
 }
@@ -765,14 +852,14 @@ export async function deletePortfolioProject(formData: FormData): Promise<void> 
 
   const existing = await prisma.portfolioProject.findUnique({
     where: { id },
-    select: { imageKey: true },
+    select: { imageKey: true, slug: true },
   });
 
   if (!existing) redirect("/admin/portfolio");
 
   await prisma.portfolioProject.delete({ where: { id } });
   await deleteUploadedFile(existing.imageKey);
-  revalidateContent(CACHE_TAGS.portfolio);
+  revalidatePortfolioContent([existing.slug]);
   redirect("/admin/portfolio?deleted=1");
 }
 

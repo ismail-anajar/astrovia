@@ -37,12 +37,6 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
                     </h2>
                     <span className="tp-portfolio-subtitle tp-ff-sequel-roman mb-20">
                         {project.category ?? ""}
-                        {project.year ? (
-                            <span className="astro-work-card-year">
-                                {" "}
-                                / {project.year}
-                            </span>
-                        ) : null}
                     </span>
                 </div>
             </Link>

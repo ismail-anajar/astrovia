@@ -134,7 +134,6 @@ const getCachedPortfolio = unstable_cache(
         slug: true,
         title: true,
         subtitle: true,
-        year: true,
         image: true,
         tags: true,
         filterCategory: true,
@@ -157,7 +156,6 @@ const getCachedPortfolioDetails = unstable_cache(
         slug: true,
         title: true,
         subtitle: true,
-        year: true,
         image: true,
         category: true,
         tags: true,
@@ -170,15 +168,19 @@ const getCachedPortfolioDetails = unstable_cache(
       const detail = isPortfolioDetail(row.detailContent)
         ? (row.detailContent as unknown as Partial<PortfolioProject>)
         : null;
+      const title = row.title || detail?.title || "";
+      const category = row.category ?? detail?.category ?? "";
+      const filters =
+        detail?.filters && detail.filters.length > 0
+          ? detail.filters
+          : row.filterCategory;
 
       return {
         slug: row.slug,
-        title: detail?.title || row.title,
-        client: detail?.client || row.title,
-        category: detail?.category || row.category || "",
-        filters: detail?.filters || row.filterCategory,
-        year: detail?.year || row.year || "",
-        location: detail?.location || "",
+        title,
+        client: detail?.client || title,
+        category,
+        filters,
         accent: detail?.accent || "#ff3b3b",
         summary: detail?.summary || row.subtitle || "",
         description: detail?.description || [],
@@ -188,7 +190,7 @@ const getCachedPortfolioDetails = unstable_cache(
           src: row.image,
           width: detail?.cover?.width || 1600,
           height: detail?.cover?.height || 1000,
-          alt: detail?.cover?.alt || row.title,
+          alt: detail?.cover?.alt || title,
         },
         gallery: detail?.gallery || [],
       };

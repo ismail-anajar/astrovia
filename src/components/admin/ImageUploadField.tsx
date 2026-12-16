@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "@/components/shared/AppImage";
+import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 
 import { cn } from "cn";
@@ -24,6 +25,10 @@ type ImageUploadFieldProps = {
   value?: string | null;
   valueKey?: string | null;
   onChange?: (image: string, key: string) => void;
+  /** Custom removal handler (e.g. deleting a gallery item). */
+  onRemove?: () => void;
+  /** Extra controls rendered beside the label status. */
+  headerActions?: ReactNode;
   label?: string;
   name?: string;
   keyName?: string;
@@ -35,6 +40,8 @@ export default function ImageUploadField({
   value,
   valueKey,
   onChange,
+  onRemove,
+  headerActions,
   label = "Image",
   name = "image",
   keyName = "imageKey",
@@ -81,7 +88,9 @@ export default function ImageUploadField({
   }
 
   function removeImage() {
-    if (onChangeRef.current) {
+    if (onRemove) {
+      onRemove();
+    } else if (onChangeRef.current) {
       onChangeRef.current("", "");
     } else {
       setImage("");
@@ -115,13 +124,16 @@ export default function ImageUploadField({
 
   return (
     <div className="grid gap-2">
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex min-h-7 items-center justify-between gap-2">
         <Label htmlFor={`${name}-file`}>{label}</Label>
-        {currentImage ? (
-          <span className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
-            Uploaded
-          </span>
-        ) : null}
+        <div className="flex items-center gap-1">
+          {headerActions}
+          {currentImage ? (
+            <span className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+              Uploaded
+            </span>
+          ) : null}
+        </div>
       </div>
 
       {controlled ? null : (

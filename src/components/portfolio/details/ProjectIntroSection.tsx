@@ -1,3 +1,4 @@
+import { renderRichTextHtml } from "@/lib/rich-text-server";
 import type { PortfolioProject } from "@/types/portfolio-project-dt";
 
 interface ProjectIntroSectionProps {
@@ -8,7 +9,8 @@ const ProjectIntroSection = ({ project }: ProjectIntroSectionProps) => {
     const meta = [
         { label: "Services", value: project.services.join(", ") },
         { label: "Client", value: project.client },
-    ];
+    ].filter((item) => item.value.trim().length > 0);
+    const summaryHtml = renderRichTextHtml(project.summary);
 
     return (
         <section className="astro-case-intro">
@@ -19,19 +21,12 @@ const ProjectIntroSection = ({ project }: ProjectIntroSectionProps) => {
                             The project summary :
                         </span>
 
-                        <p className="astro-case-intro-lead tp_fade_anim">
-                            {project.summary}
-                        </p>
-
-                        {project.description.map((paragraph, index) => (
-                            <p
-                                key={paragraph}
-                                className="tp_fade_anim"
-                                data-delay={`.${Math.min(index + 1, 4)}`}
-                            >
-                                {paragraph}
-                            </p>
-                        ))}
+                        {summaryHtml ? (
+                            <div
+                                className="astro-case-intro-lead tp_fade_anim"
+                                dangerouslySetInnerHTML={{ __html: summaryHtml }}
+                            />
+                        ) : null}
                     </div>
 
                     <dl className="astro-case-intro-meta">

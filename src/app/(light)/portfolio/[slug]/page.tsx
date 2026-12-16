@@ -5,6 +5,7 @@ import ProjectRelatedSection from "@/components/portfolio/details/ProjectRelated
 import { getPortfolioDetailBySlug, getPortfolioDetails } from "@/lib/content";
 import JsonLd from "@/components/seo/JsonLd";
 import PageAnimations from "@/components/shared/animation/PageAnimations";
+import { richTextToPlainText } from "@/lib/rich-text";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, creativeWorkSchema, webPageSchema } from "@/lib/schema";
 import type { Metadata } from "next";
@@ -36,12 +37,11 @@ export async function generateMetadata({
 
     return pageMetadata({
         title: `${project.title} — ${project.category}`,
-        description: project.summary,
+        description: richTextToPlainText(project.summary),
         path: `/portfolio/${project.slug}`,
         keywords: [
             project.client,
             project.category,
-            project.location,
             ...project.services,
         ],
         image: project.cover.src,
@@ -78,7 +78,7 @@ const ProjectPage = async ({ params }: ProjectPageProps) => {
         webPageSchema({
             type: "ItemPage",
             name: `${project.title} — ${project.category}`,
-            description: project.summary,
+            description: richTextToPlainText(project.summary),
             path: projectPath,
             image: project.cover.src,
         }),

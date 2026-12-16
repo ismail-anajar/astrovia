@@ -7,7 +7,10 @@ import PageHeader from "@/components/admin/PageHeader";
 import PortfolioForm from "@/components/admin/PortfolioForm";
 import { Button } from "@/components/admin/ui/button";
 import { Card, CardContent } from "@/components/admin/ui/card";
-import { getAdminPortfolioProject } from "@/lib/admin-data";
+import {
+  getAdminPortfolioProject,
+  getAdminServiceOptions,
+} from "@/lib/admin-data";
 import type { PortfolioProject } from "@/types/portfolio-project-dt";
 
 export const metadata = { title: "Edit Project" };
@@ -18,9 +21,16 @@ export default async function EditPortfolioProjectPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const project = await getAdminPortfolioProject(Number.parseInt(id, 10));
+  const [project, serviceOptions] = await Promise.all([
+    getAdminPortfolioProject(Number.parseInt(id, 10)),
+    getAdminServiceOptions(),
+  ]);
 
   if (!project) notFound();
+  const filterOptions = serviceOptions.map((service) => ({
+    key: service.slug,
+    label: service.title,
+  }));
   const detail = (
     project.detailContent &&
     typeof project.detailContent === "object" &&
@@ -33,7 +43,7 @@ export default async function EditPortfolioProjectPage({
     <>
       <PageHeader
         title="Edit project"
-        description="Changes appear on the home page and /portfolio."
+        description="Changes appear on the project page, home page, and /portfolio."
       >
         <Button
           variant="outline"
@@ -57,12 +67,12 @@ export default async function EditPortfolioProjectPage({
       <Card>
         <CardContent>
           <PortfolioForm
+            filterOptions={filterOptions}
             defaultValues={{
               id: project.id,
               title: project.title,
               slug: project.slug,
               subtitle: project.subtitle,
-              year: project.year,
               image: project.image,
               imageKey: project.imageKey,
               tags: project.tags,

@@ -16,7 +16,6 @@ export type PublicPortfolioProject = {
   slug: string;
   title: string;
   subtitle: string | null;
-  year: string | null;
   image: string;
   tags: string[];
   filterCategory: string[];

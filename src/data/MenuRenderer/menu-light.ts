@@ -16,7 +16,7 @@ export const lightMenu: MenuItem[] = [
   {
     id: 3,
     type: "none",
-    label: "Portfolio",
+    label: "Work",
     href: "/portfolio",
   },
   {

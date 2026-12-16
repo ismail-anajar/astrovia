@@ -16,6 +16,13 @@ export async function getAdminServices() {
   });
 }
 
+export async function getAdminServiceOptions() {
+  return prisma.service.findMany({
+    orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
+    select: { slug: true, title: true },
+  });
+}
+
 export async function getAdminServicesPageContent() {
   return prisma.servicesPageContent.findUnique({ where: { id: 1 } });
 }

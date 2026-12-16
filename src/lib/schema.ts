@@ -4,6 +4,7 @@ import type { PortfolioProject } from "@/types/portfolio-project-dt";
 import type { ServiceDetail } from "@/types/service-detail-dt";
 import type { PublicTeamMember } from "@/types/content";
 
+import { richTextToPlainText } from "@/lib/rich-text";
 import { absoluteUrl } from "@/lib/seo";
 
 export type SchemaNode = Record<string, unknown>;
@@ -275,24 +276,19 @@ export function creativeWorkSchema(project: PortfolioProject): SchemaNode {
         "@id": `${url}#creativework`,
         name: project.title,
         headline: `${project.title} — ${project.category}`,
-        description: project.summary,
-        abstract: project.description.join(" "),
+        description: richTextToPlainText(project.summary),
+        abstract: richTextToPlainText(project.summary),
         url,
         image: [project.cover.src, ...project.gallery.slice(0, 4).map((image) => image.src)].map(
             (image) => absoluteUrl(image)
         ),
         creator: { "@id": organizationId },
         copyrightHolder: { "@id": organizationId },
-        copyrightYear: Number(project.year),
         genre: project.category,
         keywords: project.services.join(", "),
         about: {
             "@type": "Organization",
             name: project.client,
-        },
-        locationCreated: {
-            "@type": "Place",
-            name: project.location,
         },
         inLanguage: siteConfig.language,
         mainEntityOfPage: { "@id": `${url}#webpage` },

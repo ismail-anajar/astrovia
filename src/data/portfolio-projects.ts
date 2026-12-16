@@ -15,8 +15,6 @@ const portfolioProjects: PortfolioProject[] = [
         client: "BMD (Black Man Delivery)",
         category: "Brand Identity + Naming",
         filters: ["branding"],
-        year: "2024",
-        location: "United States",
         accent: "#ff3b3b",
         summary:
             "A bold identity for Black Man Delivery, a US logistics company built on speed, reliability, and a human touch.",
@@ -162,8 +160,6 @@ const portfolioProjects: PortfolioProject[] = [
         client: "Grandezza",
         category: "Brand Identity",
         filters: ["branding"],
-        year: "2025",
-        location: "Morocco",
         accent: "#31458f",
         summary:
             "A contemporary menswear identity for Grandezza, pairing old-world tailoring cues with a clean, confident digital presence.",
@@ -225,8 +221,6 @@ const portfolioProjects: PortfolioProject[] = [
         client: "La Blanche Traiteur",
         category: "Brand Identity / Packaging",
         filters: ["branding"],
-        year: "2025",
-        location: "France",
         accent: "#c9a24a",
         summary:
             "A refined identity for La Blanche Traiteur, a luxury catering house where French culinary tradition meets contemporary elegance.",
@@ -330,8 +324,6 @@ const portfolioProjects: PortfolioProject[] = [
         client: "TEDxUIC",
         category: "Event Identity",
         filters: ["social-media", "video-editing"],
-        year: "2024",
-        location: "Casablanca, Morocco",
         accent: "#ed1c24",
         summary:
             "A high-energy event identity and campaign system for TEDxUIC 2024, built around the theme Inspiring Growth & Achievement.",
@@ -414,8 +406,6 @@ const portfolioProjects: PortfolioProject[] = [
         client: "Xcopy",
         category: "Web Design & E-commerce",
         filters: ["ui-ux-design", "development"],
-        year: "2022",
-        location: "Morocco",
         accent: "#0d4fbf",
         summary:
             "A product-first e-commerce experience for Xcopy, Morocco's largest photocopier retailer — clear, fast, and built to convert.",

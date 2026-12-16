@@ -5,6 +5,7 @@ import {
     getServiceList,
 } from "@/lib/content";
 import { faqItems } from "@/data/faq-data";
+import { richTextToPlainText } from "@/lib/rich-text";
 
 const updated = new Date().toISOString().slice(0, 10);
 
@@ -68,7 +69,7 @@ export async function buildLlmsTxt(): Promise<string> {
     const projects = portfolioProjects
         .map(
             (project) =>
-                `- [${project.title}](${siteConfig.url}/portfolio/${project.slug}): ${project.summary}`
+                `- [${project.title}](${siteConfig.url}/portfolio/${project.slug}): ${richTextToPlainText(project.summary)}`
         )
         .join("\n");
 
@@ -179,13 +180,9 @@ ${serviceFaq}`;
 URL: ${siteConfig.url}/portfolio/${project.slug}
 Client: ${project.client}
 Category: ${project.category}
-Year: ${project.year}
-Location: ${project.location}
 Services: ${project.services.join(", ")}
 
-${project.summary}
-
-${project.description.join("\n\n")}`
+${richTextToPlainText(project.summary)}`
         )
         .join("\n\n");
 

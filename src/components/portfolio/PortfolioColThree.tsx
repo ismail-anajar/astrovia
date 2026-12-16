@@ -1,16 +1,30 @@
 "use client";
 import PortfolioProjectCard from "./subComponents/PortfolioProjectCard";
-import { portfolioFilters } from "@/data/portfolio-filters";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import type { PortfolioProject } from "@/types/portfolio-project-dt";
 
-type PortfolioColThreeProps = {
-    projects: PortfolioProject[];
+type PortfolioFilterOption = {
+    key: string;
+    label: string;
 };
 
-const PortfolioColThree = ({ projects }: PortfolioColThreeProps) => {
+type PortfolioColThreeProps = {
+    projects: PortfolioProject[];
+    filterOptions: PortfolioFilterOption[];
+};
+
+const PortfolioColThree = ({
+    projects,
+    filterOptions,
+}: PortfolioColThreeProps) => {
     const [activeTab, setActiveTab] = useState("all");
+    const tabs = [
+        { key: "all", label: "All" },
+        ...filterOptions.filter((option) =>
+            projects.some((project) => project.filters.includes(option.key)),
+        ),
+    ];
 
     // Filter projects by the real service they were made for
     const filteredPortfolio =
@@ -33,7 +47,7 @@ const PortfolioColThree = ({ projects }: PortfolioColThreeProps) => {
                     <div className="tp-portfolio-inner-tab-wrap mb-55 tp_fade_anim" data-delay=".7">
                         <nav>
                             <div className="nav nav-tabs justify-content-center" role="tablist">
-                                {portfolioFilters.map((tab) => (
+                                {tabs.map((tab) => (
                                     <button
                                         key={tab.key}
                                         className={`nav-link ${activeTab === tab.key ? "active" : ""}`}

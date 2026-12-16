@@ -1,7 +1,8 @@
 import PortfolioBreadcrumb from "@/components/breadcrumb/PortfolioBreadcrumb";
 import JsonLd from "@/components/seo/JsonLd";
 import PageAnimations from "@/components/shared/animation/PageAnimations";
-import { getGridPortfolio, getPortfolioDetails } from "@/lib/content";
+import { getGridPortfolio, getPortfolioDetails, getServiceList } from "@/lib/content";
+import { richTextToPlainText } from "@/lib/rich-text";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, itemListSchema, webPageSchema } from "@/lib/schema";
 import PortfolioColThree from "@/components/portfolio/PortfolioColThree";
@@ -34,7 +35,7 @@ const buildStructuredData = (projects: Awaited<ReturnType<typeof getPortfolioDet
     projects.map((project) => ({
       name: project.title,
       path: `/portfolio/${project.slug}`,
-      description: project.summary,
+      description: richTextToPlainText(project.summary),
       type: "CreativeWork",
       image: project.cover.src,
     })),
@@ -46,9 +47,10 @@ const buildStructuredData = (projects: Awaited<ReturnType<typeof getPortfolioDet
 ];
 
 const PortfolioPage = async () => {
-  const [gridProjects, detailProjects] = await Promise.all([
+  const [gridProjects, detailProjects, services] = await Promise.all([
   getGridPortfolio(),
   getPortfolioDetails(),
+  getServiceList(),
   ]);
   const detailBySlug = new Map(
     detailProjects.map((project) => [project.slug, project]),
@@ -62,8 +64,6 @@ const PortfolioPage = async () => {
         client: project.title,
         category: project.category ?? "",
         filters: project.filterCategory,
-        year: project.year ?? "",
-        location: "",
         accent: "#ff3b3b",
         summary: project.subtitle ?? "",
         description: [],
@@ -80,12 +80,16 @@ const PortfolioPage = async () => {
     );
   });
   const structuredData = buildStructuredData(projects);
+  const filterOptions = services.map((service) => ({
+    key: service.slug,
+    label: service.title,
+  }));
 
   return (
     <main>
       <JsonLd data={structuredData} />
       <PortfolioBreadcrumb />
-      <PortfolioColThree projects={projects} />
+      <PortfolioColThree projects={projects} filterOptions={filterOptions} />
       <PageAnimations />
     </main>
   );

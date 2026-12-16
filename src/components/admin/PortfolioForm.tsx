@@ -1,38 +1,54 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useState } from "react";
+import { useActionState, useRef, useState } from "react";
+
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  FileTextIcon,
+  ImagesIcon,
+} from "lucide-react";
 
 import {
   savePortfolioProject,
   type AdminFormState,
 } from "@/app/(admin)/admin/actions/content";
 import ImageUploadField from "@/components/admin/ImageUploadField";
+import RichTextEditor from "@/components/admin/RichTextEditor";
 import { FormError, FormField } from "@/components/admin/FormBits";
 import { Button } from "@/components/admin/ui/button";
-import { Checkbox } from "@/components/admin/ui/checkbox";
 import { Input } from "@/components/admin/ui/input";
 import { Label } from "@/components/admin/ui/label";
+import { Switch } from "@/components/admin/ui/switch";
 import { Textarea } from "@/components/admin/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/admin/ui/tabs";
+import { richTextIsEmpty, toRichTextHtml } from "@/lib/rich-text";
 import type { PortfolioProject } from "@/types/portfolio-project-dt";
 
 const initialState: AdminFormState = { status: "idle", message: "" };
 
-const categories = [
-  { key: "design", label: "Design" },
-  { key: "motion", label: "Motion" },
-  { key: "web", label: "Web dev" },
-  { key: "ai", label: "AI tools" },
-];
+type FilterOption = {
+  key: string;
+  label: string;
+};
+
+type GalleryImageDraft = {
+  key: string;
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption?: string;
+};
 
 type PortfolioFormProps = {
+  filterOptions?: FilterOption[];
   defaultValues?: {
     id: number;
     title: string;
     slug: string;
     subtitle: string | null;
-    year: string | null;
     image: string;
     imageKey: string | null;
     tags: string[];
@@ -45,56 +61,99 @@ type PortfolioFormProps = {
   };
 };
 
-export default function PortfolioForm({ defaultValues }: PortfolioFormProps) {
+export default function PortfolioForm({
+  filterOptions = [],
+  defaultValues,
+}: PortfolioFormProps) {
   const [state, formAction, isPending] = useActionState(
     savePortfolioProject,
     initialState,
   );
   const detail = defaultValues?.detail;
+  const [title, setTitle] = useState(defaultValues?.title ?? "");
+  const [category, setCategory] = useState(defaultValues?.category ?? "");
   const [client, setClient] = useState(detail?.client ?? defaultValues?.title ?? "");
-  const [location, setLocation] = useState(detail?.location ?? "");
   const [accent, setAccent] = useState(detail?.accent ?? "#ff3b3b");
-  const [summary, setSummary] = useState(detail?.summary ?? defaultValues?.subtitle ?? "");
-  const [description, setDescription] = useState(
-    (detail?.description?.length ? detail.description : ["", "", ""])
-      .slice(0, 3),
+  const [summary, setSummary] = useState(() =>
+    toRichTextHtml(detail?.summary ?? defaultValues?.subtitle ?? ""),
   );
   const [services, setServices] = useState(
     (detail?.services ?? defaultValues?.tags ?? []).join("\n"),
   );
-  const [deliverables, setDeliverables] = useState(
-    (detail?.deliverables ?? []).join("\n"),
+  const [filterCategory, setFilterCategory] = useState<string[]>(() => {
+    const initialFilters = detail?.filters?.length
+      ? detail.filters
+      : defaultValues?.filterCategory ?? [];
+    const validKeys = new Set(filterOptions.map((option) => option.key));
+
+    return Array.from(new Set(initialFilters)).filter((key) =>
+      validKeys.has(key),
+    );
+  });
+  const [published, setPublished] = useState(defaultValues?.published ?? true);
+  const galleryKeyRef = useRef(detail?.gallery?.length ?? 0);
+  const [galleryImages, setGalleryImages] = useState<GalleryImageDraft[]>(() =>
+    (detail?.gallery ?? [])
+      .filter((image) => image.src.trim().length > 0)
+      .map((image, index) => ({
+        ...image,
+        key: `gallery-${index}`,
+      })),
   );
-  const [filterCategory, setFilterCategory] = useState<string[]>(
-    defaultValues?.filterCategory ?? [],
-  );
-  const [galleryImages, setGalleryImages] = useState(() =>
-    Array.from({ length: 18 }, (_, index) =>
-      detail?.gallery?.[index]?.src ?? "",
-    ),
-  );
-  function setGalleryImage(index: number, src: string) {
+  const galleryImageCount = galleryImages.filter(
+    (image) => image.src.trim().length > 0,
+  ).length;
+
+  function updateGalleryImage(index: number, src: string) {
     setGalleryImages((current) =>
       current.map((image, imageIndex) =>
-        imageIndex === index ? src : image,
+        imageIndex === index ? { ...image, src } : image,
       ),
     );
   }
+
+  function appendGalleryImage(src: string) {
+    const trimmed = src.trim();
+    if (!trimmed) return;
+
+    const key = `gallery-${galleryKeyRef.current++}`;
+    setGalleryImages((current) => [
+      ...current,
+      {
+        key,
+        src: trimmed,
+        width: 1600,
+        height: 1000,
+        alt: "",
+      },
+    ]);
+  }
+
+  function removeGalleryImage(index: number) {
+    setGalleryImages((current) =>
+      current.filter((_, imageIndex) => imageIndex !== index),
+    );
+  }
+
+  function moveGalleryImage(index: number, direction: -1 | 1) {
+    setGalleryImages((current) => {
+      const target = index + direction;
+      if (target < 0 || target >= current.length) return current;
+
+      const next = [...current];
+      [next[index], next[target]] = [next[target], next[index]];
+      return next;
+    });
+  }
+
   const detailPayload = JSON.stringify({
-    title: defaultValues?.title ?? "",
+    title,
     client,
-    category: defaultValues?.category ?? "",
+    category,
     filters: filterCategory,
-    year: defaultValues?.year ?? "",
-    location,
     accent,
-    summary,
-    description: description.map((item) => item.trim()).filter(Boolean),
+    summary: richTextIsEmpty(summary) ? "" : summary,
     services: services.split(/\r?\n|,/).map((item) => item.trim()).filter(Boolean),
-    deliverables: deliverables
-      .split(/\r?\n|,/)
-      .map((item) => item.trim())
-      .filter(Boolean),
     cover: detail?.cover ?? {
       src: defaultValues?.image ?? "",
       width: 1600,
@@ -102,25 +161,16 @@ export default function PortfolioForm({ defaultValues }: PortfolioFormProps) {
       alt: defaultValues?.title ?? "",
     },
     gallery: galleryImages
-      .map((src) => src.trim())
-      .filter(Boolean)
-      .map((src, index) => {
-        const existingImage = detail?.gallery.find(
-          (image) => image.src === src,
-        );
-
-        return {
-          src,
-          width: existingImage?.width ?? 1600,
-          height: existingImage?.height ?? 1000,
-          alt:
-            existingImage?.alt ??
-            `${defaultValues?.title ?? "Portfolio"} image ${index + 1}`,
-          ...(existingImage?.caption
-            ? { caption: existingImage.caption }
-            : {}),
-        };
-      }),
+      .filter((image) => image.src.trim().length > 0)
+      .map((image, index) => ({
+        src: image.src,
+        width: image.width || 1600,
+        height: image.height || 1000,
+        alt:
+          image.alt.trim() ||
+          `${title.trim() || defaultValues?.title || "Portfolio"} image ${index + 1}`,
+        ...(image.caption ? { caption: image.caption } : {}),
+      })),
   });
 
   return (
@@ -138,7 +188,7 @@ export default function PortfolioForm({ defaultValues }: PortfolioFormProps) {
         <div className="grid gap-1.5">
           <span className="text-sm font-semibold">Project basics</span>
           <span className="text-xs text-muted-foreground">
-            Title, URL, subtitle, year, and cover image.
+            Title, URL, subtitle, and cover image.
           </span>
         </div>
         <div className="grid gap-6 sm:grid-cols-2">
@@ -150,7 +200,8 @@ export default function PortfolioForm({ defaultValues }: PortfolioFormProps) {
           <Input
             id="title"
             name="title"
-            defaultValue={defaultValues?.title}
+            value={title}
+            onChange={(event) => setTitle(event.target.value)}
             maxLength={140}
             required
             aria-invalid={Boolean(state.fieldErrors?.title) || undefined}
@@ -173,7 +224,6 @@ export default function PortfolioForm({ defaultValues }: PortfolioFormProps) {
         </FormField>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2">
         <FormField
           label="Subtitle"
           htmlFor="subtitle"
@@ -188,22 +238,6 @@ export default function PortfolioForm({ defaultValues }: PortfolioFormProps) {
             aria-invalid={Boolean(state.fieldErrors?.subtitle) || undefined}
           />
         </FormField>
-
-        <FormField
-          label="Year"
-          htmlFor="year"
-          error={state.fieldErrors?.year?.[0]}
-        >
-          <Input
-            id="year"
-            name="year"
-            defaultValue={defaultValues?.year ?? ""}
-            maxLength={20}
-            placeholder="2025"
-            aria-invalid={Boolean(state.fieldErrors?.year) || undefined}
-          />
-        </FormField>
-        </div>
 
         <ImageUploadField
           defaultImage={defaultValues?.image}
@@ -240,7 +274,8 @@ export default function PortfolioForm({ defaultValues }: PortfolioFormProps) {
           <Input
             id="category"
             name="category"
-            defaultValue={defaultValues?.category ?? ""}
+            value={category}
+            onChange={(event) => setCategory(event.target.value)}
             maxLength={100}
             placeholder="Photography"
             aria-invalid={Boolean(state.fieldErrors?.category) || undefined}
@@ -249,48 +284,89 @@ export default function PortfolioForm({ defaultValues }: PortfolioFormProps) {
       </div>
 
       <div className="grid gap-2">
-        <Label>Filter categories</Label>
-        <div className="flex flex-wrap gap-x-5 gap-y-3 pt-1">
-          {categories.map((category) => (
-            <Label
-              key={category.key}
-              className="flex items-center gap-2 font-normal"
-            >
-              <Checkbox
-                name="filterCategory"
-                value={category.key}
-                checked={filterCategory.includes(category.key)}
-                onCheckedChange={(checked) =>
-                  setFilterCategory((current) =>
-                    checked
-                      ? [...current.filter((item) => item !== category.key), category.key]
-                      : current.filter((item) => item !== category.key),
-                  )
-                }
-              />
-              {category.label}
-            </Label>
-          ))}
+        <div className="grid gap-0.5">
+          <Label>Filter categories</Label>
+          <span className="text-xs text-muted-foreground">
+            Categories come from your services.
+          </span>
         </div>
+        {filterOptions.length > 0 ? (
+          <div className="grid gap-3 pt-1 sm:grid-cols-2">
+            {filterOptions.map((option) => (
+              <div
+                key={option.key}
+                className="flex items-center justify-between gap-3 rounded-xl border bg-background px-3 py-2.5"
+              >
+                <Label
+                  htmlFor={`filter-category-${option.key}`}
+                  className="font-normal"
+                >
+                  {option.label}
+                </Label>
+                <Switch
+                  id={`filter-category-${option.key}`}
+                  name="filterCategory"
+                  value={option.key}
+                  checked={filterCategory.includes(option.key)}
+                  onCheckedChange={(checked) =>
+                    setFilterCategory((current) =>
+                      checked
+                        ? [...current.filter((item) => item !== option.key), option.key]
+                        : current.filter((item) => item !== option.key),
+                    )
+                  }
+                />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p className="pt-1 text-xs text-muted-foreground">
+            No services yet. Add a service to use it as a filter category.
+          </p>
+        )}
         {state.fieldErrors?.filterCategory ? (
           <p className="text-xs font-medium text-destructive" role="alert">
             {state.fieldErrors.filterCategory[0]}
           </p>
         ) : null}
       </div>
+      </section>
+
+      <section className="grid gap-5 rounded-2xl border bg-card p-5">
+        <div className="grid gap-1.5">
+          <span className="text-sm font-semibold">Case study and gallery</span>
+          <span className="text-xs text-muted-foreground">
+            Content shown on the project page. Gallery images have no fixed
+            limit.
+          </span>
+        </div>
 
         <Tabs defaultValue="detail" className="gap-5">
-          <TabsList variant="line" className="w-full justify-start">
-            <TabsTrigger value="detail" className="flex-none px-3">
+          <TabsList className="grid h-auto! w-full grid-cols-2 gap-1.5 rounded-2xl bg-muted p-1.5">
+            <TabsTrigger
+              value="detail"
+              className="h-auto! gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold data-active:bg-background data-active:text-foreground data-active:shadow-sm data-active:ring-1 data-active:ring-border"
+            >
+              <FileTextIcon />
               Case study
             </TabsTrigger>
-            <TabsTrigger value="gallery" className="flex-none px-3">
+            <TabsTrigger
+              value="gallery"
+              className="h-auto! gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold data-active:bg-background data-active:text-foreground data-active:shadow-sm data-active:ring-1 data-active:ring-border"
+            >
+              <ImagesIcon />
               Gallery
+              <span
+                aria-hidden="true"
+                className="rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-semibold leading-none text-primary tabular-nums"
+              >
+                {galleryImageCount}
+              </span>
             </TabsTrigger>
           </TabsList>
 
           <TabsContent value="detail" className="grid gap-5">
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_220px]">
               <FormField label="Client" htmlFor="client">
                 <Input
                   id="client"
@@ -299,108 +375,117 @@ export default function PortfolioForm({ defaultValues }: PortfolioFormProps) {
                   maxLength={140}
                 />
               </FormField>
-              <FormField label="Location" htmlFor="location">
-                <Input
-                  id="location"
-                  value={location}
-                  onChange={(event) => setLocation(event.target.value)}
-                  maxLength={140}
-                />
-              </FormField>
-            </div>
-            <div className="grid gap-5 sm:grid-cols-[180px_minmax(0,1fr)]">
               <FormField label="Accent color" htmlFor="accent">
-                <Input
-                  id="accent"
-                  type="color"
-                  value={accent}
-                  onChange={(event) => setAccent(event.target.value)}
-                />
-              </FormField>
-              <FormField label="Summary" htmlFor="summary">
-                <Textarea
-                  id="summary"
-                  value={summary}
-                  onChange={(event) => setSummary(event.target.value)}
-                  maxLength={1000}
-                  className="min-h-20"
-                />
-              </FormField>
-            </div>
-            <div className="grid gap-4">
-              {[0, 1, 2].map((index) => (
-                <FormField
-                  key={index}
-                  label={`Story paragraph ${index + 1}`}
-                  htmlFor={`description-${index}`}
-                >
-                  <Textarea
-                    id={`description-${index}`}
-                    value={description[index] ?? ""}
-                    onChange={(event) =>
-                      setDescription((current) =>
-                        current.map((item, itemIndex) =>
-                          itemIndex === index ? event.target.value : item,
-                        ),
-                      )
-                    }
-                    maxLength={3000}
-                    className="min-h-24"
+                <div className="flex items-center gap-3">
+                  <Input
+                    id="accent"
+                    type="color"
+                    value={accent}
+                    onChange={(event) => setAccent(event.target.value)}
+                    className="h-9 w-14 shrink-0 cursor-pointer p-1"
                   />
-                </FormField>
-              ))}
-            </div>
-            <div className="grid gap-5 sm:grid-cols-2">
-              <FormField
-                label="Services"
-                htmlFor="services"
-                hint="One service per line."
-              >
-                <Textarea
-                  id="services"
-                  value={services}
-                  onChange={(event) => setServices(event.target.value)}
-                  maxLength={4000}
-                  className="min-h-28"
-                />
-              </FormField>
-              <FormField
-                label="Deliverables"
-                htmlFor="deliverables"
-                hint="One deliverable per line."
-              >
-                <Textarea
-                  id="deliverables"
-                  value={deliverables}
-                  onChange={(event) => setDeliverables(event.target.value)}
-                  maxLength={4000}
-                  className="min-h-28"
-                />
+                  <span className="font-mono text-xs uppercase text-muted-foreground">
+                    {accent}
+                  </span>
+                </div>
               </FormField>
             </div>
+            <FormField
+              label="Summary"
+              htmlFor="summary"
+              hint="Rich text: bold, lists, headings, and links are supported."
+            >
+              <RichTextEditor
+                id="summary"
+                value={summary}
+                onChange={setSummary}
+                ariaLabel="Summary"
+              />
+            </FormField>
+            <FormField
+              label="Services"
+              htmlFor="services"
+              hint="One service per line."
+            >
+              <Textarea
+                id="services"
+                value={services}
+                onChange={(event) => setServices(event.target.value)}
+                maxLength={4000}
+                className="min-h-28"
+              />
+            </FormField>
           </TabsContent>
 
           <TabsContent value="gallery" className="grid gap-4">
-            <div className="flex items-end justify-between gap-3">
+            <div className="flex flex-wrap items-end justify-between gap-3">
               <div className="grid gap-1">
                 <span className="text-sm font-medium">Project gallery</span>
                 <span className="text-xs text-muted-foreground">
-                  The first uploaded image is featured. Empty slots are hidden.
+                  Upload as many images as you like. Use the arrows to change
+                  their order; the gallery follows this order.
                 </span>
               </div>
-              <span className="text-xs tabular-nums text-muted-foreground">
-                {galleryImages.filter(Boolean).length}/18
+              <span className="rounded-full border bg-background px-2.5 py-1 text-xs font-medium tabular-nums text-muted-foreground">
+                {galleryImageCount}{" "}
+                {galleryImageCount === 1 ? "image" : "images"}
               </span>
             </div>
+
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {galleryImages.map((image, index) => (
-                <ImageUploadField
-                  key={index}
-                  label={`Gallery ${index + 1}`}
-                  value={image}
-                  onChange={(src) => setGalleryImage(index, src)}
-                />
+                <div
+                  key={image.key}
+                  className="rounded-2xl border bg-background/60 p-3"
+                >
+                  <ImageUploadField
+                    label={`Gallery ${index + 1}`}
+                    name={`gallery-${index}`}
+                    value={image.src}
+                    onChange={(src) => updateGalleryImage(index, src)}
+                    onRemove={() => removeGalleryImage(index)}
+                    headerActions={
+                      <div className="flex items-center gap-1">
+                        <Button
+                          type="button"
+                          size="icon-sm"
+                          variant="outline"
+                          onClick={() => moveGalleryImage(index, -1)}
+                          disabled={index === 0}
+                          aria-label={`Move gallery image ${index + 1} earlier`}
+                        >
+                          <ArrowLeftIcon />
+                        </Button>
+                        <Button
+                          type="button"
+                          size="icon-sm"
+                          variant="outline"
+                          onClick={() => moveGalleryImage(index, 1)}
+                          disabled={index === galleryImages.length - 1}
+                          aria-label={`Move gallery image ${index + 1} later`}
+                        >
+                          <ArrowRightIcon />
+                        </Button>
+                      </div>
+                    }
+                  />
+                </div>
               ))}
+
+              <div
+                className={
+                  galleryImages.length === 0
+                    ? "rounded-2xl border bg-background/60 p-3 sm:col-span-2 xl:col-span-3"
+                    : "rounded-2xl border bg-background/60 p-3"
+                }
+              >
+                <ImageUploadField
+                  label="Add image"
+                  name="gallery-new"
+                  value=""
+                  onChange={(src) => appendGalleryImage(src)}
+                />
+              </div>
             </div>
           </TabsContent>
         </Tabs>
@@ -445,16 +530,24 @@ export default function PortfolioForm({ defaultValues }: PortfolioFormProps) {
           />
         </FormField>
       </div>
-      </section>
 
-      <Label className="flex w-fit items-center gap-2 font-normal">
-        <Checkbox
+      <div className="flex items-center justify-between gap-4 rounded-2xl border bg-muted/20 p-3">
+        <div className="grid gap-0.5">
+          <Label htmlFor="published" className="font-medium">
+            Published
+          </Label>
+          <p className="text-xs text-muted-foreground">
+            Show this project on the public site.
+          </p>
+        </div>
+        <Switch
           id="published"
           name="published"
-          defaultChecked={defaultValues?.published ?? true}
+          checked={published}
+          onCheckedChange={setPublished}
         />
-        Published
-      </Label>
+      </div>
+      </section>
 
       <div className="sticky bottom-0 z-10 flex flex-wrap items-center gap-2 border-t bg-card py-4">
         <Button type="submit" disabled={isPending}>
