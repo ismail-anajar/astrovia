@@ -51,7 +51,9 @@ export default async function RootLayout({
       <body className={`${inter.variable} ${jost.variable}`}>
         <JsonLd
           data={[
-            organizationSchema(settings.socialLinks.map((social) => social.url)),
+            organizationSchema(
+              settings.socialLinks.map((social) => social.url),
+            ),
             websiteSchema(),
           ]}
         />

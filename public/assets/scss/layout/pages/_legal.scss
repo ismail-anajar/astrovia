@@ -180,13 +180,50 @@
     justify-content: center;
 
     a {
-        font-size: 14px;
+        font-size: 16px;
         letter-spacing: -0.01em;
         color: rgba(255, 255, 255, 0.62);
         transition: color 0.3s ease;
 
         &:hover {
             color: var(--tp-common-white);
+        }
+    }
+}
+
+.tp-footer-copyright-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 28px;
+
+    @media #{$sm, $xs} {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .tp-footer-copyright-wrap {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0 6px;
+    }
+
+    .tp-footer-copyright {
+        font-size: 14px;
+
+        @media #{$sm, $xs} {
+            font-size: 13px;
+        }
+    }
+
+    .tp-footer-copyright-social {
+        justify-content: flex-start;
+        margin-bottom: 0;
+
+        a {
+            font-size: 16px;
         }
     }
 }

@@ -146,14 +146,20 @@ function HomeSkeleton() {
             <div className="col-lg-3 col-md-5">
               <SkLines
                 count={3}
-                widths={["100%", "96%", "70%"]}
-                className="ast-sk-home-hero-desc mx-auto mx-lg-0"
+                widths={["72%", "100%", "82%"]}
+                className="ast-sk-home-hero-desc"
               />
             </div>
             <div className="col-lg-6 col-md-7">
               <div className="ast-sk-home-hero-actions justify-content-md-center">
                 <Sk className="ast-sk-home-hero-btn" />
                 <Sk className="ast-sk-home-hero-btn ast-sk-home-hero-btn--ghost" />
+              </div>
+            </div>
+            <div className="col-lg-3">
+              <div className="ast-sk-home-hero-social">
+                <Sk className="ast-sk-home-hero-social-pill" />
+                <Sk className="ast-sk-home-hero-social-pill" />
               </div>
             </div>
           </div>

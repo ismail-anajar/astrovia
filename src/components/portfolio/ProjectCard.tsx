@@ -26,9 +26,9 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
           {/* <span className="astro-work-card-index">
                         {String(index + 1).padStart(2, "0")}
                     </span> */}
-          <span className="astro-work-card-open">
+          {/* <span className="astro-work-card-open">
             View project <span aria-hidden="true">↗</span>
-          </span>
+          </span> */}
         </div>
 
         <div className="tp-portfolio-content d-flex flex-wrap gap-2 justify-content-between align-items-center">

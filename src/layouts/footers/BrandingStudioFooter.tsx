@@ -2,7 +2,7 @@ import { getSiteSettings } from "@/lib/content";
 import { socialLabel } from "@/lib/social";
 import { getCurrentYear } from "@/utils/getCurrentYear";
 import SmartLink from "@/components/common/SmartLink";
-import { ArrowIconTwo } from "@/svg/ArrowIcons";
+import { ArrowIconTwo, ButtonArrowIcon } from "@/svg/ArrowIcons";
 import Image from "@/components/shared/AppImage";
 import Link from "next/link";
 
@@ -14,6 +14,30 @@ const BrandingStudioFooter = async () => {
 
   return (
     <footer>
+      <div className="row  container " style={{ paddingBlock: "80px" }}>
+        <div className="col-xl-7 col-lg-9">
+          <div className="tp-footer-title-wrap mb-55">
+            <h2 className="tp-section-title tp-text-perspective">
+              Let&apos;s build something amazing together{" "}
+              <span className="tp-about-btn-transform d-inline-block">
+                <SmartLink
+                  className="tp-btn tp-btn-border tp-ff-inter"
+                  href="/contact-us"
+                >
+                  <span>
+                    <span className="text-1">Get In Touch</span>
+                    <span className="text-2">Get In Touch</span>
+                  </span>
+                  <i>
+                    <ButtonArrowIcon />
+                    <ButtonArrowIcon />
+                  </i>
+                </SmartLink>
+              </span>
+            </h2>
+          </div>
+        </div>
+      </div>
       <div className="tp-footer-area mp-footer-style cs-footer-style pt-145 tp-section-bg">
         <div className="container">
           <div className="row">
@@ -72,29 +96,41 @@ const BrandingStudioFooter = async () => {
           </div>
           <div className="tp-footer-copyright-area tp-about-border mt-65 pt-30 pb-10">
             <div className="row align-items-center">
-              {settings.footerPoweredBy ? (
+              {settings.footerPoweredBy || copyright || settings.socialLinks.length > 0 ? (
                 <div className="col-12">
-                  <div className="tp-footer-copyright-wrap text-center mb-20">
-                    <span className="tp-footer-copyright">
-                      {settings.footerPoweredBy}
-                    </span>
-                  </div>
-                </div>
-              ) : null}
-              {settings.socialLinks.length > 0 ? (
-                <div className="col-xl-6 col-lg-7">
-                  <div className="tp-footer-copyright-social justify-content-center mb-20">
-                    {settings.socialLinks.map((social) => (
-                      <Link
-                        key={`${social.platform}-${social.url}`}
-                        href={social.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-1"
-                      >
-                        {socialLabel(social.platform)} <ArrowIconTwo />
-                      </Link>
-                    ))}
+                  <div className="tp-footer-copyright-bar mb-20">
+                    {settings.footerPoweredBy || copyright ? (
+                      <div className="tp-footer-copyright-wrap">
+                        {settings.footerPoweredBy ? (
+                          <span className="tp-footer-copyright">
+                            {settings.footerPoweredBy}
+                          </span>
+                        ) : null}
+                        {settings.footerPoweredBy && copyright ? (
+                          <span className="tp-footer-copyright-sep"> / </span>
+                        ) : null}
+                        {copyright ? (
+                          <span className="tp-footer-copyright">
+                            {copyright}
+                          </span>
+                        ) : null}
+                      </div>
+                    ) : null}
+                    {settings.socialLinks.length > 0 ? (
+                      <div className="tp-footer-copyright-social">
+                        {settings.socialLinks.map((social) => (
+                          <Link
+                            key={`${social.platform}-${social.url}`}
+                            href={social.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-1"
+                          >
+                            {socialLabel(social.platform)} <ArrowIconTwo />
+                          </Link>
+                        ))}
+                      </div>
+                    ) : null}
                   </div>
                 </div>
               ) : null}
@@ -106,13 +142,6 @@ const BrandingStudioFooter = async () => {
                         {item.label}
                       </Link>
                     ))}
-                  </div>
-                </div>
-              ) : null}
-              {copyright ? (
-                <div className="col-12">
-                  <div className="tp-footer-copyright-wrap text-center mb-20">
-                    <span className="tp-footer-copyright">{copyright}</span>
                   </div>
                 </div>
               ) : null}
