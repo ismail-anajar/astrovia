@@ -7,17 +7,13 @@ import EmptyState from "@/components/admin/EmptyState";
 import PageHeader from "@/components/admin/PageHeader";
 import RowActions from "@/components/admin/RowActions";
 import ServicePublishSwitch from "@/components/admin/ServicePublishSwitch";
-import { deleteService } from "@/app/(admin)/admin/actions/content";
+import SortableAdminTable from "@/components/admin/SortableAdminTable";
+import {
+  deleteService,
+  reorderServices,
+} from "@/app/(admin)/admin/actions/content";
 import { Button } from "@/components/admin/ui/button";
 import { Card, CardContent } from "@/components/admin/ui/card";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/admin/ui/table";
 import { SuccessNotice } from "@/components/admin/FormBits";
 import { getAdminServices } from "@/lib/admin-data";
 
@@ -80,71 +76,64 @@ export default async function AdminServicesPage({
               }
             />
           ) : (
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Service</TableHead>
-                  <TableHead>Sort</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead className="text-right">Actions</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {services.map((service) => (
-                  <TableRow key={service.id}>
-                    <TableCell>
-                      <div className="flex items-center gap-3">
-                        {service.image ? (
-                          <Image
-                            className="h-11 w-14 rounded-lg object-cover ring-1 ring-foreground/5"
-                            src={service.image}
-                            alt=""
-                            width={56}
-                            height={44}
-                            unoptimized
-                          />
-                        ) : (
-                          <div className="flex h-11 w-14 items-center justify-center rounded-lg bg-muted text-muted-foreground">
-                            <BriefcaseBusinessIcon className="size-4" />
-                          </div>
-                        )}
-                        <div className="grid gap-0.5">
-                          <Link
-                            href={`/admin/services/${service.id}`}
-                            className="font-medium hover:underline"
-                          >
-                            {service.title}
-                          </Link>
-                          <span className="text-xs text-muted-foreground">
-                            {service.slug}
-                          </span>
-                        </div>
-                      </div>
-                    </TableCell>
-                    <TableCell className="text-muted-foreground">
-                      {service.sortOrder}
-                    </TableCell>
-                    <TableCell>
-                      <ServicePublishSwitch
-                        id={service.id}
-                        title={service.title}
-                        published={service.published}
+            <SortableAdminTable
+              headers={["Service", "Sort", "Status", "Actions"]}
+              itemNoun="service"
+              onSaveOrder={reorderServices}
+              rows={services.map((service) => ({
+                id: service.id,
+                label: service.title,
+                cells: [
+                  <div key="service" className="flex items-center gap-3">
+                    {service.image ? (
+                      <Image
+                        className="h-11 w-14 rounded-lg object-cover ring-1 ring-foreground/5"
+                        src={service.image}
+                        alt=""
+                        width={56}
+                        height={44}
+                        unoptimized
                       />
-                    </TableCell>
-                    <TableCell>
-                      <div className="flex justify-end">
-                        <RowActions
-                          editHref={`/admin/services/${service.id}`}
-                          id={service.id}
-                          itemLabel={`service “${service.title}”`}
-                          action={deleteService}
-                        />
+                    ) : (
+                      <div className="flex h-11 w-14 items-center justify-center rounded-lg bg-muted text-muted-foreground">
+                        <BriefcaseBusinessIcon className="size-4" />
                       </div>
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
+                    )}
+                    <div className="grid gap-0.5">
+                      <Link
+                        href={`/admin/services/${service.id}`}
+                        className="font-medium hover:underline"
+                      >
+                        {service.title}
+                      </Link>
+                      <span className="text-xs text-muted-foreground">
+                        {service.slug}
+                      </span>
+                    </div>
+                  </div>,
+                  <span
+                    key="sort"
+                    className="text-muted-foreground tabular-nums"
+                  >
+                    {service.sortOrder}
+                  </span>,
+                  <ServicePublishSwitch
+                    key="status"
+                    id={service.id}
+                    title={service.title}
+                    published={service.published}
+                  />,
+                  <div key="actions" className="flex justify-end">
+                    <RowActions
+                      editHref={`/admin/services/${service.id}`}
+                      id={service.id}
+                      itemLabel={`service “${service.title}”`}
+                      action={deleteService}
+                    />
+                  </div>,
+                ],
+              }))}
+            />
           )}
         </CardContent>
       </Card>

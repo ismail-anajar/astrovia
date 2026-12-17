@@ -75,6 +75,109 @@ const faqSchema = z.object({
   published: z.boolean(),
 });
 
+const reorderIdsSchema = z
+  .array(z.number().int().positive())
+  .min(1)
+  .max(1000)
+  .refine((ids) => new Set(ids).size === ids.length, {
+    message: "Duplicate ids.",
+  });
+
+export type ReorderResult =
+  | { status: "success" }
+  | { status: "error"; message: string };
+
+type ReorderKind = "service" | "teamMember" | "faq";
+
+class OrderListChangedError extends Error {
+  constructor() {
+    super("Order list changed");
+    this.name = "OrderListChangedError";
+  }
+}
+
+const REORDER_FAILED_MESSAGE = "Could not save the new order.";
+
+async function applySortOrder(
+  kind: ReorderKind,
+  orderedIds: number[],
+): Promise<void> {
+  await prisma.$transaction(async (tx) => {
+    let existingIds: number[];
+
+    switch (kind) {
+      case "service": {
+        const rows = await tx.service.findMany({ select: { id: true } });
+        existingIds = rows.map((row) => row.id);
+        break;
+      }
+      case "teamMember": {
+        const rows = await tx.teamMember.findMany({ select: { id: true } });
+        existingIds = rows.map((row) => row.id);
+        break;
+      }
+      case "faq": {
+        const rows = await tx.faq.findMany({ select: { id: true } });
+        existingIds = rows.map((row) => row.id);
+        break;
+      }
+    }
+
+    const existingSet = new Set(existingIds);
+    if (
+      existingSet.size !== orderedIds.length ||
+      orderedIds.some((id) => !existingSet.has(id))
+    ) {
+      throw new OrderListChangedError();
+    }
+
+    for (const [index, id] of orderedIds.entries()) {
+      switch (kind) {
+        case "service":
+          await tx.service.update({
+            where: { id },
+            data: { sortOrder: index },
+          });
+          break;
+        case "teamMember":
+          await tx.teamMember.update({
+            where: { id },
+            data: { sortOrder: index },
+          });
+          break;
+        case "faq":
+          await tx.faq.update({ where: { id }, data: { sortOrder: index } });
+          break;
+      }
+    }
+  });
+}
+
+async function saveSortOrder(
+  kind: ReorderKind,
+  ids: number[],
+): Promise<ReorderResult> {
+  const parsed = reorderIdsSchema.safeParse(ids);
+  if (!parsed.success) {
+    return { status: "error", message: REORDER_FAILED_MESSAGE };
+  }
+
+  try {
+    await applySortOrder(kind, parsed.data);
+  } catch (error) {
+    if (error instanceof OrderListChangedError) {
+      return {
+        status: "error",
+        message: "The list changed. Reload the page and try again.",
+      };
+    }
+    console.error(`saveSortOrder(${kind})`, error);
+    return { status: "error", message: REORDER_FAILED_MESSAGE };
+  }
+
+  return { status: "success" };
+}
+
 const servicesPageSchema = z.object({
   introTitle: z.string().trim().min(1, "Intro title is required").max(300),
   scrollLabel: z.string().trim().min(1, "Scroll label is required").max(100),
@@ -604,6 +707,19 @@ export async function deleteService(formData: FormData): Promise<void> {
   redirect("/admin/services?deleted=1");
 }
 
+export async function reorderServices(ids: number[]): Promise<ReorderResult> {
+  await requireAdmin();
+  const result = await saveSortOrder("service", ids);
+  if (result.status === "success") {
+    revalidateContent(CACHE_TAGS.services);
+    revalidatePath("/admin/services");
+    revalidatePath("/");
+    revalidatePath("/services");
+    revalidatePath("/portfolio");
+  }
+  return result;
+}
+
 export async function setTeamPublished(
   id: number,
   published: boolean,
@@ -712,6 +828,20 @@ export async function deleteTeamMember(formData: FormData): Promise<void> {
   await deleteUploadedFile(existing.imageKey);
   revalidateContent(CACHE_TAGS.team);
   redirect("/admin/team?deleted=1");
+}
+
+export async function reorderTeamMembers(
+  ids: number[],
+): Promise<ReorderResult> {
+  await requireAdmin();
+  const result = await saveSortOrder("teamMember", ids);
+  if (result.status === "success") {
+    revalidateContent(CACHE_TAGS.team);
+    revalidatePath("/admin/team");
+    revalidatePath("/team");
+    revalidatePath("/team-details");
+  }
+  return result;
 }
 
 export async function savePortfolioProject(
@@ -914,6 +1044,17 @@ export async function deleteFaq(formData: FormData): Promise<void> {
   await prisma.faq.delete({ where: { id } }).catch(() => {});
   revalidateContent(CACHE_TAGS.faqs);
   redirect("/admin/faqs?deleted=1");
+}
+
+export async function reorderFaqs(ids: number[]): Promise<ReorderResult> {
+  await requireAdmin();
+  const result = await saveSortOrder("faq", ids);
+  if (result.status === "success") {
+    revalidateContent(CACHE_TAGS.faqs);
+    revalidatePath("/admin/faqs");
+    revalidatePath("/faq");
+  }
+  return result;
 }
 
 export async function saveHomePageContent(
