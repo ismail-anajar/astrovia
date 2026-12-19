@@ -1,0 +1,189 @@
+@use "../utils" as *;
+
+/*----------------------------------------*/
+/*  Brand spinner
+/*----------------------------------------*/
+
+.ast-spinner {
+  --ast-spinner-size: 24px;
+  --ast-spinner-color: var(--tp-theme-primary, #7a4cf7);
+  --ast-spinner-track: rgba(122, 76, 247, 0.16);
+  --ast-spinner-glow: rgba(122, 76, 247, 0.4);
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  width: var(--ast-spinner-size);
+  height: var(--ast-spinner-size);
+  color: var(--ast-spinner-color);
+}
+
+.ast-spinner-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 50%;
+  animation: ast-spinner-rotate 1.3s linear infinite;
+}
+
+.ast-spinner-track {
+  fill: none;
+  stroke: var(--ast-spinner-track);
+  stroke-width: 4;
+}
+
+.ast-spinner-arc {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 1 126;
+  filter: drop-shadow(0 0 3px var(--ast-spinner-glow));
+  animation: ast-spinner-dash 1.3s ease-in-out infinite;
+}
+
+.ast-spinner-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16%;
+  height: 16%;
+  border-radius: 50%;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+  animation: ast-spinner-pulse 1.3s ease-in-out infinite;
+}
+
+/* light variant for dark buttons and surfaces */
+.ast-spinner--light {
+  --ast-spinner-color: var(--tp-common-white, #ffffff);
+  --ast-spinner-track: rgba(255, 255, 255, 0.24);
+  --ast-spinner-glow: rgba(255, 255, 255, 0.35);
+}
+
+/* keep the spinner intact inside .tp-btn, whose generic span rules override it */
+.tp-btn .ast-spinner {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+/* standalone loading page built on the brand spinner */
+.ast-page-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  min-height: 70vh;
+  padding: 48px 16px;
+  background: #fff;
+}
+
+.ast-page-loading-orb {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ast-page-loading-orb::before {
+  content: "";
+  position: absolute;
+  inset: -46px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(122, 76, 247, 0.18) 0%,
+    rgba(122, 76, 247, 0) 68%
+  );
+  animation: ast-page-loading-breathe 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.ast-page-loading-text {
+  position: relative;
+  color: var(--tp-theme-primary, #7a4cf7);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  text-transform: uppercase;
+  animation: ast-page-loading-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes ast-page-loading-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.86);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes ast-page-loading-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ast-page-loading-orb::before,
+  .ast-page-loading-text {
+    animation: none;
+  }
+}
+
+@keyframes ast-spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ast-spinner-dash {
+  0% {
+    stroke-dasharray: 1 126;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dasharray: 94 126;
+    stroke-dashoffset: -12;
+  }
+  100% {
+    stroke-dasharray: 94 126;
+    stroke-dashoffset: -126;
+  }
+}
+
+@keyframes ast-spinner-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: translate(-50%, -50%) scale(0.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ast-spinner-svg,
+  .ast-spinner-arc,
+  .ast-spinner-core {
+    animation: none;
+  }
+
+  .ast-spinner-arc {
+    stroke-dasharray: 94 126;
+  }
+}

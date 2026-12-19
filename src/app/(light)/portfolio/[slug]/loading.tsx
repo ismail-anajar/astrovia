@@ -1,5 +1,5 @@
-import PageLoadingSkeleton from "@/components/common/PageLoadingSkeleton";
+import PageLoadingSpinner from "@/components/common/PageLoadingSpinner";
 
 export default function PortfolioDetailLoading() {
-  return <PageLoadingSkeleton variant="portfolio-detail" />;
+  return <PageLoadingSpinner label="Loading project" />;
 }

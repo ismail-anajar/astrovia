@@ -1,5 +1,5 @@
-import PageLoadingSkeleton from "@/components/common/PageLoadingSkeleton";
+import PageLoadingSpinner from "@/components/common/PageLoadingSpinner";
 
 export default function TeamDetailLoading() {
-  return <PageLoadingSkeleton variant="team-detail" />;
+  return <PageLoadingSpinner label="Loading team member" />;
 }

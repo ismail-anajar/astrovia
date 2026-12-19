@@ -3,6 +3,7 @@
 import { useForm, useWatch } from "react-hook-form";
 import { toast } from "react-toastify";
 import { ButtonArrowIcon } from "@/svg";
+import BrandSpinner from "@/components/common/BrandSpinner";
 import { CONTACT_BUDGETS, CONTACT_INTERESTS } from "@/data/contact-data";
 import type {
     ContactApiResponse,
@@ -259,10 +260,14 @@ const ContactMeForm = () => {
                         {isSubmitting ? "Sending..." : "Submit Message"}
                     </span>
                 </span>
-                <i>
-                    <ButtonArrowIcon />
-                    <ButtonArrowIcon />
-                </i>
+                {isSubmitting ? (
+                    <BrandSpinner size={16} className="ast-spinner--light" />
+                ) : (
+                    <i>
+                        <ButtonArrowIcon />
+                        <ButtonArrowIcon />
+                    </i>
+                )}
             </button>
         </form>
     );

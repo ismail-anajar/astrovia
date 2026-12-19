@@ -1,5 +1,5 @@
-import PageLoadingSkeleton from "@/components/common/PageLoadingSkeleton";
+import PageLoadingSpinner from "@/components/common/PageLoadingSpinner";
 
 export default function AboutLoading() {
-  return <PageLoadingSkeleton variant="about" />;
+  return <PageLoadingSpinner label="Loading about page" />;
 }
