@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Inter, Jost } from "next/font/google";
 import Image from "@/components/shared/AppImage";
 import Link from "next/link";
 
@@ -9,20 +8,6 @@ import BrandingStudioFooter from "@/layouts/footers/BrandingStudioFooter";
 import { pageMetadata } from "@/lib/seo";
 
 import "./globals.scss";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-  preload: false,
-});
-
-const jost = Jost({
-  subsets: ["latin"],
-  variable: "--font-jost",
-  display: "swap",
-  preload: false,
-});
 
 export const metadata: Metadata = pageMetadata({
   title: "Page Not Found",
@@ -34,7 +19,7 @@ export const metadata: Metadata = pageMetadata({
 export default function GlobalNotFound() {
   return (
     <html lang="en">
-      <body className={`${inter.variable} ${jost.variable}`}>
+      <body>
         <SiteShell>
           <div className="tp-error-area pt-190 pb-120">
             <div className="container">

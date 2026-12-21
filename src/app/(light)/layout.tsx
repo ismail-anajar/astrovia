@@ -1,5 +1,4 @@
 import { ToastContainer } from "react-toastify";
-import { Inter, Jost } from "next/font/google";
 
 import "swiper/css/bundle";
 import "../globals.scss";
@@ -19,23 +18,6 @@ import PageHeader from "@/layouts/headers/PageHeader";
 import AppProvider from "@/provider/AppProvider";
 import Script from "next/script";
 
-// Inter font
-const inter = Inter({
-  subsets: ["latin"],
-
-  variable: "--font-inter",
-  display: "swap",
-  preload: false,
-});
-
-// Jost font
-const jost = Jost({
-  subsets: ["latin"],
-  variable: "--font-jost",
-  display: "swap",
-  preload: false,
-});
-
 export const metadata = rootMetadata;
 export const viewport = rootViewport;
 
@@ -48,7 +30,7 @@ export default async function RootLayout({
 
   return (
     <html lang="en" data-scroll-behavior="smooth">
-      <body className={`${inter.variable} ${jost.variable}`}>
+      <body>
         <JsonLd
           data={[
             organizationSchema(
