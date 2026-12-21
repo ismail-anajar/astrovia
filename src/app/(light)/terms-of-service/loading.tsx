@@ -1,5 +1,5 @@
-import PageLoadingSpinner from "@/components/common/PageLoadingSpinner";
+import PageLoadingSkeleton from "@/components/common/PageLoadingSkeleton";
 
 export default function TermsOfServiceLoading() {
-  return <PageLoadingSpinner label="Loading legal page" />;
+  return <PageLoadingSkeleton variant="legal" />;
 }

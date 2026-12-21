@@ -1,5 +1,5 @@
-import PageLoadingSpinner from "@/components/common/PageLoadingSpinner";
+import PageLoadingSkeleton from "@/components/common/PageLoadingSkeleton";
 
 export default function HomeLoading() {
-  return <PageLoadingSpinner label="Loading home page" />;
+  return <PageLoadingSkeleton variant="home" />;
 }

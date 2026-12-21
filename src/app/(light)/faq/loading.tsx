@@ -1,5 +1,5 @@
-import PageLoadingSpinner from "@/components/common/PageLoadingSpinner";
+import PageLoadingSkeleton from "@/components/common/PageLoadingSkeleton";
 
 export default function FaqLoading() {
-  return <PageLoadingSpinner label="Loading frequently asked questions" />;
+  return <PageLoadingSkeleton variant="faq" />;
 }

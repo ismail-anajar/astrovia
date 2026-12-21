@@ -1,5 +1,5 @@
-import PageLoadingSpinner from "@/components/common/PageLoadingSpinner";
+import PageLoadingSkeleton from "@/components/common/PageLoadingSkeleton";
 
 export default function ContactLoading() {
-  return <PageLoadingSpinner label="Loading contact page" />;
+  return <PageLoadingSkeleton variant="contact" />;
 }
