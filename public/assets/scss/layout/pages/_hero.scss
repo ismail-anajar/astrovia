@@ -24,32 +24,12 @@
     }
   }
   &-title {
-    font-size: 185px;
+    // Fit the full title on one line without letters colliding
+    font-size: min(175px, calc((100vw - 48px) / 9.8));
     line-height: 95%;
-    letter-spacing: -0.05em;
+    letter-spacing: -0.02em;
     text-transform: uppercase;
     color: var(--tp-common-black);
-    @media #{$x4l,} {
-      font-size: 180px;
-    }
-    @media #{$x3l} {
-      font-size: 190px;
-    }
-    @media #{$xxl} {
-      font-size: 165px;
-    }
-    @media #{$xl} {
-      font-size: 121px;
-    }
-    @media #{$lg} {
-      font-size: 110px;
-    }
-    @media #{$md} {
-      font-size: 85px;
-    }
-    @media #{$sm,$xs} {
-      font-size: 62px;
-    }
     .tp-title-word {
       display: inline-block;
       white-space: nowrap;
