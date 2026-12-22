@@ -10,7 +10,7 @@
     &-subtitle{
         font-weight: 600;
         font-size: 24px;
-        letter-spacing: -0.05em;
+        letter-spacing: -0.02em;
         color: var(--tp-common-black);
         & svg{
             transform: translateY(-3px);
@@ -39,11 +39,11 @@
     }
     &-title{
         font-size: 28px;
-        letter-spacing: -0.05em;
+        letter-spacing: -0.02em;
     }
     &-dec{
         line-height: 162%;
-        letter-spacing: -0.05em;
+        letter-spacing: -0.02em;
         color: var(--tp-common-black);
         @media #{$xxl,$xl,$lg,$md,$sm,$xs}{
             & br{
@@ -163,7 +163,7 @@
     &-bigtitle{
         font-size: 245px;
         line-height: 92%;
-        letter-spacing: -0.05em;
+        letter-spacing: -0.02em;
         @media #{$x4l}{
             font-size: 220px;
         }
@@ -190,7 +190,7 @@
         font-weight: 500;
         font-size: 52px;
         line-height: 119%;
-        letter-spacing: -0.06em;
+        letter-spacing: -0.02em;
         @media #{$xl,$lg,$md,$sm,$xs}{
             & br{
                 display: none;
@@ -258,7 +258,7 @@
         &-maintitle{
             font-size: 92px;
             line-height: 111%;
-            letter-spacing: -0.05em;
+            letter-spacing: -0.02em;
             @media #{$xxl}{
                 font-size: 80px;
             }

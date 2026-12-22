@@ -7,7 +7,7 @@
 .shop-product{
     &-title{
         font-size: 24px;
-        letter-spacing: -0.05em;
+        letter-spacing: -0.02em;
     }
     &-cetagory{
         font-weight: 500;
@@ -52,7 +52,7 @@
         &-price{
             font-weight: 500;
             font-size: 24px;
-            letter-spacing: -0.05em;
+            letter-spacing: -0.02em;
             color: var(--tp-common-black);
         }
     }
@@ -76,7 +76,7 @@
         & span{
             font-weight: 600;
             font-size: 16px;
-            letter-spacing: -0.05em;
+            letter-spacing: -0.02em;
             color: var(--tp-common-white);
             border-radius: 60px;
             display: flex;

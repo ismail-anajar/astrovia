@@ -136,7 +136,7 @@
     &-title{
         font-size: 132px;
         line-height: 108%;
-        letter-spacing: -0.05em;
+        letter-spacing: -0.02em;
         @media #{$xl,$lg}{
             font-size: 100px;
         }
@@ -152,7 +152,7 @@
         }
         &.fs-72{
             font-size: 72px;
-            letter-spacing: -0.05em;
+            letter-spacing: -0.02em;
             @media #{$x4l}{
                 font-size: 65px;
             }

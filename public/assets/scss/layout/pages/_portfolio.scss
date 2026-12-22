@@ -192,7 +192,7 @@
         & .text{
             font-weight: 700;
             font-size: 14px;
-            letter-spacing: -0.05em;
+            letter-spacing: -0.02em;
             text-align: center;
             color: var(--tp-common-white);
             position: absolute;
@@ -207,7 +207,7 @@
         &-title{
             font-size: 150px;
             line-height: 93%;
-            letter-spacing: -0.05em;
+            letter-spacing: -0.02em;
             @media #{$xl,$lg,$md,$sm}{
                 font-size: 100px;
             }
@@ -219,7 +219,7 @@
                 font-weight: 800;
                 font-size: 42px;
                 line-height: 1;
-                letter-spacing: -0.05em;
+                letter-spacing: -0.02em;
                 & svg{
                     margin-top: -60px;
                     margin-left: 5px;
@@ -341,7 +341,7 @@
                 & a{
                     font-weight: 700;
                     font-size: 14px;
-                    letter-spacing: -0.05em;
+                    letter-spacing: -0.02em;
                     color: var(--tp-common-black);
                     border-radius: 50px;
                     padding: 18px 33px;
@@ -423,7 +423,7 @@
                     font-family: var(--tp-ff-sequel-semi-bold);
                     font-size: 82px;
                     line-height: 1;
-                    letter-spacing: -0.05em;
+                    letter-spacing: -0.02em;
                     text-transform: uppercase;
                     color: rgba(255, 255, 255, 0.3);
                     @media #{$md,$sm}{
@@ -563,7 +563,7 @@
                 & a{
                     font-weight: 600;
                     font-size: 16px;
-                    letter-spacing: -0.05em;
+                    letter-spacing: -0.02em;
                     text-transform: uppercase;
                     color: var(--tp-common-white);
                     border: 1px solid rgba(255, 255, 255, 0.1);

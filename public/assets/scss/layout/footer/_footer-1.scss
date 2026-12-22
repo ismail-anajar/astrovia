@@ -123,7 +123,7 @@
     font-weight: 380;
     font-size: 210px;
     line-height: 71%;
-    letter-spacing: -0.05em;
+    letter-spacing: -0.02em;
     text-transform: uppercase;
   }
   &-subtitle {
@@ -364,7 +364,7 @@
   &-phone {
     font-weight: 500;
     font-size: 16px;
-    letter-spacing: -0.05em;
+    letter-spacing: -0.02em;
     color: var(--tp-common-white);
     display: block;
     &:hover {
@@ -383,7 +383,7 @@
   &-bigtext {
     font-size: 485px;
     line-height: 0.5;
-    letter-spacing: -0.05em;
+    letter-spacing: -0.02em;
     color: rgb(255 255 255 / 7%);
     padding-top: 68px;
     @media #{$x4l} {

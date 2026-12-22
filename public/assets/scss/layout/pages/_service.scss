@@ -7,7 +7,7 @@
   &-title {
     font-size: 120px;
     line-height: 1.1;
-    letter-spacing: -0.05em;
+    letter-spacing: -0.02em;
     text-transform: uppercase;
     transition: all 0.5s ease;
     @include bgborder(currentColor, 0, 0);
@@ -112,7 +112,7 @@
         & a {
           font-family: var(--tp-ff-sequel-medium);
           font-size: 28px;
-          letter-spacing: -0.05em;
+          letter-spacing: -0.02em;
           color: var(--tp-common-black);
           display: flex;
           justify-content: space-between;
@@ -246,7 +246,7 @@
   &-2 {
     &-title {
       font-size: 200px;
-      letter-spacing: -0.05em;
+      letter-spacing: -0.02em;
       line-height: 0.97;
       @media #{$xl} {
         font-size: 170px;
@@ -276,7 +276,7 @@
       & .about-me-resume-title {
         font-size: 92px;
         line-height: 104%;
-        letter-spacing: -0.05em;
+        letter-spacing: -0.02em;
         @media #{$lg,$md,$sm,$xs} {
           font-size: 70px;
         }
@@ -741,7 +741,7 @@
       font-family: var(--tp-ff-sequel-bold-head);
       font-size: 74px;
       line-height: 0.9;
-      letter-spacing: -0.05em;
+      letter-spacing: -0.02em;
       color: transparent;
       -webkit-text-stroke: 1.5px rgba(30, 30, 30, 0.24);
       transition:
