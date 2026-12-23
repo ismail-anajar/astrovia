@@ -3,11 +3,13 @@ import "server-only";
 import { unstable_cache } from "next/cache";
 
 import { Prisma } from "@/generated/prisma/client";
+import { defaultAboutPageContent } from "@/data/about-page-data";
 import { defaultHomePageContent } from "@/data/home-page-data";
 import { defaultSiteSettings } from "@/data/site-settings-data";
 import { CACHE_KEYS, CACHE_TAGS } from "@/lib/cache-tags";
 import { prisma } from "@/lib/prisma";
 import {
+  normalizeAboutPageContent,
   normalizeHomePageContent,
   normalizeSiteSettings,
 } from "@/lib/site-content";
@@ -18,7 +20,11 @@ import type {
   PublicPortfolioProject,
   PublicTeamMember,
 } from "@/types/content";
-import type { HomePageContent, SiteSettings } from "@/types/site-content";
+import type {
+  AboutPageContent,
+  HomePageContent,
+  SiteSettings,
+} from "@/types/site-content";
 import type { ServiceDetail } from "@/types/service-detail-dt";
 import type { serviceDT } from "@/types/service-dt";
 import type { PortfolioProject } from "@/types/portfolio-project-dt";
@@ -227,6 +233,21 @@ const getCachedHomePageContent = unstable_cache(
   { tags: [CACHE_TAGS.home], revalidate: 3600 },
 );
 
+const getCachedAboutPageContent = unstable_cache(
+  async (): Promise<AboutPageContent> => {
+    try {
+      const row = await prisma.aboutPageContent.findUnique({ where: { id: 1 } });
+      if (!row) return defaultAboutPageContent;
+      return normalizeAboutPageContent(row, defaultAboutPageContent);
+    } catch (error) {
+      console.error("Could not load about page content from the database.", error);
+      return defaultAboutPageContent;
+    }
+  },
+  [CACHE_KEYS.about],
+  { tags: [CACHE_TAGS.about], revalidate: 3600 },
+);
+
 const getCachedSiteSettings = unstable_cache(
   async (): Promise<SiteSettings> => {
     try {
@@ -345,6 +366,10 @@ export async function getFaqs(): Promise<PublicFaq[]> {
 
 export async function getHomePageContent(): Promise<HomePageContent> {
   return getCachedHomePageContent();
+}
+
+export async function getAboutPageContent(): Promise<AboutPageContent> {
+  return getCachedAboutPageContent();
 }
 
 export async function getSiteSettings(): Promise<SiteSettings> {

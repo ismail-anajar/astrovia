@@ -60,6 +60,7 @@ export const ModelName = {
   PortfolioProject: 'PortfolioProject',
   Faq: 'Faq',
   HomePageContent: 'HomePageContent',
+  AboutPageContent: 'AboutPageContent',
   SiteSettings: 'SiteSettings',
   Inquiry: 'Inquiry'
 } as const
@@ -235,6 +236,33 @@ export const HomePageContentScalarFieldEnum = {
 } as const
 
 export type HomePageContentScalarFieldEnum = (typeof HomePageContentScalarFieldEnum)[keyof typeof HomePageContentScalarFieldEnum]
+
+
+export const AboutPageContentScalarFieldEnum = {
+  id: 'id',
+  heroTitle: 'heroTitle',
+  heroLede: 'heroLede',
+  workImages: 'workImages',
+  approachEyebrow: 'approachEyebrow',
+  approachTitle: 'approachTitle',
+  approachDescription: 'approachDescription',
+  approachFeatures: 'approachFeatures',
+  approachCapabilities: 'approachCapabilities',
+  teamEyebrow: 'teamEyebrow',
+  teamTitle: 'teamTitle',
+  teamCtaLabel: 'teamCtaLabel',
+  teamCtaHref: 'teamCtaHref',
+  teamImages: 'teamImages',
+  historyTitle: 'historyTitle',
+  historyTitleMobile: 'historyTitleMobile',
+  historyCtaLabel: 'historyCtaLabel',
+  historyCtaHref: 'historyCtaHref',
+  historyImages: 'historyImages',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AboutPageContentScalarFieldEnum = (typeof AboutPageContentScalarFieldEnum)[keyof typeof AboutPageContentScalarFieldEnum]
 
 
 export const SiteSettingsScalarFieldEnum = {

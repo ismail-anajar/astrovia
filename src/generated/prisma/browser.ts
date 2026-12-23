@@ -63,6 +63,11 @@ export type Faq = Prisma.FaqModel
  */
 export type HomePageContent = Prisma.HomePageContentModel
 /**
+ * Model AboutPageContent
+ * 
+ */
+export type AboutPageContent = Prisma.AboutPageContentModel
+/**
  * Model SiteSettings
  * 
  */

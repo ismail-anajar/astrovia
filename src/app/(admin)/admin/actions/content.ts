@@ -257,6 +257,46 @@ const homePageSchema = z.object({
     .max(300),
 });
 
+const aboutImageSchema = z.object({
+  src: z.string().trim().min(1, "Image is required").max(600),
+  alt: z.string().trim().max(200),
+});
+
+const aboutFeatureSchema = z.object({
+  title: z.string().trim().min(1, "Title is required").max(140),
+  description: z.string().trim().min(1, "Description is required").max(1000),
+  image: z.string().trim().min(1, "Image is required").max(600),
+});
+
+const aboutPageSchema = z.object({
+  heroTitle: z.string().trim().min(1, "Hero title is required").max(200),
+  heroLede: z.string().trim().min(1, "Hero description is required").max(600),
+  approachEyebrow: z
+    .string()
+    .trim()
+    .min(1, "Eyebrow label is required")
+    .max(100),
+  approachTitle: z.string().trim().min(1, "Section title is required").max(200),
+  approachDescription: z
+    .string()
+    .trim()
+    .min(1, "Section description is required")
+    .max(1000),
+  approachCapabilitiesText: z.string().max(2000),
+  teamEyebrow: z.string().trim().min(1, "Eyebrow label is required").max(100),
+  teamTitle: z.string().trim().min(1, "Section title is required").max(200),
+  teamCtaLabel: z.string().trim().min(1, "Button label is required").max(100),
+  teamCtaHref: z.string().trim().min(1, "Button link is required").max(300),
+  historyTitle: z.string().trim().min(1, "History title is required").max(300),
+  historyTitleMobile: z
+    .string()
+    .trim()
+    .min(1, "Mobile history title is required")
+    .max(100),
+  historyCtaLabel: z.string().trim().min(1, "Button label is required").max(100),
+  historyCtaHref: z.string().trim().min(1, "Button link is required").max(300),
+});
+
 const footerLinkSchema = z.object({
   label: z.string().trim().min(1, "Label is required").max(100),
   href: z.string().trim().min(1, "Link is required").max(300),
@@ -1055,6 +1095,131 @@ export async function reorderFaqs(ids: number[]): Promise<ReorderResult> {
     revalidatePath("/faq");
   }
   return result;
+}
+
+export async function saveAboutPageContent(
+  _state: AdminFormState,
+  formData: FormData,
+): Promise<AdminFormState> {
+  await requireAdmin();
+
+  const parsed = aboutPageSchema.safeParse({
+    heroTitle: text(formData, "heroTitle"),
+    heroLede: text(formData, "heroLede"),
+    approachEyebrow: text(formData, "approachEyebrow"),
+    approachTitle: text(formData, "approachTitle"),
+    approachDescription: text(formData, "approachDescription"),
+    approachCapabilitiesText: text(formData, "approachCapabilitiesText"),
+    teamEyebrow: text(formData, "teamEyebrow"),
+    teamTitle: text(formData, "teamTitle"),
+    teamCtaLabel: text(formData, "teamCtaLabel"),
+    teamCtaHref: text(formData, "teamCtaHref"),
+    historyTitle: text(formData, "historyTitle"),
+    historyTitleMobile: text(formData, "historyTitleMobile"),
+    historyCtaLabel: text(formData, "historyCtaLabel"),
+    historyCtaHref: text(formData, "historyCtaHref"),
+  });
+
+  if (!parsed.success) {
+    return {
+      status: "error",
+      message: "Please check the highlighted fields.",
+      fieldErrors: parsed.error.flatten().fieldErrors,
+    };
+  }
+
+  const workImages = parseJsonArray(
+    text(formData, "workImagesText"),
+    aboutImageSchema,
+  );
+  const approachFeatures = parseJsonArray(
+    text(formData, "approachFeaturesText"),
+    aboutFeatureSchema,
+  );
+  const teamImages = parseJsonArray(
+    text(formData, "teamImagesText"),
+    aboutImageSchema,
+  );
+  const historyImages = parseJsonArray(
+    text(formData, "historyImagesText"),
+    aboutImageSchema,
+  );
+
+  if (
+    !workImages ||
+    !approachFeatures ||
+    !teamImages ||
+    !historyImages
+  ) {
+    return {
+      status: "error",
+      message:
+        "Check the image lists and feature cards. Every image needs a photo, and feature cards also need a title and description.",
+      fieldErrors: {
+        ...(workImages ? {} : { workImagesText: ["Invalid image list."] }),
+        ...(approachFeatures
+          ? {}
+          : { approachFeaturesText: ["Invalid feature data."] }),
+        ...(teamImages ? {} : { teamImagesText: ["Invalid image list."] }),
+        ...(historyImages
+          ? {}
+          : { historyImagesText: ["Invalid image list."] }),
+      },
+    };
+  }
+
+  const approachCapabilities = Array.from(
+    new Set(
+      parsed.data.approachCapabilitiesText
+        .split(/\r?\n|,/)
+        .map((value) => value.trim())
+        .filter(Boolean),
+    ),
+  ).slice(0, 12);
+
+  const data = {
+    heroTitle: parsed.data.heroTitle,
+    heroLede: parsed.data.heroLede,
+    workImages: workImages.slice(0, 12) as unknown as Prisma.InputJsonValue,
+    approachEyebrow: parsed.data.approachEyebrow,
+    approachTitle: parsed.data.approachTitle,
+    approachDescription: parsed.data.approachDescription,
+    approachFeatures:
+      approachFeatures.slice(0, 4) as unknown as Prisma.InputJsonValue,
+    approachCapabilities:
+      approachCapabilities as unknown as Prisma.InputJsonValue,
+    teamEyebrow: parsed.data.teamEyebrow,
+    teamTitle: parsed.data.teamTitle,
+    teamCtaLabel: parsed.data.teamCtaLabel,
+    teamCtaHref: parsed.data.teamCtaHref,
+    teamImages: teamImages.slice(0, 12) as unknown as Prisma.InputJsonValue,
+    historyTitle: parsed.data.historyTitle,
+    historyTitleMobile: parsed.data.historyTitleMobile,
+    historyCtaLabel: parsed.data.historyCtaLabel,
+    historyCtaHref: parsed.data.historyCtaHref,
+    historyImages:
+      historyImages.slice(0, 8) as unknown as Prisma.InputJsonValue,
+  };
+
+  try {
+    await prisma.aboutPageContent.upsert({
+      where: { id: 1 },
+      create: { id: 1, ...data },
+      update: data,
+    });
+  } catch (error) {
+    console.error("saveAboutPageContent", error);
+    return {
+      status: "error",
+      message:
+        "The about page could not be saved. Check the database connection and try again.",
+    };
+  }
+
+  revalidateContent(CACHE_TAGS.about);
+  revalidatePath("/about-us");
+  revalidatePath("/admin/about-page");
+  redirect("/admin/about-page?saved=1");
 }
 
 export async function saveHomePageContent(

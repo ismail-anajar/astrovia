@@ -10,6 +10,7 @@ import {
   HomeIcon,
   ImagesIcon,
   InboxIcon,
+  InfoIcon,
   LayoutDashboardIcon,
   Share2Icon,
   UsersIcon,
@@ -34,6 +35,7 @@ import UserMenu from "@/components/admin/UserMenu";
 const navItems = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboardIcon },
   { href: "/admin/home-page", label: "Home page", icon: HomeIcon },
+  { href: "/admin/about-page", label: "About page", icon: InfoIcon },
   { href: "/admin/footer", label: "Footer & social", icon: Share2Icon },
   { href: "/admin/services", label: "Services", icon: BriefcaseBusinessIcon },
   { href: "/admin/team", label: "Team", icon: UsersIcon },

@@ -4,6 +4,7 @@ export const CACHE_TAGS = {
   portfolio: "portfolio",
   faqs: "faqs",
   home: "home-page",
+  about: "about-page",
   settings: "site-settings",
 } as const;
 
@@ -13,5 +14,6 @@ export const CACHE_KEYS = {
   portfolio: "public-portfolio",
   faqs: "public-faqs",
   home: "public-home-page-v1",
+  about: "public-about-page-v1",
   settings: "public-site-settings-v1",
 } as const;

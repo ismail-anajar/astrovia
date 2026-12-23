@@ -52,6 +52,38 @@ export type HomePageContent = {
   portfolioCtaHref: string;
 };
 
+export type AboutPageImage = {
+  src: string;
+  alt: string;
+};
+
+export type AboutPageFeature = {
+  title: string;
+  description: string;
+  image: string;
+};
+
+export type AboutPageContent = {
+  heroTitle: string;
+  heroLede: string;
+  workImages: AboutPageImage[];
+  approachEyebrow: string;
+  approachTitle: string;
+  approachDescription: string;
+  approachFeatures: AboutPageFeature[];
+  approachCapabilities: string[];
+  teamEyebrow: string;
+  teamTitle: string;
+  teamCtaLabel: string;
+  teamCtaHref: string;
+  teamImages: AboutPageImage[];
+  historyTitle: string;
+  historyTitleMobile: string;
+  historyCtaLabel: string;
+  historyCtaHref: string;
+  historyImages: AboutPageImage[];
+};
+
 export type SiteSettings = {
   footerTagline: string;
   footerEmail: string;

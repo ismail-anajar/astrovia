@@ -406,6 +406,7 @@ export const ModelName = {
   PortfolioProject: 'PortfolioProject',
   Faq: 'Faq',
   HomePageContent: 'HomePageContent',
+  AboutPageContent: 'AboutPageContent',
   SiteSettings: 'SiteSettings',
   Inquiry: 'Inquiry'
 } as const
@@ -423,7 +424,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "adminUser" | "adminSession" | "adminLoginCode" | "service" | "servicesPageContent" | "teamMember" | "portfolioProject" | "faq" | "homePageContent" | "siteSettings" | "inquiry"
+    modelProps: "adminUser" | "adminSession" | "adminLoginCode" | "service" | "servicesPageContent" | "teamMember" | "portfolioProject" | "faq" | "homePageContent" | "aboutPageContent" | "siteSettings" | "inquiry"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1093,6 +1094,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    AboutPageContent: {
+      payload: Prisma.$AboutPageContentPayload<ExtArgs>
+      fields: Prisma.AboutPageContentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AboutPageContentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AboutPageContentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AboutPageContentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AboutPageContentPayload>
+        }
+        findFirst: {
+          args: Prisma.AboutPageContentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AboutPageContentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AboutPageContentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AboutPageContentPayload>
+        }
+        findMany: {
+          args: Prisma.AboutPageContentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AboutPageContentPayload>[]
+        }
+        create: {
+          args: Prisma.AboutPageContentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AboutPageContentPayload>
+        }
+        createMany: {
+          args: Prisma.AboutPageContentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AboutPageContentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AboutPageContentPayload>[]
+        }
+        delete: {
+          args: Prisma.AboutPageContentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AboutPageContentPayload>
+        }
+        update: {
+          args: Prisma.AboutPageContentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AboutPageContentPayload>
+        }
+        deleteMany: {
+          args: Prisma.AboutPageContentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AboutPageContentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AboutPageContentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AboutPageContentPayload>[]
+        }
+        upsert: {
+          args: Prisma.AboutPageContentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AboutPageContentPayload>
+        }
+        aggregate: {
+          args: Prisma.AboutPageContentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAboutPageContent>
+        }
+        groupBy: {
+          args: Prisma.AboutPageContentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AboutPageContentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AboutPageContentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AboutPageContentCountAggregateOutputType> | number
+        }
+      }
+    }
     SiteSettings: {
       payload: Prisma.$SiteSettingsPayload<ExtArgs>
       fields: Prisma.SiteSettingsFieldRefs
@@ -1435,6 +1510,33 @@ export const HomePageContentScalarFieldEnum = {
 } as const
 
 export type HomePageContentScalarFieldEnum = (typeof HomePageContentScalarFieldEnum)[keyof typeof HomePageContentScalarFieldEnum]
+
+
+export const AboutPageContentScalarFieldEnum = {
+  id: 'id',
+  heroTitle: 'heroTitle',
+  heroLede: 'heroLede',
+  workImages: 'workImages',
+  approachEyebrow: 'approachEyebrow',
+  approachTitle: 'approachTitle',
+  approachDescription: 'approachDescription',
+  approachFeatures: 'approachFeatures',
+  approachCapabilities: 'approachCapabilities',
+  teamEyebrow: 'teamEyebrow',
+  teamTitle: 'teamTitle',
+  teamCtaLabel: 'teamCtaLabel',
+  teamCtaHref: 'teamCtaHref',
+  teamImages: 'teamImages',
+  historyTitle: 'historyTitle',
+  historyTitleMobile: 'historyTitleMobile',
+  historyCtaLabel: 'historyCtaLabel',
+  historyCtaHref: 'historyCtaHref',
+  historyImages: 'historyImages',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AboutPageContentScalarFieldEnum = (typeof AboutPageContentScalarFieldEnum)[keyof typeof AboutPageContentScalarFieldEnum]
 
 
 export const SiteSettingsScalarFieldEnum = {
@@ -1781,6 +1883,7 @@ export type GlobalOmitConfig = {
   portfolioProject?: Prisma.PortfolioProjectOmit
   faq?: Prisma.FaqOmit
   homePageContent?: Prisma.HomePageContentOmit
+  aboutPageContent?: Prisma.AboutPageContentOmit
   siteSettings?: Prisma.SiteSettingsOmit
   inquiry?: Prisma.InquiryOmit
 }

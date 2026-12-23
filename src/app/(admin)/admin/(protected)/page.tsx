@@ -7,6 +7,7 @@ import {
   HomeIcon,
   ImagesIcon,
   InboxIcon,
+  InfoIcon,
   PlusIcon,
   Share2Icon,
   UsersIcon,
@@ -281,6 +282,14 @@ export default async function AdminDashboardPage() {
             >
               <HomeIcon />
               Edit home page
+            </Button>
+            <Button
+              variant="outline"
+              className="justify-start"
+              render={<Link href="/admin/about-page" />}
+            >
+              <InfoIcon />
+              Edit about page
             </Button>
             <Button
               variant="outline"

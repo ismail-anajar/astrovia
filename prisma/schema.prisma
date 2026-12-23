@@ -162,6 +162,30 @@ model HomePageContent {
   updatedAt          DateTime @updatedAt
 }
 
+model AboutPageContent {
+  id                  Int      @id @default(1)
+  heroTitle           String
+  heroLede            String
+  workImages          Json
+  approachEyebrow     String
+  approachTitle       String
+  approachDescription String
+  approachFeatures    Json
+  approachCapabilities Json
+  teamEyebrow         String
+  teamTitle           String
+  teamCtaLabel        String
+  teamCtaHref         String
+  teamImages          Json
+  historyTitle        String
+  historyTitleMobile  String
+  historyCtaLabel     String
+  historyCtaHref      String
+  historyImages       Json
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}
+
 model SiteSettings {
   id                Int      @id @default(1)
   footerTagline     String
