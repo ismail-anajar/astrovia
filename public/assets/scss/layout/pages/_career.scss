@@ -9,7 +9,7 @@
         font-size: 120px;
         line-height: 1;
         color: var(--tp-common-black);
-        letter-spacing: -4.8px;
+        letter-spacing: normal;
         font-family: var(--tp-ff-sequel-semi-bold);
         @media #{$xl} {
             font-size: 100px;
@@ -19,11 +19,11 @@
         }
         @media #{$md} {
             font-size: 70px;
-            letter-spacing: -1.8px;
+            letter-spacing: normal;
         }
         @media #{$sm,$xs} {
             font-size: 52px;
-            letter-spacing: -1.8px;
+            letter-spacing: normal;
         }
         & br{
             @media #{$sm,$xs} {
@@ -69,14 +69,14 @@
                 color: var(--tp-common-black);
                 font-size: 18px;
                 font-weight: 400;
-                letter-spacing: -0.18px;
+                letter-spacing: normal;
             }
         }
         &-title-name{
             font-size: 30px;
             font-weight: 600;
             color: var(--tp-common-black);
-            letter-spacing: -0.3px;
+            letter-spacing: normal;
             font-family: var(--tp-ff-inter);
         }
         &-role{
@@ -85,7 +85,7 @@
                 font-size: 18px;
                 font-weight: 400;
                 display: inline-block;
-                letter-spacing: -0.18px;
+                letter-spacing: normal;
             }
         }
         &-type{
@@ -94,7 +94,7 @@
                 color: var(--tp-common-black);
                 font-weight: 400;
                 display: inline-block;
-                letter-spacing: -0.18px;
+                letter-spacing: normal;
             }
         }
     }
@@ -135,7 +135,7 @@
             padding-left: 12px;
             display: inline-block;
             margin-bottom: 10px;
-            letter-spacing: -0.18px;
+            letter-spacing: normal;
             text-transform: uppercase;
             &::before{
                 position: absolute;
@@ -154,7 +154,7 @@
             line-height: 1;
             color: var(--tp-common-black);
             margin-bottom: 30px;
-            letter-spacing: -2.4px;
+            letter-spacing: normal;
             @media #{$lg,$md,$sm,$xs} {
                 font-size: 60px;
             }
@@ -164,7 +164,7 @@
             font-size: 34px;
             font-weight: 700;
             margin-bottom: 15px;
-            letter-spacing: -0.68px;
+            letter-spacing: normal;
             font-family: var(--tp-ff-inter);
         }
         &-info{
@@ -186,7 +186,7 @@
                     font-size: 16px;
                     font-weight: 500;
                     color: var(--tp-common-black);
-                    letter-spacing: -0.16px;
+                    letter-spacing: normal;
                 }
             }
         }
@@ -229,7 +229,7 @@
                 font-size: 26px;
                 font-weight: 500;
                 color: var(--tp-common-black);
-                letter-spacing: -0.52px;
+                letter-spacing: normal;
                 @media #{$lg,$sm,$xs} {
                     font-size: 24px;
                 }
@@ -278,7 +278,7 @@
                         font-size: 18px;
                         font-weight: 500;
                         color: var(--tp-common-black);
-                        letter-spacing: -0.36px;
+                        letter-spacing: normal;
                         @media #{$lg,$sm,$xs} {
                             font-size: 16px;
                         }
@@ -294,7 +294,7 @@
                     padding: 17px 30px;
                     border-radius: 200px;
                     display: inline-block;
-                    letter-spacing: -0.2px;
+                    letter-spacing: normal;
                     background: var(--tp-theme-primary);
                     color: var(--tp-common-white);
                     @media #{$lg,$xs} {
@@ -339,7 +339,7 @@
         font-weight: 600;
         font-size: 42px;
         line-height: 1;
-        letter-spacing: -0.02em;
+        letter-spacing: normal;
         color: var(--tp-common-black);
     }
     &-form{
@@ -361,7 +361,7 @@
         & span{
             font-weight: 500;
             font-size: 16px;
-            letter-spacing: -0.02em;
+            letter-spacing: normal;
             color: var(--tp-common-black);
             display: block;
             margin-bottom: 10px;
@@ -461,7 +461,7 @@
             font-size: 20px;
             font-weight: 600;
             color: var(--tp-common-black);
-            letter-spacing: -0.4px;
+            letter-spacing: normal;
             font-family: var(--tp-ff-inter);
             @media #{$lg,$sm,$md} {
                 font-size: 18px;

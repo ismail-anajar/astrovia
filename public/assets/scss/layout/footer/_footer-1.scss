@@ -11,12 +11,12 @@
   }
   &-subtitle {
     font-size: 20px;
-    letter-spacing: -0.02em;
+    letter-spacing: normal;
   }
   &-dec {
     font-weight: 500;
     font-size: 16px;
-    letter-spacing: -0.02em;
+    letter-spacing: normal;
     text-align: center;
     color: var(--tp-common-black);
   }
@@ -27,7 +27,7 @@
   }
   &-email {
     font-size: 52px;
-    letter-spacing: -0.02em;
+    letter-spacing: normal;
     @media #{$xxl,$xl,$lg,$md,$sm,$xs} {
       font-size: 30px;
     }
@@ -64,7 +64,7 @@
   }
   &-bigtext {
     font-size: 180px;
-    letter-spacing: -0.02em;
+    letter-spacing: normal;
     line-height: 1;
     @media #{$xxl} {
       font-size: 150px;
@@ -97,7 +97,7 @@
       & a {
         font-weight: 500;
         font-size: 14px;
-        letter-spacing: -0.02em;
+        letter-spacing: normal;
         color: var(--tp-common-black);
         border: 1px solid rgba(38, 38, 38, 0.1);
         border-radius: 50px;
@@ -123,7 +123,7 @@
     font-weight: 380;
     font-size: 210px;
     line-height: 71%;
-    letter-spacing: -0.02em;
+    letter-spacing: normal;
     text-transform: uppercase;
   }
   &-subtitle {
@@ -174,7 +174,7 @@
           & a {
             font-weight: 500;
             font-size: 14px;
-            letter-spacing: -0.02em;
+            letter-spacing: normal;
             text-transform: uppercase;
             line-height: 1;
             color: var(--tp-common-black);
@@ -197,7 +197,7 @@
   }
   &-copyright {
     font-size: 16px;
-    letter-spacing: -0.02em;
+    letter-spacing: normal;
     & a {
       @include bgborder(currentColor, 0, 0);
       @include tp-transition(all 0.4s ease);
@@ -275,7 +275,7 @@
   }
   &-bigtitle {
     font-size: 300px;
-    letter-spacing: -0.02em;
+    letter-spacing: normal;
     line-height: 0.9;
     @media #{$x4l} {
       font-size: 285px;
@@ -364,7 +364,7 @@
   &-phone {
     font-weight: 500;
     font-size: 16px;
-    letter-spacing: -0.02em;
+    letter-spacing: normal;
     color: var(--tp-common-white);
     display: block;
     &:hover {
@@ -383,7 +383,7 @@
   &-bigtext {
     font-size: 485px;
     line-height: 0.5;
-    letter-spacing: -0.02em;
+    letter-spacing: normal;
     color: rgb(255 255 255 / 7%);
     padding-top: 68px;
     @media #{$x4l} {
@@ -506,7 +506,7 @@
   }
   &-bigtext {
     font-size: 360px;
-    letter-spacing: -0.03em;
+    letter-spacing: normal;
     line-height: 0.8;
     @media #{$x4l} {
       font-size: 340px;

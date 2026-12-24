@@ -20,7 +20,7 @@
     &-text{
         font-weight: 600;
         font-size: 28px;
-        letter-spacing: -0.04em;
+        letter-spacing: normal;
         color: var(--tp-common-black);
         @media #{$xl}{
             font-size: 24px;

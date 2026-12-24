@@ -15,7 +15,7 @@
     &-ratings{
         font-weight: 700;
         font-size: 62px;
-        letter-spacing: -0.03em;
+        letter-spacing: normal;
         color: var(--tp-common-white);
         display: flex;
         align-items: flex-start;
@@ -41,7 +41,7 @@
         font-weight: 600;
         font-size: 30px;
         line-height: 143%;
-        letter-spacing: -0.02em;
+        letter-spacing: normal;
         color: var(--tp-common-white);
         @media #{$xl,$lg,$md,$sm,$xs}{
             font-size: 26px;
@@ -51,7 +51,7 @@
         &-name{
             & b{
                 font-size: 18px;
-                letter-spacing: -0.01em;
+                letter-spacing: normal;
                 color: var(--tp-common-white);
             }
             & span{
@@ -127,7 +127,7 @@
     &-comment{
         font-size: 62px;
         line-height: 116%;
-        letter-spacing: -0.04em;
+        letter-spacing: normal;
         @media #{$xl,$lg}{
             font-size: 48px;
         }
@@ -140,7 +140,7 @@
     }
     &-name{
         font-size: 24px;
-        letter-spacing: -0.02em;
+        letter-spacing: normal;
         color: rgba(30, 30, 30, 0.6);
     }
     &-brand{
@@ -203,7 +203,7 @@
         &-title{
             font-size: 92px;
             line-height: 111%;
-            letter-spacing: -0.02em;
+            letter-spacing: normal;
             color: rgba(27, 23, 15, 0.1);
             & span{
                 transform: translateY(-14px);

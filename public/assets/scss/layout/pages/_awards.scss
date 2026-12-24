@@ -14,7 +14,7 @@
         }
         & span{
             font-weight: 600;
-            letter-spacing: -0.03em;
+            letter-spacing: normal;
             color: var(--tp-common-black);
         }
         & .count{
@@ -25,7 +25,7 @@
     }
     &-right{
         font-weight: 600;
-        letter-spacing: -0.03em;
+        letter-spacing: normal;
         color: var(--tp-common-black);
         transition: all .4s ease;
         @media #{$xs}{
@@ -128,7 +128,7 @@
 .mg-awards{
     &-title{
         font-size: 172px;
-        letter-spacing: -0.03em;
+        letter-spacing: normal;
         @media #{$xxl,$xl}{
             font-size: 140px;
         }
@@ -178,7 +178,7 @@
                     width: 740px;
                     font-size: 24px;
                     font-family: var(--tp-ff-sequel-medium);
-                    letter-spacing: -0.03em;
+                    letter-spacing: normal;
                     text-transform: capitalize;
                     font-weight: inherit;
                     color: var(--tp-common-black);

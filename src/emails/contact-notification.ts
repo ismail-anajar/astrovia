@@ -177,7 +177,7 @@ export const buildContactEmail = (values: ContactFormValues): ContactEmail => {
                         <td style="padding: 0 4px 16px;">
                             <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
                                 <tr>
-                                    <td style="font-size: 19px; font-weight: 800; letter-spacing: -0.02em; color: #1e1e1e;">
+                                    <td style="font-size: 19px; font-weight: 800; letter-spacing: normal; color: #1e1e1e;">
                                         ASTROVIA<span style="color: #fa2837;">.</span>
                                     </td>
                                     <td align="right" style="font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #9a968f;">
@@ -196,7 +196,7 @@ export const buildContactEmail = (values: ContactFormValues): ContactEmail => {
                                             <tr>
                                                 <td valign="top">
                                                     <p style="margin: 0 0 16px; font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #fa2837;">New project inquiry</p>
-                                                    <h1 class="hero-title" style="margin: 0; font-size: 32px; line-height: 1.15; letter-spacing: -0.02em; color: #ffffff;">Let's make something bold.</h1>
+                                                    <h1 class="hero-title" style="margin: 0; font-size: 32px; line-height: 1.15; letter-spacing: normal; color: #ffffff;">Let's make something bold.</h1>
                                                 </td>
                                                 <td width="60" valign="top" align="right">
                                                     <div style="width: 52px; height: 52px; border-radius: 50%; background-color: #fa2837; color: #ffffff; font-size: 18px; font-weight: 700; line-height: 52px; text-align: center;">${escapeHtml(initials)}</div>

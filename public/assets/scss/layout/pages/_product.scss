@@ -7,12 +7,12 @@
 .shop-product{
     &-title{
         font-size: 24px;
-        letter-spacing: -0.02em;
+        letter-spacing: normal;
     }
     &-cetagory{
         font-weight: 500;
         font-size: 14px;
-        letter-spacing: -0.01em;
+        letter-spacing: normal;
         line-height: 1.2;
     }
     &-thumb{
@@ -52,7 +52,7 @@
         &-price{
             font-weight: 500;
             font-size: 24px;
-            letter-spacing: -0.02em;
+            letter-spacing: normal;
             color: var(--tp-common-black);
         }
     }
@@ -76,7 +76,7 @@
         & span{
             font-weight: 600;
             font-size: 16px;
-            letter-spacing: -0.02em;
+            letter-spacing: normal;
             color: var(--tp-common-white);
             border-radius: 60px;
             display: flex;
@@ -89,7 +89,7 @@
     }
     &-bigtext{
         font-size: 470px;
-        letter-spacing: -0.04em;
+        letter-spacing: normal;
         margin-left: -20px;
         line-height: .8;
         @media #{$x4l}{
@@ -264,7 +264,7 @@
       font-size: 24px;
       font-weight: 600;
       color: var(--tp-common-black);
-      letter-spacing: -0.02em;
+      letter-spacing: normal;
       &.new-price{
         color: var(--tp-common-black);
       }

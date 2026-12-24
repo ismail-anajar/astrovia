@@ -7,7 +7,7 @@
   &-title {
     font-size: 120px;
     line-height: 1.1;
-    letter-spacing: -0.02em;
+    letter-spacing: normal;
     text-transform: uppercase;
     transition: all 0.5s ease;
     @include bgborder(currentColor, 0, 0);
@@ -112,7 +112,7 @@
         & a {
           font-family: var(--tp-ff-sequel-medium);
           font-size: 28px;
-          letter-spacing: -0.02em;
+          letter-spacing: normal;
           color: var(--tp-common-black);
           display: flex;
           justify-content: space-between;
@@ -152,11 +152,11 @@
   &-title {
     font-weight: 600;
     font-size: 28px;
-    letter-spacing: -0.03em;
+    letter-spacing: normal;
   }
   &-dec {
     line-height: 150%;
-    letter-spacing: -0.04em;
+    letter-spacing: normal;
     @media #{$lg,$md,$sm,$xs} {
       & br {
         display: none;
@@ -187,7 +187,7 @@
       color: var(--tp-common-black);
       gap: 0;
       text-transform: none;
-      letter-spacing: -0.02em;
+      letter-spacing: normal;
       & span {
         padding-right: 3px;
       }
@@ -246,7 +246,7 @@
   &-2 {
     &-title {
       font-size: 200px;
-      letter-spacing: -0.02em;
+      letter-spacing: normal;
       line-height: 0.97;
       @media #{$xl} {
         font-size: 170px;
@@ -276,7 +276,7 @@
       & .about-me-resume-title {
         font-size: 92px;
         line-height: 104%;
-        letter-spacing: -0.02em;
+        letter-spacing: normal;
         @media #{$lg,$md,$sm,$xs} {
           font-size: 70px;
         }
@@ -289,7 +289,7 @@
       & .about-me-resume-dec p {
         font-size: 18px;
         line-height: 167%;
-        letter-spacing: -0.02em;
+        letter-spacing: normal;
         margin-right: 95px;
         @media #{$lg,$md,$sm,$xs} {
           margin-right: 0;
@@ -311,7 +311,7 @@
         }
         & span {
           font-size: 18px;
-          letter-spacing: -0.02em;
+          letter-spacing: normal;
           color: var(--tp-common-black);
           position: relative;
           padding-left: 16px;
@@ -341,7 +341,7 @@
         & h2 {
           font-size: 92px;
           line-height: 98%;
-          letter-spacing: -0.03em;
+          letter-spacing: normal;
           @media #{$xl,$lg,$md,$sm,$xs} {
             font-size: 70px;
           }
@@ -379,7 +379,7 @@
     &-title {
       font-size: 24px;
       line-height: 142%;
-      letter-spacing: -0.03em;
+      letter-spacing: normal;
     }
     &-content {
       @media #{$xl,$lg,$md,$sm,$xs} {
@@ -417,7 +417,7 @@
         font-size: 28px;
         font-family: var(--tp-ff-sequel-medium);
         font-weight: inherit;
-        letter-spacing: -0.02em;
+        letter-spacing: normal;
         display: flex;
         @media #{$xs} {
           font-size: 22px;
@@ -505,7 +505,7 @@
         margin-bottom: 0;
         font-size: 92px;
         line-height: 0.98;
-        letter-spacing: -0.04em;
+        letter-spacing: normal;
         text-wrap: balance;
 
         @media #{$xl} {
@@ -536,7 +536,7 @@
       font-weight: 500;
       font-size: 19px;
       line-height: 1.65;
-      letter-spacing: -0.02em;
+      letter-spacing: normal;
       color: var(--tp-grey-1);
 
       @media #{$sm,$xs} {
@@ -741,7 +741,7 @@
       font-family: var(--tp-ff-sequel-bold-head);
       font-size: 74px;
       line-height: 0.9;
-      letter-spacing: -0.02em;
+      letter-spacing: normal;
       color: transparent;
       -webkit-text-stroke: 1.5px rgba(30, 30, 30, 0.24);
       transition:
@@ -798,7 +798,7 @@
       font-family: var(--tp-ff-sequel-roman);
       font-size: 24px;
       line-height: 1.2;
-      letter-spacing: -0.02em;
+      letter-spacing: normal;
       color: var(--tp-common-black);
 
       @media #{$xl} {
@@ -902,7 +902,7 @@
       margin-bottom: 14px;
       font-size: 28px;
       line-height: 1.15;
-      letter-spacing: -0.03em;
+      letter-spacing: normal;
 
       @media #{$xs} {
         font-size: 25px;
@@ -926,7 +926,7 @@
         max-width: 220px;
         font-size: 22px;
         line-height: 1.25;
-        letter-spacing: -0.03em;
+        letter-spacing: normal;
         color: var(--tp-common-black);
       }
 
@@ -1033,7 +1033,7 @@
       margin-bottom: 24px;
       font-size: 64px;
       line-height: 1.06;
-      letter-spacing: -0.035em;
+      letter-spacing: normal;
       color: var(--tp-common-white);
 
       @media #{$xl} {
@@ -1108,7 +1108,7 @@
       font-family: var(--tp-ff-sequel-bold-head);
       font-size: 96px;
       line-height: 0.98;
-      letter-spacing: -0.04em;
+      letter-spacing: normal;
       color: var(--tp-common-white);
 
       @media #{$xl} {

@@ -51,7 +51,7 @@
         font-size: 20px;
         line-height: 1.4;
         margin-bottom: 5px;
-        letter-spacing: -0.01em;
+        letter-spacing: normal;
         color: var(--tp-common-black);
         font-family: var(--tp-ff-inter);
         @media #{$xl,$lg,$md,$xs}{

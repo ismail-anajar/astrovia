@@ -41,7 +41,7 @@
     &-title{
         font-size: 38px;
         line-height: 113%;
-        letter-spacing: -0.02em;
+        letter-spacing: normal;
         @media #{$xl,$lg,$md,$sm,$xs}{
             & br{
                 display: none;
@@ -150,7 +150,7 @@
             font-size: 30px;
             line-height: 1.1;
             margin-bottom: 15px;
-            letter-spacing: -0.04em;
+            letter-spacing: normal;
             color: var(--tp-common-black);
         }
         &-box{
@@ -183,7 +183,7 @@
                 font-size: 16px;
                 line-height: 1;
                 margin-bottom: 0;
-                letter-spacing: -0.01em;
+                letter-spacing: normal;
                 color: var(--tp-common-black);
                 font-family: var(--tp-ff-inter);
             }
@@ -367,7 +367,7 @@
         & p{
             font-size: 42px;
             line-height: 124%;
-            letter-spacing: -0.03em;
+            letter-spacing: normal;
             color: var(--tp-common-black);
             font-family: var(--tp-ff-sequel-semi-bold);
             @media #{$xl}{
@@ -577,7 +577,7 @@
             letter-spacing: inherit;
             line-height: 1.3;
             font-weight: 700;
-            letter-spacing: -0.01em;
+            letter-spacing: normal;
             transition: all .4s ease;
             font-family: var(--tp-ff-inter);
         }
@@ -606,7 +606,7 @@
             font-weight: 600;
             font-size: 30px;
             line-height: 1;
-            letter-spacing: -0.04em;
+            letter-spacing: normal;
             color: var(--tp-common-black);
             font-family: var(--tp-ff-inter);
         }

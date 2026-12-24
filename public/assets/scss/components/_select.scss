@@ -18,7 +18,7 @@
             font-size: 17px;
             font-weight: 500;
             line-height: 1;
-            letter-spacing: -0.17px;
+            letter-spacing: normal;
             color: rgba(255, 255, 255, 0.70);
         }
     }
@@ -53,7 +53,7 @@
             &.selected{
                 font-size: 17px;
                 font-weight: 500;
-                letter-spacing: -0.17px;
+                letter-spacing: normal;
                 color: rgba(255, 255, 255, 0.70);
             }
         }

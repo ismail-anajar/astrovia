@@ -129,7 +129,7 @@
     &-title{
         font-size: 40px;
         line-height: 1;
-        letter-spacing: -0.8px;
+        letter-spacing: normal;
         font-weight: 500;
         margin-bottom: 15px;
         color: var(--tp-common-black);
@@ -293,7 +293,7 @@ $left-close-delay: 0.6s;
                             font-size: 56px;
                             padding: 0;
                             line-height: 1.15;
-                            letter-spacing: -0.04em;
+                            letter-spacing: normal;
                             color: var(--tp-common-black);
                             font-family: var(--tp-ff-sequel-semi-bold);
                             @include tp-transform(translateY(-300px));
@@ -344,7 +344,7 @@ $left-close-delay: 0.6s;
                                     line-height: 1;
                                     transition: 0.3s;
                                     color: #717172;
-                                    letter-spacing: -0.02em;
+                                    letter-spacing: normal;
                                     font-family: var(--tp-ff-sequel-semi-bold);
                                     &:hover{
                                         background-color: initial;
@@ -371,7 +371,7 @@ $left-close-delay: 0.6s;
                                     line-height: 1;
                                     transition: 0.3s;
                                     color: #717172;
-                                    letter-spacing: -0.02em;
+                                    letter-spacing: normal;
                                     font-family: var(--tp-ff-sequel-semi-bold);
                                     &:hover{
                                         background-color: initial;

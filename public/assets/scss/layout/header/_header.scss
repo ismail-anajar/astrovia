@@ -87,7 +87,7 @@
         &-content{
             font-size: 110px;
             line-height: 1;
-            letter-spacing: -0.03em;
+            letter-spacing: normal;
             text-transform: uppercase;
             @media #{$xxl}{
                 font-size: 100px;

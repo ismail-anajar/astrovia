@@ -10,7 +10,7 @@
     &-subtitle{
         font-weight: 600;
         font-size: 24px;
-        letter-spacing: -0.02em;
+        letter-spacing: normal;
         color: var(--tp-common-black);
         & svg{
             transform: translateY(-3px);
@@ -39,11 +39,11 @@
     }
     &-title{
         font-size: 28px;
-        letter-spacing: -0.02em;
+        letter-spacing: normal;
     }
     &-dec{
         line-height: 162%;
-        letter-spacing: -0.02em;
+        letter-spacing: normal;
         color: var(--tp-common-black);
         @media #{$xxl,$xl,$lg,$md,$sm,$xs}{
             & br{
@@ -77,13 +77,13 @@
 .mp-about{
     &-logo{
         font-size: 42px;
-        letter-spacing: -0.04em;
+        letter-spacing: normal;
         text-transform: uppercase;
     }
     &-title{
         font-size: 32px;
         line-height: 150%;
-        letter-spacing: -0.03em;
+        letter-spacing: normal;
         @media #{$x3l,$xxl,$xl,$lg,$md,$sm,$xs}{
             & br{
                 display: none;
@@ -102,7 +102,7 @@
     &-title{
         font-size: 42px;
         line-height: 138%;
-        letter-spacing: -0.03em;
+        letter-spacing: normal;
         @media #{$xxl,$xl,$lg,$md,$sm,$xs}{
             & br{
                 display: none;
@@ -124,7 +124,7 @@
     }
     &-dec{
         line-height: 187%;
-        letter-spacing: -0.03em;
+        letter-spacing: normal;
         &-wrap{
             @media #{$md,$sm,$xs}{
                 margin-left: 0;
@@ -163,7 +163,7 @@
     &-bigtitle{
         font-size: 245px;
         line-height: 92%;
-        letter-spacing: -0.02em;
+        letter-spacing: normal;
         @media #{$x4l}{
             font-size: 220px;
         }
@@ -190,7 +190,7 @@
         font-weight: 500;
         font-size: 52px;
         line-height: 119%;
-        letter-spacing: -0.02em;
+        letter-spacing: normal;
         @media #{$xl,$lg,$md,$sm,$xs}{
             & br{
                 display: none;
@@ -258,7 +258,7 @@
         &-maintitle{
             font-size: 92px;
             line-height: 111%;
-            letter-spacing: -0.02em;
+            letter-spacing: normal;
             @media #{$xxl}{
                 font-size: 80px;
             }
@@ -347,7 +347,7 @@
             }
             &-title{
                 font-size: 88px;
-                letter-spacing: -0.03em;
+                letter-spacing: normal;
                 color: var(--tp-common-white);
                 @media #{$md,$sm,$xs}{
                     font-size: 65px;
@@ -428,7 +428,7 @@
         &-title{
             font-size: 120px;
             line-height: 100%;
-            letter-spacing: -0.04em;
+            letter-spacing: normal;
             color: var(--tp-theme-primary);
             @media #{$x3l}{
                 font-size: 110px;
@@ -495,7 +495,7 @@
         justify-content: space-between;
         gap: 48px;
         margin-bottom: 48px;
-        h2{ margin: 12px 0 0; color: #171719; font-size: clamp(38px, 5vw, 64px); letter-spacing: -.055em; line-height: 1.02; }
+        h2{ margin: 12px 0 0; color: #171719; font-size: clamp(38px, 5vw, 64px); letter-spacing: normal; line-height: 1.02; }
         p{ max-width: 430px; margin: 0 0 4px; color: #656469; font-size: 16px; line-height: 1.7; }
     }
     &-features{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
@@ -506,7 +506,7 @@
         &:hover img{ transform: scale(1.035); }
         &-copy{ display: flex; gap: 18px; padding: 22px 2px 0; border-top: 1px solid #dedde0; margin-top: 20px; }
         &-copy > span{ padding-top: 5px; color: var(--tp-theme-primary); font-size: 12px; font-weight: 600; letter-spacing: .08em; }
-        h3{ margin: 0 0 8px; color: #171719; font-size: 24px; letter-spacing: -.04em; }
+        h3{ margin: 0 0 8px; color: #171719; font-size: 24px; letter-spacing: normal; }
         p{ max-width: 440px; margin: 0; color: #656469; font-size: 15px; line-height: 1.65; }
     }
     &-capabilities{ display: flex; flex-wrap: wrap; gap: 10px; margin-top: 44px; }
@@ -515,7 +515,7 @@
         padding-top: 96px;
         background: #101013;
         &-heading{ display: flex; align-items: end; justify-content: space-between; gap: 24px; padding-bottom: 36px; }
-        &-heading h2{ margin: 10px 0 0; color: #fff; font-size: clamp(38px, 5vw, 58px); letter-spacing: -.05em; line-height: 1; }
+        &-heading h2{ margin: 10px 0 0; color: #fff; font-size: clamp(38px, 5vw, 58px); letter-spacing: normal; line-height: 1; }
         .about-us-team-slider-thumb{ overflow: hidden; border-radius: 14px; }
         .about-us-team-slider-thumb::before{ border-radius: 14px; }
         .about-us-team-slider-thumb img{ display: block; aspect-ratio: .95; object-fit: cover; }
@@ -525,7 +525,7 @@
         padding: 125px 0 100px;
         background: #101013;
         .about-us-history-title-wrap{ padding: 20px 0; }
-        .about-us-history-title{ color: #a98cff; font-size: clamp(64px, 8vw, 108px); letter-spacing: -.06em; line-height: .92; }
+        .about-us-history-title{ color: #a98cff; font-size: clamp(64px, 8vw, 108px); letter-spacing: normal; line-height: .92; }
         .about-us-history-thumb img{ display: block; width: 100%; height: auto; border-radius: 14px; object-fit: cover; }
     }
     &-history-title-mobile{ display: none; }

@@ -75,7 +75,7 @@
                 font-family: var(--tp-ff-inter);
                 font-weight: 600;
                 font-size: 18px;
-                letter-spacing: -0.02em;
+                letter-spacing: normal;
                 line-height: 1;
                 margin-bottom: 0;
             }
@@ -98,7 +98,7 @@
     &-tel{
         font-weight: 600;
         font-size: 18px;
-        letter-spacing: -0.03em;
+        letter-spacing: normal;
         text-transform: uppercase;
         color: var(--tp-common-black);
         &:hover{
@@ -108,7 +108,7 @@
     &-mail{
         font-weight: 600;
         font-size: 42px;
-        letter-spacing: -0.04em;
+        letter-spacing: normal;
         color: var(--tp-common-black);
         @media #{$xl,$lg,$md,$sm,$xs}{
             font-size: 30px;
@@ -126,7 +126,7 @@
             font-family: var(--tp-ff-inter);
         }
         & a{
-            letter-spacing: -0.02em;
+            letter-spacing: normal;
             color: rgba(1, 1, 3, 0.7);
             line-height: 162%;
             @media #{$xl,$lg,$md,$sm,$xs}{
@@ -169,7 +169,7 @@
     &-me{
         &-title{
             font-size: 24px;
-            letter-spacing: -0.03em;
+            letter-spacing: normal;
         }
         &-form{
             border: 1px solid rgba(9, 9, 11, 0.1);
@@ -239,7 +239,7 @@
                 & h5{
                     font-weight: 500;
                     font-size: 24px;
-                    letter-spacing: -0.02em;
+                    letter-spacing: normal;
                     color: var(--tp-common-black);
                     display: block;
                 }
@@ -270,7 +270,7 @@
                 max-width: 755px;
                 margin: 0 auto;
                 display: inline-block;
-                letter-spacing: -0.88px;
+                letter-spacing: normal;
                 color: var(--tp-common-black);
                 font-family: var(--tp-ff-sequel-semi-bold);
                 @media #{$xs} {
@@ -337,7 +337,7 @@
     &-title{
         font-size: 30px;
         font-weight: 600;
-        letter-spacing: -0.6px;
+        letter-spacing: normal;
         text-transform: uppercase;
         color: var(--tp-common-white);
         @media #{$md,$xs} {
@@ -413,7 +413,7 @@
             font-weight: 700;
             color: var(--tp-common-black);
             font-family: var(--tp-ff-inter);
-            letter-spacing: -0.2px;
+            letter-spacing: normal;
             margin-bottom: 25px;
             padding-bottom: 20px;
             border-bottom: 1px solid rgba(30, 30, 30, 0.10);

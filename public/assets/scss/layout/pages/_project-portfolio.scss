@@ -61,13 +61,13 @@
     font-family: var(--tp-ff-sequel-bold-head);
     font-size: clamp(70px, 12.4vw, 186px);
     line-height: 0.88;
-    letter-spacing: -0.055em;
+    letter-spacing: normal;
     text-transform: uppercase;
     color: var(--tp-common-black);
     margin: 0;
 
     @media #{$sm, $xs} {
-        letter-spacing: -0.04em;
+        letter-spacing: normal;
     }
 }
 
@@ -75,7 +75,7 @@
     max-width: 560px;
     font-size: 20px;
     line-height: 1.55;
-    letter-spacing: -0.02em;
+    letter-spacing: normal;
     color: var(--tp-grey-1);
     margin: 0;
 
@@ -144,7 +144,7 @@
         font-family: var(--tp-ff-sequel-bold-head);
         font-size: 52px;
         line-height: 1;
-        letter-spacing: -0.045em;
+        letter-spacing: normal;
         text-transform: uppercase;
         color: var(--tp-common-white);
         margin: 0;

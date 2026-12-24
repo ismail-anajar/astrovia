@@ -8,17 +8,17 @@
     &-title{
         font-size: 82px;
         line-height: 107%;
-        letter-spacing: -2.1px;
+        letter-spacing: normal;
         @media #{$xxl,$xl,$lg}{
             font-size: 65px;
         }
         @media #{$md,$sm}{
             font-size: 50px;
-            letter-spacing: -2.1px;
+            letter-spacing: normal;
         }
         @media #{$xs}{
             font-size: 40px;
-            letter-spacing: -0.1px;
+            letter-spacing: normal;
         }
         @media #{$lg,$md,$sm,$xs}{
             & br{
@@ -32,11 +32,11 @@
             }
             @media #{$md,$sm}{
                 font-size: 50px;
-                letter-spacing: -2.1px;
+                letter-spacing: normal;
             }
             @media #{$xs}{
                 font-size: 40px;
-                letter-spacing: -0.1px;
+                letter-spacing: normal;
             }
             @media #{$xl,$lg,$md,$sm,$xs}{
                 & br{
@@ -51,11 +51,11 @@
             }
             @media #{$md,$sm}{
                 font-size: 50px;
-                letter-spacing: -2.1px;
+                letter-spacing: normal;
             }
             @media #{$xs}{
                 font-size: 40px;
-                letter-spacing: -0.1px;
+                letter-spacing: normal;
             }
         }
         &.fs-132{
@@ -73,7 +73,7 @@
     }
     &-subtitle{
         font-size: 16px;
-        letter-spacing: -0.02em;
+        letter-spacing: normal;
         color: var(--tp-common-black);
         &.fs-20{
             font-size: 20px;
@@ -86,7 +86,7 @@
         font-family: var(--tp-ff-sequel-semi-bold);
         font-size: 60px;
         line-height: 117%;
-        letter-spacing: -0.03em;
+        letter-spacing: normal;
         @media #{$xl,$lg,$md}{
             font-size: 50px;
         }
@@ -136,7 +136,7 @@
     &-title{
         font-size: 132px;
         line-height: 108%;
-        letter-spacing: -0.02em;
+        letter-spacing: normal;
         @media #{$xl,$lg}{
             font-size: 100px;
         }
@@ -152,7 +152,7 @@
         }
         &.fs-72{
             font-size: 72px;
-            letter-spacing: -0.02em;
+            letter-spacing: normal;
             @media #{$x4l}{
                 font-size: 65px;
             }

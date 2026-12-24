@@ -51,7 +51,7 @@
     &-title{
         font-size: 92px;
         line-height: 98%;
-        letter-spacing: -0.03em;
+        letter-spacing: normal;
         @media #{$xl,$lg,$md}{
             font-size: 70px;
         }
@@ -79,7 +79,7 @@
     }
     &-subtitle{
         font-size: 18px;;
-        letter-spacing: -0.02em;
+        letter-spacing: normal;
         color: var(--tp-common-black);
         position: relative;
         padding-left: 16px;
@@ -101,7 +101,7 @@
     &-dec{
         font-size: 18px;
         line-height: 156%;
-        letter-spacing: -0.02em;
+        letter-spacing: normal;
         color: #535058;
         @media #{$sm,$xs}{
             & br{
@@ -124,7 +124,7 @@
     &-date{
         font-weight: 600;
         font-size: 20px;
-        letter-spacing: -0.02em;
+        letter-spacing: normal;
         color: var(--tp-common-black);
         @media #{$sm,$xs}{
             margin-right: 30px;
