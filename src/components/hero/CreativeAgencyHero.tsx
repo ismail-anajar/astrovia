@@ -4,7 +4,7 @@ import { Autoplay, FreeMode } from "swiper/modules";
 import { ButtonArrowIcon } from "@/svg/ArrowIcons";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { HeroStarIcon } from "@/svg/StarIcons";
-import { Fragment, useState } from "react";
+import { Fragment, useLayoutEffect, useRef, useState } from "react";
 import Image from "@/components/shared/AppImage";
 import Link from "next/link";
 
@@ -20,6 +20,8 @@ type CreativeAgencyHeroProps = {
   socialLinks: SocialLink[];
 };
 
+const HERO_TITLE_MAX_FONT_SIZE = 175;
+
 const CreativeAgencyHero = ({
   title,
   description,
@@ -29,6 +31,65 @@ const CreativeAgencyHero = ({
   socialLinks,
 }: CreativeAgencyHeroProps) => {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const titleWrapRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const titleEl = titleRef.current;
+    const wrapEl = titleWrapRef.current;
+    if (!titleEl || !wrapEl) return;
+
+    let cancelled = false;
+    let lastWrapWidth = 0;
+
+    const fitTitle = () => {
+      if (cancelled) return;
+
+      const availableWidth = wrapEl.getBoundingClientRect().width;
+      const currentWidth = titleEl.getBoundingClientRect().width;
+      const currentFontSize = parseFloat(getComputedStyle(titleEl).fontSize);
+
+      if (!availableWidth || !currentWidth || !currentFontSize) return;
+
+      const fittedFontSize = Math.min(
+        HERO_TITLE_MAX_FONT_SIZE,
+        (currentFontSize * Math.max(availableWidth - 2, 1)) / currentWidth
+      );
+
+      titleEl.style.fontSize = `${Math.max(fittedFontSize, 1)}px`;
+    };
+
+    const handleResize = () => {
+      const width = wrapEl.getBoundingClientRect().width;
+      if (Math.abs(width - lastWrapWidth) < 0.5) return;
+      lastWrapWidth = width;
+      fitTitle();
+    };
+
+    fitTitle();
+    lastWrapWidth = wrapEl.getBoundingClientRect().width;
+
+    const resizeObserver = new ResizeObserver(handleResize);
+    resizeObserver.observe(wrapEl);
+
+    const mutationObserver = new MutationObserver(fitTitle);
+    mutationObserver.observe(titleEl, {
+      childList: true,
+      characterData: true,
+      subtree: true,
+    });
+
+    const handleFontsLoaded = () => fitTitle();
+    document.fonts?.ready.then(handleFontsLoaded).catch(() => {});
+    document.fonts?.addEventListener("loadingdone", handleFontsLoaded);
+
+    return () => {
+      cancelled = true;
+      resizeObserver.disconnect();
+      mutationObserver.disconnect();
+      document.fonts?.removeEventListener("loadingdone", handleFontsLoaded);
+    };
+  }, [title]);
 
   return (
     <div className="tp-hero-area tp-title-middle-wrap tp-hero-spacing p-relative">
@@ -55,15 +116,19 @@ const CreativeAgencyHero = ({
           <div className="row">
             <div className="col-12">
               <div
+                ref={titleWrapRef}
                 className="tp-hero-title-wrap text-center mb-40 tp_fade_anim"
                 data-delay=".4"
               >
-                <h2 className="tp-hero-title tp-title-middle-animetion tp-ff-sequel-bold-head">
+                <h2
+                  ref={titleRef}
+                  className="tp-hero-title tp-title-middle-animetion tp-ff-sequel-bold-head"
+                >
                   {title}
                 </h2>
               </div>
             </div>
-            <div className="col-lg-3 col-md-5">
+            <div className="col-lg-4 col-md-5">
               <div
                 className="tp-hero-dec-wrap mb-30 tp_fade_anim"
                 data-delay=".5"
@@ -81,7 +146,7 @@ const CreativeAgencyHero = ({
                 </p>
               </div>
             </div>
-            <div className="col-lg-6 col-md-7">
+            <div className="col-lg-6 col-md-7 tp-hero-btn-col">
               <div className="tp-hero-btn mb-30 d-flex flex-wrap gap-2 justify-content-md-center">
                 <div
                   className="tp_fade_anim tp-hero-w-responsive"
@@ -122,7 +187,7 @@ const CreativeAgencyHero = ({
                 </div>
               </div>
             </div>
-            <div className="col-lg-3 text-end">
+            <div className="col-lg-2 text-end tp-hero-social-col">
               {socialLinks.length > 0 ? (
                 <div
                   className="tp-hero-social ml-100 mb-30 tp_fade_anim"

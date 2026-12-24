@@ -24,10 +24,14 @@
     }
   }
   &-title {
-    // Fit the full title on one line without letters colliding
-    font-size: min(175px, calc((100vw - 48px) / 9.8));
+    // Fit the full title on one line across every viewport. The client-side
+    // fit in CreativeAgencyHero measures the real rendered text width.
+    display: inline-block;
+    vertical-align: top;
+    white-space: nowrap;
+    font-size: min(175px, calc((100vw - 48px) / 10.4));
     line-height: 95%;
-    letter-spacing: -0.02em;
+    letter-spacing: normal;
     text-transform: uppercase;
     color: var(--tp-common-black);
     .tp-title-word {
@@ -38,6 +42,16 @@
       display: inline-block;
     }
   }
+  &-btn-col {
+    @media (min-width: 1200px) {
+      margin-left: -8.333333%;
+    }
+  }
+  &-social-col {
+    @media (min-width: 1200px) {
+      margin-left: 8.333333%;
+    }
+  }
   &-dec-wrap {
     container-type: inline-size;
   }
@@ -45,10 +59,10 @@
     font-weight: 500;
     font-size: 18px;
     line-height: 156%;
-    letter-spacing: -0.03em;
+    letter-spacing: normal;
     color: var(--tp-grey-1);
     .#{$theme-prifix}-hero-dec-wrap & {
-      font-size: min(18px, calc(100cqw / 14));
+      font-size: clamp(12px, calc((100cqw - 39px) / 20.5), 18px);
     }
   }
   &-shape {
@@ -71,7 +85,7 @@
       font-weight: 500;
       font-size: 15px;
       line-height: 1;
-      letter-spacing: -0.02em;
+      letter-spacing: normal;
       color: var(--tp-grey-1);
       border: 1px solid rgba(38, 38, 38, 0.1);
       border-radius: 20px;

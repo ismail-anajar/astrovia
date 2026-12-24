@@ -3,7 +3,7 @@ import type { HomePageContent } from "@/types/site-content";
 export const defaultHomePageContent: HomePageContent = {
   heroTitle: "Astrovia Agency",
   heroDescription:
-    "We turn bold ideas into\ndigital experiences that inspire\nbrands to grow and thrive.",
+    "We bring creativity, technology & strategy\ntogether to build brands and digital\nexperiences that move businesses forward",
   heroPrimaryLabel: "Explore Our Work",
   heroPrimaryHref: "/portfolio",
   heroSecondaryLabel: "Start A Project",

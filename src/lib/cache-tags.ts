@@ -13,7 +13,7 @@ export const CACHE_KEYS = {
   team: "public-team",
   portfolio: "public-portfolio",
   faqs: "public-faqs",
-  home: "public-home-page-v1",
+  home: "public-home-page-v2",
   about: "public-about-page-v1",
   settings: "public-site-settings-v1",
 } as const;
